@@ -25,10 +25,6 @@
    "When you sign up in the app, type <b id=\"tmdCode\">------</b> into the invite code field. You can see it again anytime with the link."
   ],
   [
-   "<b id=\"xWallN\">0</b>명</p>",
-   "<b id=\"xWallN\">0</b> people</p>"
-  ],
-  [
    "s.src = BASE + 'sim.js?v=portraits-bc101a4f'",
    "s.src = '/assets/en/ro-sim.js?v=portraits-bc101a4f'"
   ],

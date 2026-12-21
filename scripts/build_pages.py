@@ -150,7 +150,7 @@ def page(slug, d, nxt):
   <p class="sf-s">우리로부터 시작되는<br>작은 공간.</p>
   <div><h4>디토</h4><ul>%(flinks)s</ul></div>
   <div><h4>시작하기</h4><ul><li><a href="%(app)s">App Store</a></li><li><a href="/#tm">초대장 뽑기</a></li><li><a href="/#qa">자주 묻는 질문</a></li></ul></div>
-  <div><h4>안내</h4><ul><li><a href="/splup/">디자인 가이드</a></li><li><a href="/privacy/">개인정보 처리방침</a></li><li><a href="/terms/">이용약관</a></li></ul></div>
+  <div><h4>안내</h4><ul><li><a href="/privacy/">개인정보 처리방침</a></li><li><a href="/terms/">이용약관</a></li></ul></div>
 </div><p class="sf-c">© 2026 Ditto! · Halo Studio (Sangwook Park). All rights reserved.</p></div></footer>
 <script src="/assets/v7.js" defer></script><script src="/assets/site.js" defer></script>
 </body></html>

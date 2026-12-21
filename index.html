@@ -2355,8 +2355,7 @@ html{background:var(--edge-b,var(--bg))}
         <li><a href="#h8-ditto" data-s="h8-ditto" data-img="/assets/cast/menu/ditto.webp?v=2" data-e="Ditto!">디토</a></li>
         <li><a href="#h8-freq-head" data-s="h8-freq-head,h8-freq,h8-life,friends" data-img="/assets/cast/menu/frequency.webp?v=2" data-e="Frequency">주파수</a></li>
         <li><a href="#h8-analog" data-s="h8-analog" data-img="/assets/cast/menu/analog.webp?v=2" data-e="Analog">아날로그</a></li>
-        <li><a href="#tm" data-s="close,x-wall" data-img="/assets/cast/menu/invitation.webp" data-e="Invitation">초대장</a></li>
-        <li><a href="/splup/" data-img="/assets/cast/menu/design.webp" data-e="Design System">디자인 시스템</a></li>
+        <li><a href="#tm" data-s="close" data-img="/assets/cast/menu/invitation.webp" data-e="Invitation">초대장</a></li>
       </ul>
       <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/cast/menu/platter-narrow.webp?v=2"><img src="/assets/cast/menu/platter.webp?v=2" alt="" width="480" height="680"></picture></div>
     </nav>
@@ -3132,20 +3131,6 @@ html{background:var(--edge-b,var(--bg))}
     </div>
 </section>
 
-<section class="h8 h8-sec x-wall-s" id="x-wall" aria-labelledby="xw-h"><div class="wrap">
-  <header class="h8-head">
-    <p class="h8-k" lang="en">On Ditto!</p>
-    <h2 id="xw-h" class="h8-rv">지금 디토에 있는 친구들.</h2>
-    <p class="h8-rv" style="--i:1">앱을 받은 친구들의 프로필 사진이 스티커처럼 붙어요. 아이디는 보이지 않아요. 끌어서 둘러보세요.</p>
-  </header>
-  <div class="x-wall h8-rv" id="xWall" style="--i:2">
-    <div class="x-wall-cv" id="xWallCv" role="img" aria-label="프로필 사진이 스티커처럼 붙어 있는 넓은 판"><div class="x-wall-in" id="xWallIn"></div></div>
-    <p class="x-wall-hud"><b id="xWallN">0</b>명</p>
-    <div class="x-wall-zoom" role="group" aria-label="확대와 축소"><button type="button" id="xWallOut" aria-label="축소">−</button><span id="xWallZ">100%</span><button type="button" id="xWallIn2" aria-label="확대">+</button><button type="button" id="xWallHome" aria-label="처음 자리로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-    <p class="x-wall-note" id="xWallNote">예시 화면이에요. 실제 프로필 연결은 준비 중이에요.</p>
-  </div>
-</div></section>
-
 <section class="k-ch ci" id="k-index" aria-labelledby="ci-h" hidden>
   <div class="wrap k-st"><h2 id="ci-h">더 깊이 보고 싶다면,<br>한 장씩 펼쳐 보세요.</h2></div>
   <div class="wrap"><ol class="ci-l">
@@ -3250,7 +3235,7 @@ html{background:var(--edge-b,var(--bg))}
     <img class="fx-foot-wm" src="assets/wordmark.svg" alt="Ditto!" width="370" height="134" loading="lazy">
     <a class="dl dl-w" href="https://apps.apple.com/kr/app/id6824991758?ct=home_footer&mt=8"><svg viewBox="0 0 17.9 22" aria-hidden="true"><use href="#apl"/></svg>App Store에서 다운로드</a>
     <div class="fx-foot-b">
-      <ul class="fx-foot-l"><li><a href="#tm">초대장 뽑기</a></li><li><a href="/splup/">디자인 가이드</a></li><li><a href="/privacy/">개인정보 처리방침</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>
+      <ul class="fx-foot-l"><li><a href="#tm">초대장 뽑기</a></li><li><a href="/privacy/">개인정보 처리방침</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>
       <p>© 2026 Ditto! · Halo Studio (Sangwook Park). All rights reserved.</p>
     </div>
   </div>
@@ -3792,7 +3777,7 @@ html{background:var(--edge-b,var(--bg))}
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BASE = '/relationship-ontology/', SLUG = { uni: 'chaewon', high: 'siwoo' }, DAYS = 180, PLAY = 14000, SPDS = [.5, 1, 2, 4];
     const BALL = ['invite', 'ditto', 'group', 'comment', 'guest', 'reaction'], BSZ = { ditto: 15, invite: 11, group: 8, comment: 5.2, guest: 5.2, reaction: 2.8 };
-    const GLOW = { invite: 3, ditto: 3.4, group: 2.5, comment: 1.9, guest: 1.9, reaction: 0 }, GSP = {};
+    const GLOW = { ditto: 2.8 }, GSP = {};            /* 빛 번짐은 디토 구슬에만 옅게 (가이드라인 3.5.3) */
     const ICO = { invite: 'friend.svg', ditto: 'ditto.svg', group: 'chat.svg', comment: 'comment.png', guest: 'pencil.png', reaction: 'heart.png' };
     const NK = { invite: 'invite', accept: 'invite', meet: 'invite', comment: 'comment', guest: 'guest', dittoIn: 'ditto', dittoOut: 'ditto', near: 'near', open: 'open', sent: 'sent' };
     let fTop = -2;
@@ -3909,7 +3894,16 @@ html{background:var(--edge-b,var(--bg))}
     }
     function boot(){
       S = window.DittoSim;
-      BALL.forEach(t => { const col = S.TYPES[t].c, c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), gr = g.createRadialGradient(34, 30, 1, 48, 48, 47); gr.addColorStop(0, mix(col, '#FFFFFF', .92)); gr.addColorStop(.16, mix(col, '#FFFFFF', .45)); gr.addColorStop(.55, col); gr.addColorStop(1, mix(col, '#000000', .6)); g.fillStyle = gr; g.beginPath(); g.arc(48, 48, 47, 0, 7); g.fill(); SPR[t] = c; icon(t, c); if (GLOW[t]) { const o = document.createElement('canvas'); o.width = o.height = 96; const x = o.getContext('2d'), rg = x.createRadialGradient(48, 48, 6, 48, 48, 48), [cr, cg, cb] = hex(col); rg.addColorStop(0, `rgba(${cr},${cg},${cb},.62)`); rg.addColorStop(.45, `rgba(${cr},${cg},${cb},.22)`); rg.addColorStop(1, `rgba(${cr},${cg},${cb},0)`); x.fillStyle = rg; x.fillRect(0, 0, 96, 96); GSP[t] = o; } });
+      // 구슬 = 젤리 (가이드라인 3.5.3): 몸통 원형 그라데이션, 아래쪽 안쪽 빛, 왼쪽 위 흐린 윗빛, 작은 반사점. 검은 그림자 없음
+      const rgba = (h, a) => `rgba(${hex(h).join(',')},${a})`;
+      BALL.forEach(t => { const f = S.TYPES[t].g, c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+        g.beginPath(); g.arc(48, 48, 47, 0, 7); g.clip();
+        const b = g.createRadialGradient(48, 56, 0, 48, 50, 50); b.addColorStop(0, f[1]); b.addColorStop(.62, f[3]); b.addColorStop(1, mix(f[2], f[3], .35)); g.fillStyle = b; g.fillRect(0, 0, 96, 96);
+        const k = g.createRadialGradient(50, 84, 0, 50, 84, 34); k.addColorStop(0, rgba(f[0], .75)); k.addColorStop(1, rgba(f[0], 0)); g.fillStyle = k; g.fillRect(0, 0, 96, 96);
+        g.filter = 'blur(5px)'; g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(38, 28, 22, 13, -.45, 0, 7); g.fill(); g.filter = 'none';
+        g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(33, 24, 7, 4.2, -.6, 0, 7); g.fill();
+        SPR[t] = c; icon(t, c);
+        if (GLOW[t]) { const o = document.createElement('canvas'); o.width = o.height = 96; const x = o.getContext('2d'), rg = x.createRadialGradient(48, 48, 6, 48, 48, 48); rg.addColorStop(0, rgba(f[1], .2)); rg.addColorStop(1, rgba(f[1], 0)); x.fillStyle = rg; x.fillRect(0, 0, 96, 96); GSP[t] = o; } });
       size(); start('uni'); requestAnimationFrame(tick);
     }
     addEventListener('resize', () => { if (r) size(); });

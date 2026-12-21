@@ -4,13 +4,14 @@
 (function (root) {
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
+  // 구슬 색 = 위젯 그라데이션 가족 (브랜드 가이드라인 3.4.5, 3.5.3): g = [밝은 위, 중간, 짙은 쪽, 기준색], c = 기준색
   const TYPES = {
-    invite:   { kr: 'Befriend', en: 'Befriend', c: '#07E7B4', pts: 0, min: 0 },
-    ditto:    { kr: 'Ditto', en: 'Ditto!', c: '#AA4AF4', pts: 3, min: 15 },
-    group:    { kr: 'Group chat', en: 'Group chat', c: '#48B5F4', pts: 2, min: 20 },
-    comment:  { kr: 'Comments', en: 'Comment', c: '#FF2CBF', pts: 1.5, min: 6 },
-    guest:    { kr: 'Guestbook', en: 'Guestbook', c: '#F9F871', pts: 1.5, min: 8 },
-    reaction: { kr: 'Comment reactions', en: 'Reaction', c: '#FF925D', pts: .5, min: 1 },
+    invite:   { kr: 'Befriend', en: 'Befriend', c: '#35B680', g: ['#AEE0C6', '#5BD7A1', '#20694F', '#35B680'], pts: 0, min: 0 },
+    ditto:    { kr: 'Ditto', en: 'Ditto!', c: '#A486F5', g: ['#E8C8F8', '#E7ADDD', '#8C4DBC', '#A486F5'], pts: 3, min: 15 },
+    group:    { kr: 'Group chat', en: 'Group chat', c: '#5680F6', g: ['#93B3FA', '#71ACF8', '#203977', '#5680F6'], pts: 2, min: 20 },
+    comment:  { kr: 'Comments', en: 'Comment', c: '#D1428E', g: ['#E5B3D3', '#E269AC', '#96275C', '#D1428E'], pts: 1.5, min: 6 },
+    guest:    { kr: 'Guestbook', en: 'Guestbook', c: '#CAA72B', g: ['#E5D4AE', '#E3C254', '#89771F', '#CAA72B'], pts: 1.5, min: 8 },
+    reaction: { kr: 'Comment reactions', en: 'Reaction', c: '#D46049', g: ['#E5B6B3', '#E37B68', '#9B4027', '#D46049'], pts: .5, min: 1 },
     visit:    { kr: 'Visits', en: 'Visit', c: '#D9D2E6', pts: .3, min: 2 }
   };
   const CAP = { visit: 2, reaction: 2, comment: 6, group: 8 };

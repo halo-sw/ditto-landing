@@ -419,7 +419,15 @@ mark{padding:0;background:none;color:var(--brand-text)}
   const SPR = {};
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; };
-  BALL.forEach(t => { const col = S.TYPES[t].c, c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), gr = g.createRadialGradient(34, 30, 1, 48, 48, 47); gr.addColorStop(0, mix(col, '#FFFFFF', .92)); gr.addColorStop(.16, mix(col, '#FFFFFF', .45)); gr.addColorStop(.55, col); gr.addColorStop(1, mix(col, '#000000', .6)); g.fillStyle = gr; g.beginPath(); g.arc(48, 48, 47, 0, 7); g.fill(); SPR[t] = c; });
+  const rgba = (h, a) => `rgba(${hex(h).join(',')},${a})`;
+  // 구슬 = 젤리 (가이드라인 3.5.3): 몸통 원형 그라데이션, 아래쪽 안쪽 빛, 왼쪽 위 흐린 윗빛, 작은 반사점
+  BALL.forEach(t => { const f = S.TYPES[t].g, c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+    g.beginPath(); g.arc(48, 48, 47, 0, 7); g.clip();
+    const b = g.createRadialGradient(48, 56, 0, 48, 50, 50); b.addColorStop(0, f[1]); b.addColorStop(.62, f[3]); b.addColorStop(1, mix(f[2], f[3], .35)); g.fillStyle = b; g.fillRect(0, 0, 96, 96);
+    const k = g.createRadialGradient(50, 84, 0, 50, 84, 34); k.addColorStop(0, rgba(f[0], .75)); k.addColorStop(1, rgba(f[0], 0)); g.fillStyle = k; g.fillRect(0, 0, 96, 96);
+    g.filter = 'blur(5px)'; g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(38, 28, 22, 13, -.45, 0, 7); g.fill(); g.filter = 'none';
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(33, 24, 7, 4.2, -.6, 0, 7); g.fill();
+    SPR[t] = c; });
   const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
   function size(){ const b = cv.getBoundingClientRect(); W = b.width; H = b.height; DPR = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); CX = W / 2; CY = H / 2 + 12; R0 = Math.min(W, H - 60) * .42; }
   function target(id, s){
@@ -470,7 +478,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
       if (it.e) {
         const e = it.e, q = e.q, pop = ease(Math.min(1, (now - e.born) / 600)); if (pop <= 0) return;
         const old = e.t === 'ditto' && T - e.d >= 21, base = old ? 4 : { ditto: 6.8, invite: 5.6, group: 4.2, comment: 3.6, guest: 3.8, reaction: 2.4 }[e.t], rad = base * q[3] * pop;
-        if (e.t === 'ditto' && !old) { const g = ctx.createRadialGradient(q[0], q[1], rad * .5, q[0], q[1], rad * 2.8); g.addColorStop(0, `rgba(170,74,244,${(.45 * it.a0).toFixed(3)})`); g.addColorStop(1, 'rgba(170,74,244,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], rad * 2.8, 0, 7); ctx.fill(); }
+        if (e.t === 'ditto' && !old) { const g = ctx.createRadialGradient(q[0], q[1], rad * .5, q[0], q[1], rad * 2.8); g.addColorStop(0, rgba(S.TYPES.ditto.g[1], (.2 * it.a0).toFixed(3))); g.addColorStop(1, rgba(S.TYPES.ditto.g[1], 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], rad * 2.8, 0, 7); ctx.fill(); }
         ctx.globalAlpha = Math.max(.1, .35 + .65 * it.a0); ctx.drawImage(SPR[e.t], q[0] - rad, q[1] - rad, rad * 2, rad * 2); ctx.globalAlpha = 1;
         if (it.a0 > .2) hits.push({ x: q[0], y: q[1], r: Math.max(rad, 6), e }); return;
       }
@@ -739,7 +747,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
     list.forEach(({ bl, pq }) => {
       const e = bl.e, age = t - e.d, old = age >= 21, k = Math.min(1, (now - bl.born) / 600), pop = ease(k); if (pop <= 0) return;
       const rad = BSZ[e.t] * (old && e.t !== 'ditto' ? .7 : 1) * pq[3] * pop, a0 = (old ? (e.t === 'ditto' ? .6 : .3) : 1) * vis;
-      if (e.t === 'ditto' && !old) { const gr = g.createRadialGradient(pq[0], pq[1], rad * .5, pq[0], pq[1], rad * 3); gr.addColorStop(0, `rgba(170,74,244,${(.5 * a0).toFixed(3)})`); gr.addColorStop(1, 'rgba(170,74,244,0)'); g.fillStyle = gr; g.beginPath(); g.arc(pq[0], pq[1], rad * 3, 0, 7); g.fill(); }
+      if (e.t === 'ditto' && !old) { const gr = g.createRadialGradient(pq[0], pq[1], rad * .5, pq[0], pq[1], rad * 3); gr.addColorStop(0, rgba(S.TYPES.ditto.g[1], (.2 * a0).toFixed(3))); gr.addColorStop(1, rgba(S.TYPES.ditto.g[1], 0)); g.fillStyle = gr; g.beginPath(); g.arc(pq[0], pq[1], rad * 3, 0, 7); g.fill(); }
       const rk = (now - bl.born) / 900; if (rk < 1) { g.strokeStyle = S.TYPES[e.t].c; g.globalAlpha = (1 - rk) * .7 * vis; g.lineWidth = 1.2; g.beginPath(); g.arc(pq[0], pq[1], rad + 4 + rk * (e.t === 'ditto' ? 46 : 26), 0, 7); g.stroke(); g.globalAlpha = 1; }
       g.globalAlpha = Math.max(.08, a0); g.drawImage(SPR[e.t], pq[0] - rad, pq[1] - rad, rad * 2, rad * 2); g.globalAlpha = 1;
       if (rm.hi === e) { g.strokeStyle = '#FAFAFA'; g.lineWidth = 1.5; g.beginPath(); g.arc(pq[0], pq[1], rad + 5, 0, 7); g.stroke(); }
