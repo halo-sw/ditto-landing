@@ -1,0 +1,120 @@
+{
+ "index.html": [
+  [
+   "이름과 아이디를 적고<br><b>초대장 뽑기</b>를 눌러 보세요",
+   "Enter a name and ID,<br>then tap <b>Draw an invite</b>"
+  ],
+  [
+   "초대장 <b id=\"tcNo\">No. 0001</b>이 발급됐어요.",
+   "Invite <b id=\"tcNo\">No. 0001</b> is issued."
+  ],
+  [
+   "앱을 열고 가입할 때 초대 코드 칸에 <b id=\"tcCode2\">------</b>를 직접 입력해 주세요. <b id=\"tcId2\"></b>는 가입할 때 아이디로 적으면 돼요. 이 링크로 언제든 초대장을 다시 볼 수 있어요.",
+   "When you sign up in the app, type <b id=\"tcCode2\">------</b> into the invite code field and use <b id=\"tcId2\"></b> as your ID. You can see your invite again anytime with this link."
+  ],
+  [
+   "찾는 답이 없나요?<br><a href=\"mailto:support@ditto.place\">support@ditto.place</a>로 보내 주세요.",
+   "Can’t find your answer?<br>Email us at <a href=\"mailto:support@ditto.place\">support@ditto.place</a>."
+  ],
+  [
+   "<p>지금 <a href=\"https://apps.apple.com/kr/app/id6824991758?ct=home_faq&mt=8\">App Store</a>에서 받을 수 있어요. iPhone 앱이에요. 초대장은 아래에서 뽑을 수 있고, 선착순 1,000석이에요.</p>",
+   "<p>It’s available now on the <a href=\"https://apps.apple.com/kr/app/id6824991758?ct=home_faq&mt=8\">App Store</a>. It’s an iPhone app. You can draw an invite below, first come, first served, for 1,000 seats.</p>"
+  ],
+  [
+   "앱에서 가입할 때 초대 코드 칸에 <b id=\"tmdCode\">------</b>를 직접 입력해 주세요. 링크로 언제든 다시 볼 수 있어요.",
+   "When you sign up in the app, type <b id=\"tmdCode\">------</b> into the invite code field. You can see it again anytime with the link."
+  ],
+  [
+   "<b id=\"xWallN\">0</b>명</p>",
+   "<b id=\"xWallN\">0</b> people</p>"
+  ],
+  [
+   "s.src = BASE + 'sim.js?v=portraits-bc101a4f'",
+   "s.src = '/assets/en/ro-sim.js?v=portraits-bc101a4f'"
+  ],
+  [
+   "<button type=\"button\" class=\"fx-hl\" data-egg=\"feed\" aria-pressed=\"false\">보여 주기 위한 피드</button> 대신, 이미 아는 친구와 <button type=\"button\" class=\"fx-hl\" data-egg=\"space\" aria-pressed=\"false\">함께 머무는 공간</button> 속에서 답을 찾아보려고 해요.",
+   "Not a <button type=\"button\" class=\"fx-hl\" data-egg=\"feed\" aria-pressed=\"false\">feed made for show</button> but <button type=\"button\" class=\"fx-hl\" data-egg=\"space\" aria-pressed=\"false\">a space we share</button> with friends we already know. That’s where we’re looking for the answer."
+  ],
+  [
+   "더 이상 <button type=\"button\" class=\"fx-hl\" data-egg=\"alt\" aria-pressed=\"false\">부계정</button>으로 나누지 말고, 친한 친구끼리만 열고, <button type=\"button\" class=\"fx-hl\" data-egg=\"burden\" aria-pressed=\"false\">표현에 부담감</button>을 느끼지 마세요.",
+   "No more splitting into <button type=\"button\" class=\"fx-hl\" data-egg=\"alt\" aria-pressed=\"false\">alt accounts</button> just to feel safe. Open up only to close friends, and leave the <button type=\"button\" class=\"fx-hl\" data-egg=\"burden\" aria-pressed=\"false\">pressure to post</button> behind."
+  ],
+  [
+   "<b id=\"fpDay\">21</b>일째",
+   "Day <b id=\"fpDay\">21</b>"
+  ],
+  [
+   "<span>친구</span></div><div class=\"dit\">",
+   "<span>Friends</span></div><div class=\"dit\">"
+  ],
+  [
+   "<li><a href=\"/en/\" lang=\"en\" hreflang=\"en\">English</a></li>",
+   "<li><a href=\"/\" lang=\"ko\" hreflang=\"ko\">한국어</a></li>"
+  ],
+  [
+   "<link rel=\"canonical\" href=\"https://ditto.place/\">",
+   "<link rel=\"canonical\" href=\"https://ditto.place/en/\">"
+  ],
+  [
+   "</head>",
+   "<style>/* 영문판: 영어 낱말이 좁은 칸에서 꺾이지 않게 */.h8-fq-log i,.h8-fq-end i{white-space:nowrap}</style></head>"
+  ]
+ ],
+ "assets/v8/x.js": [
+  [
+   "(/[가-힣]/.test(li.dataset.n.slice(-1)) && (li.dataset.n.slice(-1).charCodeAt(0) - 44032) % 28 ? '이 ' : '가 ') + li.dataset.via + ' 디토했어요.'",
+   "' dittoed it ' + li.dataset.via.replace(/^F/, 'f') + '.'"
+  ],
+  [
+   "((li.dataset.n.slice(-1).charCodeAt(0) - 44032) % 28 ? '이 ' : '가 ') + li.dataset.via + ' 디토했어요.'",
+   "' dittoed it ' + li.dataset.via.replace(/^F/, 'f') + '.'"
+  ],
+  [
+   "(d.getMonth() + 1) + '월 ' + d.getDate() + '일'",
+   "['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getDate()"
+  ],
+  [
+   "'1,000자리 중 ' + total + '자리가 채워졌어요'",
+   "total + ' of 1,000 seats filled'"
+  ],
+  [
+   "(r.today ? '오늘 ' + r.today + '명이 들어왔어요. ' : '') + '남은 자리 ' + (CAP - total).toLocaleString('ko-KR') + '개'",
+   "(r.today ? r.today + ' joined today. ' : '') + (CAP - total).toLocaleString('en-US') + ' seats left'"
+  ],
+  [
+   "ago(m.at) + ' 들어왔어요'",
+   "'Joined ' + ago(m.at)"
+  ],
+  [
+   "Number(w.n).toLocaleString('ko-KR') + '번째 바람'",
+   "'Wish #' + Number(w.n).toLocaleString('en-US')"
+  ],
+  [
+   "    Array.from(text).forEach(function (ch) {\n      if (ch === ' ' || ch === ' ') { el.appendChild(document.createTextNode(ch)); return; }\n      var c = document.createElement('span'); c.className = cls; c.textContent = ch; c.style.setProperty('--i', out.length); el.appendChild(c); out.push(c);\n    });\n",
+   "    var word = null;  // 영문판: 낱말을 한 덩어리로 묶어 낱말 중간에서 줄이 꺾이지 않게\n    Array.from(text).forEach(function (ch) {\n      if (ch === ' ' || ch === '\\u00a0') { word = null; el.appendChild(document.createTextNode(ch)); return; }\n      if (!word) { word = document.createElement('span'); word.style.whiteSpace = 'nowrap'; el.appendChild(word); }\n      var c = document.createElement('span'); c.className = cls; c.textContent = ch; c.style.setProperty('--i', out.length); word.appendChild(c); out.push(c);\n    });\n"
+  ]
+ ],
+ "assets/v8/home.js": [
+  [
+   "(seq.i + 1) + '번째 컷을 찍어요. 자세를 바꿔 보세요.'",
+   "'Shot ' + (seq.i + 1) + '. Change your pose.'"
+  ],
+  [
+   "dayEl.textContent = dn + '일째'",
+   "dayEl.textContent = 'Day ' + dn"
+  ]
+ ],
+ "assets/v8/platter-render.js": [
+  [
+   "milestone = nx + '일까지 ' + (nx - d0) + '일';",
+   "milestone = (nx - d0) + ' days to day ' + nx;"
+  ]
+ ],
+ "assets/v5.js": [
+  [
+   "'<li><em>' + e[0] + '일째</em>",
+   "'<li><em>Day ' + e[0] + '</em>"
+  ]
+ ]
+}
