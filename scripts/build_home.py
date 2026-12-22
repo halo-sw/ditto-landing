@@ -19,7 +19,7 @@ KO = dict(
     title="Ditto! 통하면 디토해", desc="좋아하는 것을 놓고, 친구의 위젯을 꾹 눌러 가져와요. 친한 친구와 만드는 우리만의 공간, 디토.",
     skip="본문으로 바로 가기", home="디토 홈", cta="앱 받기", store="App Store에서 받기", android="안드로이드 출시 알림 받기",
     h1="통하면 디토해!", sub="좋아하는 것을 놓고, 마음에 들면 꾹 눌러 가져와요.\n친한 친구와 만드는 우리만의 공간이에요.",
-    heart="디토 아이콘. 1.5초 동안 누르면 하트가 터져요",
+    heart="디토 아이콘. 1.5초 동안 누르면 하트가 돌면서 디토돼요",
     core_h="친구와 가까워지는 방법, 디토", core_p="보여 주기 위한 피드 대신,\n친한 친구와 오래 머무는 공간을 만들어요.",
     core=[("플래터를 꾸미고", "사진, 음악, 글을 위젯으로 놓아요. 크기와 자리도 마음대로 바꿔요."),
           ("마음에 들면 디토하고", "친구의 위젯을 꾹 눌러 내 플래터로 가져와요. 누구에게서 왔는지도 남아요."),
@@ -50,7 +50,8 @@ KO = dict(
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시 아카이브", foot="바닥글",
     and_h="안드로이드는 준비하고 있어요", and_p="이메일을 남겨 주시면 앱이 나올 때 가장 먼저 알려 드릴게요.", email="이메일 주소",
     agree="안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. 알림을 보낸 뒤 바로 지워요.", close="닫기",
-    js=dict(hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토했어요!", sending="보내는 중", join="출시 알림 받기",
+    menu=["플래터", "디토", "주파수", "아날로그", "초대장"],
+    js=dict(menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!", sending="보내는 중", join="출시 알림 받기",
             joined="신청이 완료됐어요", already="이미 신청해 주셨어요", joinedSub="안드로이드 앱이 나오면 아래 주소로 알려 드릴게요. 메일을 보낸 뒤에는 바로 지워요.", ok="확인",
             badMail="이메일 주소를 다시 확인해 주세요.", fail="지금은 보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.", andShort="출시 알림", andLong="안드로이드 출시 알림 받기"),
 )
@@ -59,7 +60,7 @@ EN = dict(
     title="Ditto! When it clicks, Ditto", desc="Set out the things you love, and press and hold a friend’s widget to bring it home. Ditto is a place you make with close friends.",
     skip="Skip to content", home="Ditto home", cta="Get the app", store="Get it on the App Store", android="Tell me when Android is ready",
     h1="When it clicks, Ditto!", sub="Set out what you love. Press and hold to keep what you like.\nA place you make with close friends.",
-    heart="Ditto icon. Hold for 1.5 seconds and the heart bursts",
+    heart="Ditto icon. Hold for 1.5 seconds and the heart spins into a Ditto",
     core_h="A closer way to be friends", core_p="Not a feed for showing off. A place to stay a while with the people you know best.",
     core=[("Fill your Platter", "Place photos, music, and words as widgets. Move and resize them any way you like."),
           ("Ditto what you love", "Press and hold a friend’s widget to bring it to your Platter, with their name still on it."),
@@ -90,7 +91,8 @@ EN = dict(
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show archive", foot="Footer",
     and_h="Android is on its way", and_p="Leave your email and you’ll be the first to know when it’s out.", email="Email address",
     agree="I agree to Ditto collecting my email to tell me about the Android launch. It’s deleted right after.", close="Close",
-    js=dict(hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!", sending="Sending", join="Notify me",
+    menu=["Platter", "Ditto", "Frequency", "Analog", "Invites"],
+    js=dict(menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!", sending="Sending", join="Notify me",
             joined="You’re on the list", already="You’re already on the list", joinedSub="We’ll write to the address below when the Android app is out, then delete it.", ok="OK",
             badMail="Please check your email address.", fail="We couldn’t send that. Please try again in a moment.", andShort="Notify me", andLong="Tell me when Android is ready"),
 )
@@ -168,6 +170,10 @@ def page(t):
     safe = "".join(f'<li><div class="ic"><svg {LINE % 1.6}>{i}</svg></div><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in zip(ICONS, t["safe"]))
     faq = "".join(f'<details{" open" if n == 0 else ""}><summary>{e(q)}{CHEV}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(t["faq"]))
     gdefs, gbody = glass("h")
+    arc = "/archive/en/" if t["lang"] == "en" else "/archive/"
+    spots = [("#platter", "platter", ""), ("#screens", "ditto", "1"), ("#screens", "frequency", "4"), (arc + "#h8-analog", "analog", ""), (arc + "#tm", "invitation", "")]
+    eng = ["Platter", "Ditto!", "Frequency", "Analog", "Invitation"] if t["lang"] == "ko" else [""] * 5
+    menu = "".join(f'<li><a href="{href}" data-img="/assets/cast/menu/{img}.webp?v=2"' + (f' data-go="{go}"' if go else "") + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img, go), en in zip(t["menu"], spots, eng))
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": "https://ditto.place/assets/og/home-front.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>
@@ -194,20 +200,26 @@ def page(t):
 </head>
 <body>
 <a class="sr" href="#main">{e(t["skip"])}</a>
-<header class="top"><a class="logo" href="{"/en/" if t["lang"] == "en" else "/"}" aria-label="{e(t["home"])}"><img src="/assets/wordmark.svg" alt="" width="370" height="134"></a>{pill("home_header", True)}</header>
+<header class="gnb x-isl" id="gnb"><div class="x-isl-box" id="xIsl">
+  <div class="x-isl-bar"><a class="logo" href="#main" aria-label="{e(t["home"])}"><img src="/assets/wordmark.svg" alt="" width="66" height="24"></a>
+    <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
+    <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
+  <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/cast/menu/platter-narrow.webp?v=2"><img src="/assets/cast/menu/platter.webp?v=2" alt="" width="480" height="680"></picture></div></nav>
+</div></header>
 <main id="main">
 <section class="hero">
   <div class="hero-t"><h1>{e(t["h1"])}</h1><p class="sub br">{e(t["sub"])}</p>
     <div class="act">{pill("home_hero")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></div>
   <div class="heart" role="button" tabindex="0" aria-label="{e(t["heart"])}">
-    <div class="jelly"><div class="liq"><i></i><i></i><i></i></div><svg viewBox="0 0 110 71" aria-hidden="true"><defs>{gdefs}</defs><g clip-path="url(#hc)">{gbody}</g></svg></div>
+    <div class="jelly"><div class="turn"><div class="face"><div class="liq"><i></i><i></i><i></i></div><svg viewBox="0 0 110 71" aria-hidden="true"><defs>{gdefs}</defs><g clip-path="url(#hc)">{gbody}</g></svg></div></div></div>
     <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
   <template id="bit"><svg class="bit" viewBox="0 0 110 71" aria-hidden="true"><g fill="#C27BF8">{shape()}</g><ellipse cx="17" cy="14" rx="8" ry="3.500" transform="rotate(-43 17 14)" fill="#fff" opacity=".8"/></svg></template>
 </section>
-<section class="sec"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
+<section class="sec" id="platter"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="grid" role="list">{wid}</ul><p class="note">{e(t["wid_n"])}</p></section>
-<section class="scn" aria-label="{e(t["scn_label"])}"><div class="scn-in">
+<section class="scn" id="screens" aria-label="{e(t["scn_label"])}"><div class="scn-in">
   <div class="scn-l"><div class="st" aria-live="polite">{says}</div>
     <div class="ctl"><button type="button" class="ar prev" aria-label="{e(t["prev"])}"><svg {LINE % 2}><path d="M15 6l-6 6 6 6"/></svg></button><div class="dots">{dots}</div><button type="button" class="ar next" aria-label="{e(t["next"])}"><svg {LINE % 2}><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="ph"><div class="st">{phs}</div></div>
