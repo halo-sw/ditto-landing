@@ -8,8 +8,8 @@
   /* 상단 메뉴바: 예전 랜딩의 섬 메뉴 그대로. 지금 보는 곳을 메뉴에 표시한다 */
   var scene = function () {}, at = 0;
   function mark() {
-    var y = innerHeight * .45, r = function (s) { return $(s).getBoundingClientRect(); }, c = r('#platter'), s = r('#screens'), k = -1;
-    if (s.top < y && s.bottom > y) k = at === 4 ? 2 : at === 1 ? 1 : at === 0 ? 0 : -1; else if (c.top < y && s.top >= y) k = 0;
+    var y = innerHeight * .45, r = function (s) { return $(s).getBoundingClientRect(); }, c = r('#platter'), q = r('#frequency'), s = r('#screens'), k = -1;
+    if (s.top < y && s.bottom > y) k = [0, 1, -1, -1, 2][at]; else if (q.top < y && q.bottom > y) k = 2; else if (c.top < y && q.top >= y) k = 0;
     $$('#tabs a').forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, { passive: true });
@@ -58,15 +58,17 @@
     panel.inert = true; glyph.setAttribute('d', gpath(0, 0));
   })();
 
+  /* 하트 두께: 앞면을 복제해 뒷면을 만들고, 그 사이를 얇은 하트로 채운다 */
+  function thick(j, w) {
+    var t = $('.turn', j), f = $('.face', t), k = f.cloneNode(true), N = 26, D = w * .075;
+    for (var i = 0; i < N; i++) { var c = document.createElement('i'), z = (i / (N - 1) - .5) * 2; c.className = 'cut'; c.style.transform = 'translateZ(' + (z * D / 2) + 'px) scale(' + (.945 + .055 * Math.sqrt(1 - z * z * .9)) + ')'; t.insertBefore(c, f); }
+    f.style.transform = 'translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; k.style.transform = 'rotateY(180deg) translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; t.appendChild(k);
+  }
+
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 입체로 두 바퀴 돌고 작은 하트가 퍼진다 (앱 디토 완료 화면과 같은 회전) */
   (function () {
     var b = $('.heart'), j = $('.jelly'), h = $('.hint'), ht = $('span', h), HOLD = 1500, t0 = 0, raf = 0, timer = 0, ox = 0, oy = 0, spin = null;
-    /* 앞면을 복제해 뒷면을 만들고, 그 사이를 얇은 하트로 채워 두께를 준다 */
-    (function () {
-      var t = $('.turn', j), f = $('.face', t), k = f.cloneNode(true), N = 26, D = b.offsetWidth * .075;
-      for (var i = 0; i < N; i++) { var c = document.createElement('i'), z = (i / (N - 1) - .5) * 2; c.className = 'cut'; c.style.transform = 'translateZ(' + (z * D / 2) + 'px) scale(' + (.945 + .055 * Math.sqrt(1 - z * z * .9)) + ')'; t.insertBefore(c, f); }
-      f.style.transform = 'translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; k.style.transform = 'rotateY(180deg) translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; t.appendChild(k);
-    })();
+    thick(j, b.offsetWidth);
     function turn(frames, ms, ease) { if (spin) spin.cancel(); spin = j.animate(frames, { duration: ms, easing: ease }); }
     if (!calm) turn([{ transform: 'scale(.55,.55) rotateY(-540deg)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'scale(1,1) rotateY(0deg)', opacity: 1 }], 1700, 'cubic-bezier(.16,.84,.3,1)');
     function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); }
@@ -102,6 +104,77 @@
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) down(); } });
     b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
+  })();
+
+  /* 이럴 때 써요: 보이는 동안 7초마다 다음 상황으로. 직접 누르면 멈춘다 */
+  (function () {
+    var box = $('.tabs'), tabs = $$('button', box), i = 0, timer = 0, auto = !calm, seen = false;
+    function show(k, focus) {
+      i = (k + tabs.length) % tabs.length;
+      tabs.forEach(function (b, m) { var on = m === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#up' + m).hidden = !on; });
+      var b = tabs[i], x = b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: x, behavior: calm ? 'auto' : 'smooth' });
+      if (focus) b.focus(); run();
+    }
+    function run() { clearTimeout(timer); box.classList.toggle('auto', auto && seen); if (auto && seen) timer = setTimeout(function () { show(i + 1); }, 7000); }
+    function pick(k, f) { auto = false; show(k, f); }
+    tabs.forEach(function (b, m) { b.addEventListener('click', function () { pick(m); ga('use_case', { n: m + 1 }); }); });
+    box.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(i + d, true); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (s) { var v = s[0].isIntersecting; if (v === seen) return; seen = v; if (v) show(i); else run(); }, { threshold: .35 }).observe($('#use'));
+  })();
+
+  /* 젤리 스티커: 끌어서 옮긴다 */
+  $$('.stk').forEach(function (s) {
+    var x = 0, y = 0, sx, sy, on = false;
+    s.addEventListener('pointerdown', function (e) { on = true; sx = e.clientX - x; sy = e.clientY - y; s.classList.add('hold'); try { s.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+    s.addEventListener('pointermove', function (e) { if (!on) return; x = e.clientX - sx; y = e.clientY - sy; s.style.setProperty('--x', x + 'px'); s.style.setProperty('--y', y + 'px'); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { s.addEventListener(n, function () { if (!on) return; on = false; s.classList.remove('hold'); if (!calm) s.animate([{ transform: 'none' }, { transform: 'scale(1.12,.86)' }, { transform: 'scale(.94,1.08)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); }); });
+  });
+
+  /* 우리가 바라는 것: 넘기는 만큼 하트가 돌고, 큰 글은 화면 위아래 끝에서 흐려진다 */
+  (function () {
+    var w = $('.why'), j = $('.jelly', w), L = $$('.why-t span', w), tick = false; thick(j, $('.big', w).offsetWidth);
+    if (calm) return;
+    function f() {
+      tick = false; var r = w.getBoundingClientRect(), H = innerHeight; if (r.top > H || r.bottom < 0) return;
+      j.style.transform = 'rotateY(' + (-r.top / (r.height - H) * 720) + 'deg)';
+      L.forEach(function (s) { var b = s.getBoundingClientRect(), d = Math.abs((b.top + b.height / 2) / H - .5), v = Math.max(0, d - .3) * 60; s.style.filter = v > .3 ? 'blur(' + Math.min(14, v).toFixed(1) + 'px)' : ''; });
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(f); } }, { passive: true }); f();
+  })();
+
+  /* 주파수: 교류를 누를수록 점이 켜지고 색이 바뀐다. 기준은 앱과 같다 (10점, 서로 다른 4일) */
+  (function () {
+    var w = $('.fq'), cv = $('canvas', w), c = cv.getContext('2d'), nm = $('.fq-s b', w), ln = $('.fq-s span', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
+    var PAL = [['#8E919E', '#A5A3B4'], ['#2BC4A8', '#7BE5CF'], ['#5A5BF2', '#A79BFF'], ['#AA4AF4', '#FA97E2']], NX = 21, NY = 9, PK = [2, 6, 10, 14, 18], HT = [.45, .75, 1, .8, .5];
+    var pts = 0, n = 0, day = 1, st = 0, lv = .16, to = .16, hit = 0, seen = false, raf = 0, done = false, one = document.createElement('button');
+    one.type = 'button'; one.className = 'one';
+    function mix(a, b, t) { var p = function (h, i) { return parseInt(h.substr(i, 2), 16); }; return 'rgb(' + [1, 3, 5].map(function (i) { return Math.round(p(a, i) + (p(b, i) - p(a, i)) * t); }).join() + ')'; }
+    function draw(now) {
+      var W = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1), g = W / NX, H = g * NY, t = now / 1000, P = PAL[st];
+      if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); lv += (to - lv) * (calm ? 1 : .06); hit *= .94;
+      for (var x = 0; x < NX; x++) {
+        var h = .12; PK.forEach(function (k, i) { h = Math.max(h, HT[i] * Math.max(0, 1 - Math.abs(x - k) / 2.4)); });
+        h = Math.min(1, h * lv * (st === 3 ? 1.05 + .12 * Math.sin(t * 3) : 1 + .3 * Math.sin(t * 2 + x * .7)) + hit * .3 * Math.max(0, Math.sin(x * .9 + t * 9)));
+        for (var y = 0; y < NY; y++) {
+          var on = Math.max(0, Math.min(1, h * 5 - Math.abs(y - 4) + .5)), X = (x + .5) * g, Y = (y + .5) * g;
+          c.globalAlpha = 1; c.fillStyle = '#2C2536'; c.beginPath(); c.arc(X, Y, g * .3, 0, 7); c.fill();
+          if (on > .02) { c.globalAlpha = on; c.fillStyle = mix(P[0], P[1], .5 + .5 * Math.sin(x * .5 + y * .4 + t * .9)); c.beginPath(); c.arc(X, Y, g * (.3 + .06 * on), 0, 7); c.fill(); c.globalAlpha = on * .5; c.fillStyle = '#fff'; c.beginPath(); c.arc(X - g * .1, Y - g * .12, g * .07, 0, 7); c.fill(); }
+        }
+      }
+      raf = seen && !calm ? requestAnimationFrame(draw) : 0;
+    }
+    function put(m) {
+      st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', PAL[st][1]);
+      nm.textContent = done ? T.friend : T.stage[st]; ln.textContent = done ? '' : T.line[st]; dl.textContent = m ? T.day.replace('%d', day) + ', ' + m : T.day.replace('%d', day);
+      if (st === 3 || done) { one.textContent = done ? T.again : T.send; if (!one.parentNode) { var had = box.contains(document.activeElement); box.replaceChildren(one); if (had) one.focus({ preventScroll: true }); } }
+      else if (one.parentNode) box.replaceChildren.apply(box, bs);
+      if (calm) requestAnimationFrame(draw);
+    }
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { pts += +b.dataset.p; if (n) day += 1 + (n % 3); n++; hit = 1; put(T.act[i]); }); });
+    one.addEventListener('click', function () { if (done) { done = false; pts = n = 0; day = 1; } else { done = true; hit = 1.6; ga('freq_friend'); } put(''); });
+    new IntersectionObserver(function (s) { seen = s[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw); }).observe(cv);
+    put('');
   })();
 
   /* 앱 화면 넘기기 */
