@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""ditto.place 영문판 만들기: 한국어 랜딩(index.html)과 그 스크립트에서 /en/ 을 찍어 낸다.
+"""졸업전시 아카이브(/archive/) 영문판 만들기: archive/index.html과 그 스크립트에서 /archive/en/ 을 찍어 낸다.
+첫 화면(/, /en/)은 이 스크립트가 아니라 scripts/build_home.py 가 만든다.
 
-  python3 scripts/build_en.py          # en/index.html, assets/en/** 를 새로 만든다
+  python3 scripts/build_en.py          # archive/en/index.html, assets/en/** 를 새로 만든다
   python3 scripts/build_en.py --check  # 만들지 않고 번역이 빠진 문구만 보여 준다
 
 사전
@@ -116,7 +117,7 @@ def main():
     missing[SIM[0]] = miss
 
     # 첫 화면
-    src = pre((ROOT / "index.html").read_text(encoding="utf-8"), "index.html", rules, errors)
+    src = pre((ROOT / "archive/index.html").read_text(encoding="utf-8"), "index.html", rules, errors)
     miss = []
     out = apply(src, "html", table, miss)
     missing["index.html"] = miss
@@ -127,9 +128,9 @@ def main():
     out = out.replace('<html lang="ko"', '<html lang="en"', 1)
     out = out.replace("toLocaleString('ko-KR')", "toLocaleString('en-US')")
     out = re.sub(r'(<meta property="og:locale" content=")ko_KR', r"\1en_US", out)
-    out = re.sub(r'(<link rel="canonical" href=")https://ditto\.place/?(")', r"\1https://ditto.place/en/\2", out)
-    out = re.sub(r'(<meta property="og:url" content=")https://ditto\.place/?(")', r"\1https://ditto.place/en/\2", out)
-    outputs["en/index.html"] = out
+    out = re.sub(r'(<link rel="canonical" href=")https://ditto\.place/archive/?(")', r"\1https://ditto.place/archive/en/\2", out)
+    out = re.sub(r'(<meta property="og:url" content=")https://ditto\.place/archive/?(")', r"\1https://ditto.place/archive/en/\2", out)
+    outputs["archive/en/index.html"] = out
 
     # 가운뎃점 대신 쉼표와 & (디토 문구 규칙). 원본 코드가 이어 붙이는 구분자도 영문판에서는 바꾼다.
     for rel in outputs:

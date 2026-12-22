@@ -852,7 +852,7 @@
     if (window.DITTO_ANDROID_URL) { btn.addEventListener('click', function () { location.href = window.DITTO_ANDROID_URL; }); return; }
     var d = document.createElement('dialog'); d.className = 'x-and'; d.id = 'xAnd'; d.setAttribute('aria-labelledby', 'xAndH');
     var mail = 'mailto:support@ditto.place?subject=' + encodeURIComponent('안드로이드 사전 예약') + '&body=' + encodeURIComponent('안드로이드 앱이 나오면 이 주소로 알려 주세요.');
-    d.innerHTML = '<form class="x-and-in" novalidate><img src="assets/v8/appicon.webp" alt="" width="104" height="104"><h4 id="xAndH">안드로이드는 준비하고 있어요</h4>' +
+    d.innerHTML = '<form class="x-and-in" novalidate><img src="/assets/v8/appicon.webp" alt="" width="104" height="104"><h4 id="xAndH">안드로이드는 준비하고 있어요</h4>' +
       '<p>이메일을 남겨 주시면 안드로이드 앱이 나올 때 가장 먼저 알려 드릴게요.</p>' +
       '<label class="x-and-f"><span class="x-sr">이메일</span><input type="email" id="xAndE" inputmode="email" autocomplete="email" placeholder="이메일 주소" maxlength="254" required></label>' +
       '<label class="x-and-c"><input type="checkbox" id="xAndOk"><span>안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. <small>알림을 보낸 뒤 바로 지워요. <a href="/privacy/" target="_blank" rel="noopener">개인정보 처리방침</a></small></span></label>' +
@@ -901,7 +901,7 @@
       if (!el) {
         if (!p) return;
         el = document.createElement('div');
-        el.innerHTML = '<div class="h8-scr"><div class="h8-scr-in"><div class="h8-hb"><img src="assets/rooms/rav-' + o[1] + '.webp" alt="" width="38" height="38" loading="lazy"><div><b></b><span></span></div></div><div class="dpl"></div></div></div>';
+        el.innerHTML = '<div class="h8-scr"><div class="h8-scr-in"><div class="h8-hb"><img src="/assets/rooms/rav-' + o[1] + '.webp" alt="" width="38" height="38" loading="lazy"><div><b></b><span></span></div></div><div class="dpl"></div></div></div>';
         var hb = $('.h8-hb', el); hb.style.setProperty('--hb-a', p.handleStyle.top); hb.style.setProperty('--hb-b', p.handleStyle.bottom);
         $('b', hb).textContent = p.name; $('span', hb).textContent = '@' + o[0];
         trio.appendChild(el); DP.create($('.dpl', el), { widgets: clone(p.widgets), editable: false, removable: false });
