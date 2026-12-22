@@ -1,0 +1,57 @@
+"""디토 겹하트를 실제 입체로 만든다: 윤곽은 앱 아이콘 그대로, 안쪽은 풍선처럼 부풀린 곡면.
+얇은 막에 공기를 넣은 모양(푸아송 방정식)을 푼다. 한 개만 만들고, 그릴 때 두 개를 앞뒤로 살짝 겹쳐 놓는다. 결과 = assets/home/heart-mesh.js"""
+import base64
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import gaussian_filter, map_coordinates
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+
+G, PAD, DEPTH = .125, 2.0, 15.5            # 격자 간격, 여백, 가장 두꺼운 곳의 절반 두께 (윤곽은 110 x 71)
+CX, CY, NA, NR = 38.15, 32.0, 320, 28       # 그물의 중심, 둘레 칸, 안쪽 칸
+
+
+def inside(x, y, dx=0.0):
+    x = x - dx
+    a, b = (x - 38.15) + (y - 38.14), (y - 38.14) - (x - 38.15)      # 45도 돌린 네모
+    r, q = 20 * 2 ** .5, 4.2
+    sq = (np.abs(a) <= r) & (np.abs(b) <= r)
+    tip = (a > r - q * 2 ** .5) & (b > r - q * 2 ** .5)               # 아래 끝은 둥글게
+    c = r - q * 2 ** .5
+    sq &= ~tip | ((a - c) ** 2 + (b - c) ** 2 <= 2 * q * q)
+    return sq | ((x - 24.01) ** 2 + (y - 24) ** 2 <= 400) | ((x - 52.29) ** 2 + (y - 24) ** 2 <= 400)
+
+
+xs, ys = np.arange(-PAD, 112, G), np.arange(-PAD, 73, G)
+X, Y = np.meshgrid(xs, ys)
+
+
+def inflate(dx):
+    m = inside(X, Y, dx); idx = -np.ones(m.shape, int); idx[m] = np.arange(m.sum()); n = m.sum(); me = idx[m]
+    r, c, v = [me], [me], [np.full(n, 4.0)]
+    for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
+        o = np.roll(idx, s, ax)[m]; k = o >= 0; r.append(me[k]); c.append(o[k]); v.append(np.full(k.sum(), -1.0))
+    A = coo_matrix((np.concatenate(v), (np.concatenate(r), np.concatenate(c))), shape=(n, n)).tocsc()
+    u = np.zeros(m.shape); u[m] = spsolve(A, np.ones(n)); return u / u.max()
+
+
+U = gaussian_filter(inflate(0.0), 5) * DEPTH ** 2
+gy, gx = np.gradient(U, G)
+
+th = np.arange(NA) / NA * 2 * np.pi; dc, ds = np.cos(th), np.sin(th)
+R = np.zeros(NA)
+for s in np.arange(0, 70, .02): R = np.where(inside(CX + dc * s, CY + ds * s), s, R)
+at = lambda F, x, y: map_coordinates(F, [(y + PAD) / G, (x + PAD) / G], order=1)
+P, N = [], []
+for i in range(NR + 1):
+    f = 1 - (1 - i / NR) ** 2                # 가장자리로 갈수록 촘촘하게
+    d = R * f; x, y = CX + dc * d, CY + ds * d
+    e = np.minimum(d, np.maximum(R - 1.0, 0)); ex, ey = CX + dc * e, CY + ds * e
+    u = np.where(d > R - 1.0, at(U, ex, ey) * np.clip(R - d, 0, 1), at(U, x, y))
+    z = np.sqrt(np.maximum(u, 0)); n = np.stack([-at(gx, ex, ey), -at(gy, ex, ey), 2 * z]); n /= np.linalg.norm(n, axis=0) + 1e-9
+    P.append(np.stack([(x - CX) / 55, (35.5 - y) / 55, z / 55], 1)); N.append(np.stack([n[0], -n[1], n[2]], 1))
+P, N = np.array(P), np.array(N)
+q = np.round(np.concatenate([P, N], 2) * 32767).astype('<i2')
+out = Path(__file__).resolve().parent.parent / 'assets/home/heart-mesh.js'
+out.write_text('/* scripts/heart_mesh.py 가 만든다. 직접 고치지 않는다 */\nwindow.HEART_MESH={a:%d,r:%d,d:"%s"};\n' % (NA, NR, base64.b64encode(q.tobytes()).decode()))
+print('점', P.shape, '두께', P[..., 2].max() * 110, '파일 KB', out.stat().st_size // 1024, '윤곽', R.min(), R.max())

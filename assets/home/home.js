@@ -9,7 +9,7 @@
   var scene = function () {}, at = 0;
   function mark() {
     var y = innerHeight * .45, r = function (s) { return $(s).getBoundingClientRect(); }, c = r('#platter'), q = r('#frequency'), s = r('#screens'), k = -1;
-    if (s.top < y && s.bottom > y) k = [0, 1, -1, -1, 2][at]; else if (q.top < y && q.bottom > y) k = 2; else if (c.top < y && q.top >= y) k = 0;
+    if (s.top < y && s.bottom > y) k = at === 4 ? 2 : at === 1 ? 1 : at === 0 ? 0 : -1; else if (q.top < y && q.bottom > y) k = 2; else if (c.top < y && s.top >= y) k = 0;
     $$('#tabs a').forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, { passive: true });
@@ -58,38 +58,41 @@
     panel.inert = true; glyph.setAttribute('d', gpath(0, 0));
   })();
 
-  /* 하트 두께: 앞면을 복제해 뒷면을 만들고, 그 사이를 얇은 하트로 채운다 */
-  function thick(j, w) {
-    var t = $('.turn', j), f = $('.face', t), k = f.cloneNode(true), N = 26, D = w * .075;
-    for (var i = 0; i < N; i++) { var c = document.createElement('i'), z = (i / (N - 1) - .5) * 2; c.className = 'cut'; c.style.transform = 'translateZ(' + (z * D / 2) + 'px) scale(' + (.945 + .055 * Math.sqrt(1 - z * z * .9)) + ')'; t.insertBefore(c, f); }
-    f.style.transform = 'translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; k.style.transform = 'rotateY(180deg) translateZ(' + (D / 2 + .5) + 'px) scale(.965)'; t.appendChild(k);
-  }
-
-  /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 입체로 두 바퀴 돌고 작은 하트가 퍼진다 (앱 디토 완료 화면과 같은 회전) */
+  /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */
   (function () {
-    var b = $('.heart'), j = $('.jelly'), h = $('.hint'), ht = $('span', h), HOLD = 1500, t0 = 0, raf = 0, timer = 0, ox = 0, oy = 0, spin = null;
-    thick(j, b.offsetWidth);
-    function turn(frames, ms, ease) { if (spin) spin.cancel(); spin = j.animate(frames, { duration: ms, easing: ease }); }
-    if (!calm) turn([{ transform: 'scale(.55,.55) rotateY(-540deg)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'scale(1,1) rotateY(0deg)', opacity: 1 }], 1700, 'cubic-bezier(.16,.84,.3,1)');
+    var b = $('.heart'), h = $('.hint'), ht = $('span', h), cv = $('canvas', b), H = window.HEART3D && HEART3D(cv), HOLD = 1500, t0 = 0, hold = false, timer = 0, ox = 0, oy = 0;
+    var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null;
+    if (H) b.classList.add('on3d');
     function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); }
     function back(ms) { clearTimeout(timer); timer = setTimeout(function () { say(T.hold); }, ms); }
-    function set(p) { h.style.setProperty('--p', p); if (!calm) j.style.transform = p ? 'scale(' + (1 - p * .06) + ',' + (1 - p * .06) + ') rotateY(' + (-p * 26) + 'deg)' : ''; }
-    function tick(n) {
-      var p = Math.min(1, (n - t0) / HOLD); set(p);
-      if (p < 1) { raf = requestAnimationFrame(tick); return; }
-      raf = 0; pop();
+    function go(turns, ms, grow) { spin = { a: turns * Math.PI * 2, ms: ms, t: performance.now(), grow: grow }; }
+    function frame(n) {
+      raf = 0; var dt = Math.min(.04, (n - (last || n)) / 1000), s = n / 1000; last = n;
+      if (hold) { p = Math.min(1, (n - t0) / HOLD); h.style.setProperty('--p', p); if (p >= 1) { hold = false; p = 0; h.style.setProperty('--p', 0); pop(); } }
+      press += ((hold ? .25 + p * .75 : 0) - press) * Math.min(1, dt * 9); mx += (tx - mx) * Math.min(1, dt * 6); my += (ty - my) * Math.min(1, dt * 6);
+      var ry = -.20 + .20 * Math.sin(s * .9) + mx * .5 - press * .42, rx = -.06 + .06 * Math.sin(s * .7) + my * .28 + press * .10, z = 1 - press * .08;
+      if (spin) { var q = Math.min(1, (n - spin.t) / spin.ms), e = 1 - Math.pow(1 - q, 3.4); ry += spin.a * (e - 1); z *= spin.grow ? .4 + .6 * Math.min(1, e * 1.05) : 1 + .1 * Math.sin(q * Math.PI); if (q >= 1) { spin = null; pry = null; } }
+      // 젤리: 도는 속도만큼 뒤틀렸다가 출렁이며 돌아온다
+      var v = pry === null || !dt ? 0 : (ry - pry) / dt; pry = ry;
+      twv += ((Math.max(-.5, Math.min(.5, v * .045)) - tw) * 170 - twv * 11) * dt; tw += twv * dt; sqv += (-sq * 260 - sqv * 9) * dt; sq += sqv * dt;
+      H.draw({ ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
+      if (seen) raf = requestAnimationFrame(frame);
     }
-    function down() { if (raf) return; if (spin) spin.cancel(); clearTimeout(timer); say(T.holding); t0 = performance.now(); raf = requestAnimationFrame(tick); }
-    function up() { if (!raf) return; cancelAnimationFrame(raf); raf = 0; settle(); say(T.early); back(2200); }
-    function settle() {
-      var from = j.style.transform; set(0); j.style.transform = '';
-      if (!calm && from) turn([{ transform: from }, { transform: 'scale(1,1) rotateY(0deg)' }], 420, 'ease-out');
-    }
+    function still() { if (H) H.draw({ ry: -.24, rx: -.06, t: 1 }); }
+    if (H && !calm) {
+      go(1.5, 1900, true); raf = requestAnimationFrame(frame);
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; pry = null; raf = requestAnimationFrame(frame); } }).observe(b);
+      if (matchMedia('(hover: hover)').matches) $('.hero').addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / innerWidth * 2)); ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / innerHeight * 2)); });
+    } else { still(); addEventListener('resize', still); }
+    /* 3D를 그리지 않을 때(움직임 줄이기, WebGL 없는 기기)는 시간만 잰다 */
+    function plain(n) { if (!hold) return; p = Math.min(1, (n - t0) / HOLD); h.style.setProperty('--p', p); if (p < 1) return requestAnimationFrame(plain); hold = false; h.style.setProperty('--p', 0); pop(); }
+    function down() { if (hold) return; hold = true; p = 0; clearTimeout(timer); say(T.holding); t0 = performance.now(); if (!H || calm) requestAnimationFrame(plain); }
+    function up() { if (!hold) return; hold = false; p = 0; h.style.setProperty('--p', 0); sqv += .9; say(T.early); back(2200); }
     function pop() {
-      say(T.done); back(3200); set(0); j.style.transform = ''; ga('hero_ditto');
+      say(T.done); back(3200); ga('hero_ditto');
       try { if (navigator.vibrate) navigator.vibrate([18, 40, 26]); } catch (e) {}
       if (calm) return;
-      turn([{ transform: 'scale(.94,.94) rotateY(-26deg)' }, { transform: 'scale(1.08,1.08) rotateY(360deg)', offset: .42 }, { transform: 'scale(1,1) rotateY(720deg)' }], 1900, 'cubic-bezier(.2,.75,.25,1)');
+      if (H) { go(2, 2100, false); sqv -= 2.4; }
       var W = b.offsetWidth;
       for (var i = 0; i < 22; i++) {
         var d = $('#bit').content.firstElementChild.cloneNode(true), a = -Math.PI * (.06 + .88 * (i + Math.random() * .7) / 22), r = W * (.34 + Math.random() * .3), s = .5 + Math.random() * 1.1;
@@ -99,47 +102,11 @@
       }
     }
     b.addEventListener('pointerdown', function (e) { if (e.button) return; ox = e.clientX; oy = e.clientY; try { b.setPointerCapture(e.pointerId); } catch (x) {} down(); });
-    b.addEventListener('pointermove', function (e) { if (raf && Math.hypot(e.clientX - ox, e.clientY - oy) > 24) up(); });
+    b.addEventListener('pointermove', function (e) { if (hold && Math.hypot(e.clientX - ox, e.clientY - oy) > 24) up(); });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, up); });
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) down(); } });
     b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
-  })();
-
-  /* 이럴 때 써요: 보이는 동안 7초마다 다음 상황으로. 직접 누르면 멈춘다 */
-  (function () {
-    var box = $('.tabs'), tabs = $$('button', box), i = 0, timer = 0, auto = !calm, seen = false;
-    function show(k, focus) {
-      i = (k + tabs.length) % tabs.length;
-      tabs.forEach(function (b, m) { var on = m === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#up' + m).hidden = !on; });
-      var b = tabs[i], x = b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: x, behavior: calm ? 'auto' : 'smooth' });
-      if (focus) b.focus(); run();
-    }
-    function run() { clearTimeout(timer); box.classList.toggle('auto', auto && seen); if (auto && seen) timer = setTimeout(function () { show(i + 1); }, 7000); }
-    function pick(k, f) { auto = false; show(k, f); }
-    tabs.forEach(function (b, m) { b.addEventListener('click', function () { pick(m); ga('use_case', { n: m + 1 }); }); });
-    box.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(i + d, true); } });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (s) { var v = s[0].isIntersecting; if (v === seen) return; seen = v; if (v) show(i); else run(); }, { threshold: .35 }).observe($('#use'));
-  })();
-
-  /* 젤리 스티커: 끌어서 옮긴다 */
-  $$('.stk').forEach(function (s) {
-    var x = 0, y = 0, sx, sy, on = false;
-    s.addEventListener('pointerdown', function (e) { on = true; sx = e.clientX - x; sy = e.clientY - y; s.classList.add('hold'); try { s.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
-    s.addEventListener('pointermove', function (e) { if (!on) return; x = e.clientX - sx; y = e.clientY - sy; s.style.setProperty('--x', x + 'px'); s.style.setProperty('--y', y + 'px'); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { s.addEventListener(n, function () { if (!on) return; on = false; s.classList.remove('hold'); if (!calm) s.animate([{ transform: 'none' }, { transform: 'scale(1.12,.86)' }, { transform: 'scale(.94,1.08)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); }); });
-  });
-
-  /* 우리가 바라는 것: 넘기는 만큼 하트가 돌고, 큰 글은 화면 위아래 끝에서 흐려진다 */
-  (function () {
-    var w = $('.why'), j = $('.jelly', w), L = $$('.why-t span', w), tick = false; thick(j, $('.big', w).offsetWidth);
-    if (calm) return;
-    function f() {
-      tick = false; var r = w.getBoundingClientRect(), H = innerHeight; if (r.top > H || r.bottom < 0) return;
-      j.style.transform = 'rotateY(' + (-r.top / (r.height - H) * 720) + 'deg)';
-      L.forEach(function (s) { var b = s.getBoundingClientRect(), d = Math.abs((b.top + b.height / 2) / H - .5), v = Math.max(0, d - .3) * 60; s.style.filter = v > .3 ? 'blur(' + Math.min(14, v).toFixed(1) + 'px)' : ''; });
-    }
-    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(f); } }, { passive: true }); f();
   })();
 
   /* 주파수: 교류를 누를수록 점이 켜지고 색이 바뀐다. 기준은 앱과 같다 (10점, 서로 다른 4일) */
@@ -158,14 +125,14 @@
         h = Math.min(1, h * lv * (st === 3 ? 1.05 + .12 * Math.sin(t * 3) : 1 + .3 * Math.sin(t * 2 + x * .7)) + hit * .3 * Math.max(0, Math.sin(x * .9 + t * 9)));
         for (var y = 0; y < NY; y++) {
           var on = Math.max(0, Math.min(1, h * 5 - Math.abs(y - 4) + .5)), X = (x + .5) * g, Y = (y + .5) * g;
-          c.globalAlpha = 1; c.fillStyle = '#2C2536'; c.beginPath(); c.arc(X, Y, g * .3, 0, 7); c.fill();
+          c.globalAlpha = 1; c.fillStyle = '#E9E2F1'; c.beginPath(); c.arc(X, Y, g * .3, 0, 7); c.fill();
           if (on > .02) { c.globalAlpha = on; c.fillStyle = mix(P[0], P[1], .5 + .5 * Math.sin(x * .5 + y * .4 + t * .9)); c.beginPath(); c.arc(X, Y, g * (.3 + .06 * on), 0, 7); c.fill(); c.globalAlpha = on * .5; c.fillStyle = '#fff'; c.beginPath(); c.arc(X - g * .1, Y - g * .12, g * .07, 0, 7); c.fill(); }
         }
       }
       raf = seen && !calm ? requestAnimationFrame(draw) : 0;
     }
     function put(m) {
-      st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', PAL[st][1]);
+      st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', ['#6B6D7C', '#138A76', '#5A5BF2', '#9A36F0'][st]);
       nm.textContent = done ? T.friend : T.stage[st]; ln.textContent = done ? '' : T.line[st]; dl.textContent = m ? T.day.replace('%d', day) + ', ' + m : T.day.replace('%d', day);
       if (st === 3 || done) { one.textContent = done ? T.again : T.send; if (!one.parentNode) { var had = box.contains(document.activeElement); box.replaceChildren(one); if (had) one.focus({ preventScroll: true }); } }
       else if (one.parentNode) box.replaceChildren.apply(box, bs);
