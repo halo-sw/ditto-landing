@@ -70,7 +70,7 @@
       raf = 0; var dt = Math.min(.04, (n - (last || n)) / 1000), s = n / 1000; last = n;
       if (hold) { p = Math.min(1, (n - t0) / HOLD); h.style.setProperty('--p', p); if (p >= 1) { hold = false; p = 0; h.style.setProperty('--p', 0); pop(); } }
       press += ((hold ? .25 + p * .75 : 0) - press) * Math.min(1, dt * 9); mx += (tx - mx) * Math.min(1, dt * 6); my += (ty - my) * Math.min(1, dt * 6);
-      var ry = -.20 + .20 * Math.sin(s * .9) + mx * .5 - press * .42, rx = -.06 + .06 * Math.sin(s * .7) + my * .28 + press * .10, z = 1 - press * .08;
+      var ry = -.05 + .20 * Math.sin(s * .9) + mx * .5 - press * .42, rx = .20 + .06 * Math.sin(s * .7) + my * .28 + press * .10, z = 1 - press * .08;
       if (spin) { var q = Math.min(1, (n - spin.t) / spin.ms), e = 1 - Math.pow(1 - q, 3.4); ry += spin.a * (e - 1); z *= spin.grow ? .4 + .6 * Math.min(1, e * 1.05) : 1 + .1 * Math.sin(q * Math.PI); if (q >= 1) { spin = null; pry = null; } }
       // 젤리: 도는 속도만큼 뒤틀렸다가 출렁이며 돌아온다
       var v = pry === null || !dt ? 0 : (ry - pry) / dt; pry = ry;
@@ -78,7 +78,7 @@
       H.draw({ ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
       if (seen) raf = requestAnimationFrame(frame);
     }
-    function still() { if (H) H.draw({ ry: -.24, rx: -.06, t: 1 }); }
+    function still() { if (H) H.draw({ ry: -.04, rx: .22, t: 1 }); }
     if (H && !calm) {
       go(1.5, 1900, true); raf = requestAnimationFrame(frame);
       new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; pry = null; raf = requestAnimationFrame(frame); } }).observe(b);

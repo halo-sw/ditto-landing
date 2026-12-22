@@ -1,5 +1,5 @@
 """디토 겹하트를 실제 입체로 만든다: 윤곽은 앱 아이콘 그대로, 안쪽은 풍선처럼 부풀린 곡면.
-얇은 막에 공기를 넣은 모양(푸아송 방정식)을 푼다. 한 개만 만들고, 그릴 때 두 개를 앞뒤로 살짝 겹쳐 놓는다. 결과 = assets/home/heart-mesh.js"""
+디토 아이콘은 하트 두 개가 아니라 하나의 덩어리다. 전체 윤곽을 한 번에 부풀린다(푸아송 방정식). 결과 = assets/home/heart-mesh.js"""
 import base64
 from pathlib import Path
 import numpy as np
@@ -7,12 +7,11 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
-G, PAD, DEPTH = .125, 2.0, 15.5            # 격자 간격, 여백, 가장 두꺼운 곳의 절반 두께 (윤곽은 110 x 71)
-CX, CY, NA, NR = 38.15, 32.0, 320, 28       # 그물의 중심, 둘레 칸, 안쪽 칸
+G, PAD, DEPTH = .125, 2.0, 17.5            # 격자 간격, 여백, 가장 두꺼운 곳의 절반 두께 (윤곽은 110 x 71)
+CX, CY, NA, NR = 55.0, 31.0, 448, 28       # 그물의 중심, 둘레 칸, 안쪽 칸
 
 
-def inside(x, y, dx=0.0):
-    x = x - dx
+def one(x, y):
     a, b = (x - 38.15) + (y - 38.14), (y - 38.14) - (x - 38.15)      # 45도 돌린 네모
     r, q = 20 * 2 ** .5, 4.2
     sq = (np.abs(a) <= r) & (np.abs(b) <= r)
@@ -22,12 +21,16 @@ def inside(x, y, dx=0.0):
     return sq | ((x - 24.01) ** 2 + (y - 24) ** 2 <= 400) | ((x - 52.29) ** 2 + (y - 24) ** 2 <= 400)
 
 
+def inside(x, y):
+    return one(x, y) | one(x - 33.70, y)
+
+
 xs, ys = np.arange(-PAD, 112, G), np.arange(-PAD, 73, G)
 X, Y = np.meshgrid(xs, ys)
 
 
-def inflate(dx):
-    m = inside(X, Y, dx); idx = -np.ones(m.shape, int); idx[m] = np.arange(m.sum()); n = m.sum(); me = idx[m]
+def inflate():
+    m = inside(X, Y); idx = -np.ones(m.shape, int); idx[m] = np.arange(m.sum()); n = m.sum(); me = idx[m]
     r, c, v = [me], [me], [np.full(n, 4.0)]
     for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
         o = np.roll(idx, s, ax)[m]; k = o >= 0; r.append(me[k]); c.append(o[k]); v.append(np.full(k.sum(), -1.0))
@@ -35,7 +38,7 @@ def inflate(dx):
     u = np.zeros(m.shape); u[m] = spsolve(A, np.ones(n)); return u / u.max()
 
 
-U = gaussian_filter(inflate(0.0), 5) * DEPTH ** 2
+U = gaussian_filter(inflate(), 8) * DEPTH ** 2
 gy, gx = np.gradient(U, G)
 
 th = np.arange(NA) / NA * 2 * np.pi; dc, ds = np.cos(th), np.sin(th)

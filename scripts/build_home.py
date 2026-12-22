@@ -110,7 +110,7 @@ def shape():
 
 
 # 3D 하트를 찍은 그림: 카드, 맨 아래, WebGL이 없는 기기의 첫 화면에 쓴다 (모델: heart_mesh.py, heart3d.js)
-HEART = '<img class="mini" src="/assets/home/heart3d.webp" alt="" width="720" height="434">'
+HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=2" alt="" width="720" height="418">'
 
 
 def freq():
