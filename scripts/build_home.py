@@ -101,6 +101,18 @@ def v(p):
     return f"{p}?v={ver(p)}"
 
 
+# 링크를 공유할 때 뜨는 그림과 글. 예전 첫 화면과 같은 값이에요
+OG_IMG = "https://ditto.place/assets/og/home-front.jpg"
+OG = {
+    'ko': ('Ditto! IYKYK Place',
+           '내 공간을 꾸미고 친구들과 공유하세요. 친구의 위젯을 꾹 눌러 가져오며 함께 나누는 iOS 앱, 우리만의 공간 Ditto!',
+           '푸른 배경에 떠 있는 인물과 플래터 위젯, 흰색 디토 로고'),
+    'en': ('Ditto! IYKYK Place',
+           'Decorate a space of your own and share it with friends. Ditto! is an iOS app where you long-press a friend’s widget to keep it, a space that’s just for us.',
+           'A person and Platter widgets floating on a blue background, with the white Ditto logo'),
+}
+
+
 def page(t):
     e = html.escape
     pill = lambda ct, small=False: f'<a class="pill{" s" if small else ""}" href="{e(STORE % ct)}">{"" if small else APPLE}{e(t["cta"] if small else t["store"])}</a>'
@@ -136,7 +148,7 @@ def page(t):
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
-                     "url": t["url"], "image": "https://ditto.place/assets/og/home-simple.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
+                     "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{t["lang"]}" class="home at-top">
 <head>
@@ -150,9 +162,10 @@ def page(t):
 <link rel="canonical" href="{t["url"]}">
 <link rel="alternate" hreflang="ko" href="https://ditto.place/"><link rel="alternate" hreflang="en" href="https://ditto.place/en/"><link rel="alternate" hreflang="x-default" href="https://ditto.place/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ditto!"><meta property="og:locale" content="{t["locale"]}">
-<meta property="og:url" content="{t["url"]}"><meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="https://ditto.place/assets/og/home-simple.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{t["url"]}"><meta property="og:title" content="{e(OG[t["lang"]][0])}"><meta property="og:description" content="{e(OG[t["lang"]][1])}">
+<meta property="og:image" content="{OG_IMG}"><meta property="og:image:alt" content="{e(OG[t["lang"]][2])}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(OG[t["lang"]][0])}"><meta name="twitter:description" content="{e(OG[t["lang"]][1])}">
+<meta name="twitter:image" content="{OG_IMG}"><meta name="twitter:image:alt" content="{e(OG[t["lang"]][2])}">
 <meta name="theme-color" content="#F4ECFD">
 <link rel="icon" href="/favicon.ico?v=17ac6ecb5f" sizes="16x16 24x24 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-17ac6ecb5f.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17ac6ecb5f">
 <link rel="preload" href="/assets/home/pretendard-home.woff2" as="font" type="font/woff2" crossorigin>
