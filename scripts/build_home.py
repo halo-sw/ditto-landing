@@ -115,7 +115,7 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=2"
+MENU = "/assets/home/menu/%s.webp?v=3"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
@@ -196,7 +196,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=2"><img src="/assets/home/menu/ditto.webp?v=2" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=3"><img src="/assets/home/menu/ditto.webp?v=3" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
