@@ -133,6 +133,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .grid p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--body)}
 .pic{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--soft)}
 .pic .mini{width:54%;height:auto}
+.hop{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hop:focus-visible{outline:3px solid #AA4AF4;outline-offset:-6px}
+.hop canvas{display:none;position:absolute;left:5%;top:50%;width:90%;aspect-ratio:720/460;translate:0 -50%;pointer-events:none}.hop.on3d canvas{display:block}.hop.on3d .mini{visibility:hidden}
+.hop i{position:absolute;left:32%;top:74%;width:36%;height:7%;border-radius:50%;background:var(--glow,#AA4AF4);filter:blur(9px);opacity:.3}
 /* 앱의 라이브 주파수 카드 113x151 (DittoTab.liveFreqCell). --u = 앱의 1pt */
 .w2:has(.live){container-type:inline-size}
 .live{--u:.4cqw;position:relative;display:flex;flex-direction:column;align-items:center;width:calc(113*var(--u));height:calc(151*var(--u));padding-top:calc(14*var(--u));border-radius:calc(16*var(--u));background:#fff;box-shadow:0 14px 28px -18px rgba(60,30,120,.35)}
@@ -168,7 +171,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .pic:has(>.ph){background:linear-gradient(150deg,#ECE8FD,#F9E6F6)}.pic>.ph{position:absolute;left:21%;top:9%;width:58%;font-size:16px}
 .two{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6cqw}.two figure{position:relative;margin:0;width:38cqw;aspect-ratio:1}
 .two figcaption{position:absolute;bottom:calc(100% + 2.4cqw);width:100%;text-align:center;font-size:max(12px,2.6cqw);font-weight:700;color:var(--ink)}
-.two .a,.two .b{position:absolute;inset:0;width:100%;height:100%;border-radius:6cqw;filter:drop-shadow(0 2cqw 2.4cqw rgba(60,20,90,.22))}
+.dw{position:absolute;inset:0;border-radius:6cqw;overflow:hidden;box-shadow:0 2cqw 4cqw -1cqw rgba(60,20,90,.34)}.dw>img:first-child{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.dw.a::before{content:"";position:absolute;inset:0 0 55%;background:linear-gradient(rgba(28,20,34,.6),transparent)}.dw b{position:absolute;left:3cqw;top:3cqw;color:#fff;font-size:3.4cqw;line-height:1.3;font-weight:700}
+.dw .hh1{position:absolute;right:3cqw;bottom:3cqw;width:7cqw;height:auto;filter:drop-shadow(0 1px 2px rgba(40,10,60,.4))}.dw.b .hh1{bottom:4.5cqw}
+.dw .fr{position:absolute;left:3cqw;bottom:3cqw;height:7cqw;display:flex;align-items:center;gap:1.4cqw;padding:0 2.4cqw 0 .8cqw;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);font-size:max(11px,2.8cqw);font-weight:700}.dw .fr .av{width:5.4cqw;height:5.4cqw}
 .two .slot{position:absolute;inset:0;border:2px dashed #C9B4E6;border-radius:6cqw}
 .two .hh{position:absolute;left:50%;top:50%;width:26cqw;height:auto;margin:-8.3cqw 0 0 -13cqw;opacity:0}
 .two .ring{position:absolute;left:50%;top:50%;width:14cqw;height:14cqw;margin:-7cqw 0 0 -7cqw;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
@@ -191,8 +197,20 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 위젯: 옆으로 넘기는 카드 */
 .pic .full,.wall .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #widgets{padding-inline:0}.rail{display:flex;gap:24px;margin-top:56px;padding:4px max(24px,calc((100vw - 1040px)/2)) 28px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(24px,calc((100vw - 1040px)/2));scrollbar-width:none;text-align:left}.rail::-webkit-scrollbar{display:none}
-.rail li{flex:none;width:300px;scroll-snap-align:start}.rail .pic{aspect-ratio:30/34}.rail .wd{position:relative;width:64%;height:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 16px rgba(40,16,60,.24));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.rail li:hover .wd{transform:translateY(-4px) rotate(-1.5deg)}
-.rail .photo{width:56%}.rail .sticker,.rail .guestbook,.rail .text{width:76%}
+.rail li{flex:none;width:300px;scroll-snap-align:start}.rail .pic{aspect-ratio:30/34}
+.rail .pic{container-type:inline-size;transition:none}.pic.base{background:#fff;box-shadow:inset 0 0 0 1px #E7E1EE}
+.cg{position:relative;width:86cqw;font-size:3.3333cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:12.5em;gap:.8em;color:var(--ink);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.rail li:hover .cg{transform:translateY(-4px)}
+.g{position:relative;border-radius:1.6em;overflow:hidden;padding:1.2em;box-shadow:0 .8em 1.6em -.8em rgba(40,16,60,.4)}.base .g{box-shadow:0 0 0 1px rgba(28,23,34,.06)}.g.tall{grid-row:span 2}.g.wide{grid-column:span 2}.g i,.g small,.g em{font-style:normal}
+.rail .g p,.g b,.g i,.g small,.g span,.g strong{margin:0;color:inherit;font-size:1.3em;line-height:1.45;letter-spacing:0}.g b{font-weight:700}
+.gp>img:first-child,.gd>img,.gl>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gp::before,.gd::before{content:"";position:absolute;inset:0 0 40%;z-index:1;background:linear-gradient(rgba(28,20,34,.62),transparent)}.gp b{position:relative;z-index:1;display:block;color:#fff}
+.g .hh1{position:absolute;right:1.2em;bottom:1.2em;width:2.6em;height:auto;filter:drop-shadow(0 1px 2px rgba(40,10,60,.4))}
+.gm{display:flex;flex-direction:column;gap:.5em}.rail .g.gm p{font-weight:500}.rail .g.gm b+p{font-weight:400;font-size:1.2em;color:var(--body)}
+.gt i,.gg i{display:block;color:var(--body);font-size:1.2em!important;margin-bottom:.5em!important}.rail .gt p{position:relative;padding-left:1.6em;font-weight:500;white-space:nowrap}.rail .gt p+p{margin-top:.35em}.gt p::before{content:"";position:absolute;left:0;top:.18em;width:1.1em;height:1.1em;border-radius:.35em;background:#EFEBF4}.rail .gt .ok{color:#8B8096}.gt .ok::before{background:#A486F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6l4.4-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.gt,.gg{background:#fff}
+.gd{color:#fff;display:flex;flex-direction:column}.gd::before{inset:0;background:linear-gradient(rgba(20,16,40,.42),rgba(20,16,40,.12) 45%,rgba(20,16,40,.5))}.gd>*:not(img){position:relative;z-index:1}.g.gd span{font-weight:700}.g.gd strong{margin-top:auto;font-size:2.8em;line-height:1.1;font-weight:700}.g.gd.wide strong{font-size:4.2em}.g.gd small{margin-top:.2em;font-size:1.2em}
+.gl{display:flex;align-items:center;gap:1.4em;color:#fff}.gl>img:first-child{filter:blur(1.4em) brightness(.55) saturate(1.3);scale:1.3}.gl .cv{position:relative;width:10.1em;height:10.1em;border-radius:1em;object-fit:cover;flex:none;box-shadow:0 .6em 1.4em rgba(0,0,0,.35)}.gl div{position:relative;flex:1;min-width:0}.gl b{display:block;font-size:1.5em}.gl small{display:block;opacity:.8}.gl em{display:flex;align-items:center;gap:.9em;margin-top:1.1em}.gl svg{width:3em;height:3em;padding:.85em;border-radius:50%;background:#fff;color:#17131C;flex:none}.gl u{flex:1;height:.35em;border-radius:9px;background:linear-gradient(90deg,#fff 38%,rgba(255,255,255,.3) 38%)}
+.rail .g .gs{display:flex;align-items:center;gap:.6em;font-size:1em}.rail .g .gs+.gs{margin-top:.6em}.gs .av{width:2.9em;height:2.9em;border-radius:50%;flex:none}.gs span{padding:.4em .8em;border-radius:1.1em;background:#F6F2FB;white-space:nowrap}
+.gk{background:#fff radial-gradient(#E6E1EC 1px,transparent 1.2px) 0 0/1.4em 1.4em}.gk img{position:absolute;height:auto}
+.wt{display:flex;align-items:center;gap:10px;margin-top:20px}.wt .av{width:36px;height:36px;border-radius:50%;flex:none}.wt h3{margin:0!important}
 .rail h3{margin-top:20px;font-size:20px;line-height:1.4;font-weight:700}.rail p{margin-top:6px;font-size:16px;line-height:1.6;color:var(--body)}
 .ctl{display:flex;justify-content:center;gap:12px;margin-top:4px}.ctl .ar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--soft);transition:opacity .2s}.ctl .ar:disabled{opacity:.4}.ctl svg{width:20px;height:20px}
 #widgets .note{margin-top:28px;padding-inline:24px;text-wrap:balance}#widgets .lead{padding-inline:24px}

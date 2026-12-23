@@ -90,11 +90,36 @@
       names = d.dataset.ink.split(','); if (lv > .4) from = ink; ink = HEART3D_INK(names); lv = first || calm ? 1 : 0;
       dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); box.style.setProperty('--i', dots.indexOf(d)); [b, box].forEach(function (x) { x.style.setProperty('--glow', d.dataset.glow); });
       if (!first && !calm && box.animate) box.animate([{ scale: '1' }, { scale: '1.12 .92', offset: .4 }, { scale: '1' }], { duration: 380, easing: 'ease-out', pseudoElement: '::before' });
+      if (hop) hop(ink, d.dataset.glow);
       if (d === dots[0]) small.forEach(function (m, i) { m.src = old[i]; });
       else { var u = paint(ink, 720, 460); if (u) small.forEach(function (m) { m.src = u; }); }
       if (first) return; try { localStorage.setItem('ditto-heart', dots.indexOf(d)); } catch (e) {} ga('heart_color', { color: d.getAttribute('aria-label') });
       if (calm) still(); else { go(1, 1200, false); sqv -= 1.6; }
     }
+    /* 디토 카드의 하트: 올리면 통통 튀고, 누르면 한 바퀴 돌며 다른 색으로 */
+    var hop = H && (function () {
+      var c = $('.hop'), v = $('canvas', c), sh = $('i', c), G = null, over = false, on = false, raf = 0, last = 0, y = 0, vy = 0, rest = 0, sq = 0, sqv = 0, a = 0, k = null, was = null, lv = 1, cur = 0;
+      function draw(s) { var e = lv * lv * (3 - 2 * lv); G.draw({ pad: 1.77, ink: k, from: was, lv: e, ry: -.04 + a, rx: .22 - Math.min(.12, y * .002), sx: 1 + sq, sy: 1 - sq, t: s }); v.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; sh.style.transform = 'scale(' + (1 - Math.min(.45, y * .008)).toFixed(3) + ')'; }
+      function tick(n) {
+        raf = 0; var dt = Math.min(.033, (n - (last || n)) / 1000); last = n;
+        if (y > 0 || vy > 0) { vy -= 1900 * dt; y += vy * dt; if (y <= 0) { y = 0; sqv += Math.min(5, -vy * .010); vy = 0; rest = .09; } }
+        else if (over) { rest -= dt; if (rest <= 0) { vy = 390; sqv -= 2.2; } }
+        sqv += (-sq * 420 - sqv * 13) * dt; sq += sqv * dt; sq = Math.max(-.2, Math.min(.2, sq)); a += -a * Math.min(1, dt * 4.6); lv = Math.min(1, lv + dt / .6);
+        draw(n / 1000);
+        if (on && (over || y > 0 || vy > 0 || Math.abs(sq) + Math.abs(sqv) * .05 > .003 || Math.abs(a) > .004 || lv < 1)) raf = requestAnimationFrame(tick); else last = 0;
+      }
+      function wake() { if (G && on && !raf) raf = requestAnimationFrame(tick); }
+      function set(ink, glow, slow) { was = slow ? k : null; k = ink; lv = slow ? 0 : 1; c.style.setProperty('--glow', glow); }
+      c.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch' && !calm) { over = true; rest = 0; wake(); } }); c.addEventListener('pointerleave', function () { over = false; });
+      c.addEventListener('click', function () {
+        if (!G) return; var i = Math.floor(Math.random() * (dots.length - 1)); if (i >= cur) i++; cur = i; var d = dots[i];
+        set(HEART3D_INK(d.dataset.ink.split(',')), d.dataset.glow, !calm); ga('heart_card', { color: d.getAttribute('aria-label') });
+        if (calm) return draw(1); a = -Math.PI * 2; vy = Math.sqrt(2 * 1900 * Math.max(6, 46 - y)); y = Math.max(y, .1); sqv -= 2.4; wake();
+      });
+      new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on && !G) { G = HEART3D(v); if (G) { c.classList.add('on3d'); draw(1); } } wake(); }, { rootMargin: '120px' }).observe(c);
+      addEventListener('resize', function () { if (G && !raf) draw(1); });
+      return function (ink, glow) { cur = dots.findIndex(function (d) { return d.getAttribute('aria-pressed') === 'true'; }); set(ink, glow); if (G && !raf) draw(1); };
+    })();
     if (H) { box.hidden = false; dots.forEach(function (d) { $('img', d).src = paint(HEART3D_INK(d.dataset.ink.split(',')), 176, 113); }); var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); });
       box.addEventListener('keydown', function (e) { var m = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = dots.indexOf(document.activeElement); if (!m || i < 0) return; e.preventDefault(); var d = dots[(i + m + dots.length) % dots.length]; d.focus(); pick(d); }); }
     if (H && !calm) {
