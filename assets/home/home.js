@@ -15,7 +15,7 @@
   (function () {
     var RM = calm, clamp = function (x) { return Math.max(0, Math.min(1, x)); };
     var box = $('#xIsl'), btn = $('#xIslT'), label = $('#xIslL'), panel = $('#xIslP'); if (!box || !btn || !panel) return;
-    var links = $$('a', panel), pic = $('.x-isl-pic', panel), open = false, tm = 0;
+    var links = $$('#tabs a'), pic = $('.x-isl-pic', panel), open = false, tm = 0;
     function name() { var a = links.filter(function (l) { return l.getAttribute('aria-current') === 'true'; })[0]; return a ? a.firstChild.textContent : T.menu; }
     function preview(a) {
       if (!a || !pic) return;
@@ -44,6 +44,8 @@
     document.addEventListener('pointerdown', function (e) { if (open && !box.contains(e.target)) set(false); });
     var tick = false; addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; if (!open) { var n = name(); if (label.textContent !== n) label.textContent = n; } }); }, { passive: true });
     panel.inert = true;
+    $$('.x-isl-more a').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
+    new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));
   })();
 
   /* 첫 화면: 마우스가 지나간 자리에 위젯과 스티커가 떠올랐다 사라진다. 손을 대지 않으면 양옆에서 천천히 저절로. 글과 로고 위로는 나오지 않는다 */

@@ -1,0 +1,10 @@
+/* 화면 아래에 늘 있는 안내 줄: 첫 화면, 가이드라인, 문의, 처리방침, 약관이 함께 쓴다. 휴대폰에서는 고정하지 않는다 */
+.dock{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(20px,4vw,56px);padding:0 24px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none;font-size:14px;line-height:1.4;font-weight:500;letter-spacing:0}
+.dock::before{content:"";position:absolute;z-index:-1;inset:-40px 0 0;background:linear-gradient(transparent,var(--dk,#fff) 44%);transition:opacity .3s}
+.at-top .dock::before,.at-end .dock::before{opacity:0}
+.dock a{display:inline-flex;align-items:center;min-height:44px;color:#4B4553;text-decoration:none;white-space:nowrap;pointer-events:auto;transition:color .2s}
+.dock a:hover,.dock a[aria-current]{color:#862FC6}.dock a:focus-visible{outline:2px solid #AA4AF4;outline-offset:2px;border-radius:8px}
+@media (max-width:760px){.home .dock{display:none}.dock{position:static;gap:0 20px;flex-wrap:wrap;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}.dock::before{display:none}}
+@media (min-width:761px){.info body{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){.dock::before,.dock a{transition:none}}
+@media print{.dock{display:none}}

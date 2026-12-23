@@ -7,8 +7,9 @@
 글꼴(assets/home/pretendard-home.woff2)은 두 쪽에 나오는 글자만 담아 매번 새로 만든다.
 졸업전시용 예전 랜딩은 /archive/ 에 따로 있고 scripts/build_en.py 가 영문판을 만든다.
 """
-import hashlib, html, json, math, os, sys
+import hashlib, html, json, math, os, sys, re
 from pathlib import Path
+from build_info import dock
 
 ROOT = Path(__file__).resolve().parent.parent
 TTF = Path(os.environ.get("PRETENDARD_TTF", Path.home() / "Library/Fonts/PretendardVariable.ttf"))
@@ -49,8 +50,8 @@ KO = dict(
          ("몇 살부터 쓸 수 있나요?", "만 14세 이상이면 가입할 수 있어요."),
          ("친구가 내 위젯을 디토하면 어떻게 되나요?", "내 위젯은 그대로 있고, 출처가 담긴 사본이 친구 플래터에 놓여요. 누가 가져갔는지 알려 드려요. 위젯마다 디토를 막아 둘 수도 있어요."),
          ("탈퇴는 어떻게 하나요?", "앱의 설정에서 회원 탈퇴를 누르면 돼요.")],
-    end_h="생각나는 친구가 있다면\n오늘 디토해요", say="통하면 디토해!\n친한 친구와 만드는 우리만의 공간",
-    privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시 아카이브", foot="바닥글",
+    end_h="생각나는 친구가 있다면\n오늘 디토해요",
+    privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     and_h="안드로이드는 준비하고 있어요", and_p="이메일을 남겨 주시면 앱이 나올 때 가장 먼저 알려 드릴게요.", email="이메일 주소",
     agree="안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. 알림을 보낸 뒤 바로 지워요.", close="닫기",
     menu=["디토", "플래터", "기능", "주파수", "위젯", "질문"],
@@ -94,8 +95,8 @@ EN = dict(
          ("How old do I have to be?", "You can sign up if you’re 14 or older."),
          ("What happens when a friend Dittos my widget?", "Yours stays where it is, and a copy that credits you lands on their Platter. We’ll tell you who took it. You can also turn off Ditto for any widget."),
          ("How do I delete my account?", "Open Settings in the app and choose to delete your account.")],
-    end_h="Thinking of a friend?\nDitto them today", say="When it clicks, Ditto!\nA place you make with close friends",
-    privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show archive", foot="Footer",
+    end_h="Thinking of a friend?\nDitto them today",
+    privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     and_h="Android is on its way", and_p="Leave your email and you’ll be the first to know when it’s out.", email="Email address",
     agree="I agree to Ditto collecting my email to tell me about the Android launch. It’s deleted right after.", close="Close",
     menu=["Ditto", "Platter", "Features", "Frequency", "Widgets", "FAQ"],
@@ -182,10 +183,11 @@ def page(t):
     eng = ["Ditto!", "Platter", "Features", "Frequency", "Widgets", "FAQ"] if t["lang"] == "ko" else [""] * 6
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
+    row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": "https://ditto.place/assets/og/home-simple.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>
-<html lang="{t["lang"]}" class="at-top">
+<html lang="{t["lang"]}" class="home at-top">
 <head>
 <meta charset="utf-8">
 <!-- scripts/build_home.py 가 만든 파일이에요. 문구는 그 스크립트에서 고쳐요 -->
@@ -203,7 +205,7 @@ def page(t):
 <meta name="theme-color" content="#F4ECFD">
 <link rel="icon" href="/favicon.ico?v=17ac6ecb5f" sizes="16x16 24x24 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-17ac6ecb5f.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17ac6ecb5f">
 <link rel="preload" href="/assets/home/pretendard-home.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{v("/assets/home/home.css")}">
+<link rel="stylesheet" href="{v("/assets/home/home.css")}"><link rel="stylesheet" href="{v("/assets/home/dock.css")}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -212,7 +214,7 @@ def page(t):
   <div class="x-isl-bar"><a class="logo" href="#main" aria-label="{e(t["home"])}"><img src="/assets/wordmark.svg" alt="" width="66" height="24"></a>
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
-  <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
+  <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul><p class="x-isl-more">{links}</p>
     <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=6"><img src="/assets/home/menu/ditto.webp?v=6" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
@@ -243,10 +245,11 @@ def page(t):
 <section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
-  <p class="say">{e(t["say"])}</p><img class="logo" src="/assets/wordmark.svg" alt="Ditto!" width="370" height="134" loading="lazy">
-  <ul role="list"><li><a href="/privacy/">{e(t["privacy"])}</a></li><li><a href="/terms/">{e(t["terms"])}</a></li><li><a href="mailto:support@ditto.place">{e(t["contact"])}</a></li><li><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a></li><li><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></li></ul>
-  <small>© 2026 Ditto! Halo Studio (Sangwook Park). All rights reserved.</small>
+  <p class="foot-m">{links}</p>
+  <small>© 2026 Halo Studio</small>
+  <p class="foot-s"><a href="/terms/">{e(t["terms"])}</a><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
 </footer>
+{row}
 <dialog class="and" aria-labelledby="andH"><form novalidate><h2 id="andH">{e(t["and_h"])}</h2><p>{e(t["and_p"])}</p>
   <input type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="{e(t["email"])}" aria-label="{e(t["email"])}" required>
   <label class="ok"><input type="checkbox"><span>{e(t["agree"])} <a href="/privacy/" target="_blank" rel="noopener">{e(t["privacy"])}</a></span></label>
