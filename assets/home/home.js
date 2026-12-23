@@ -15,18 +15,7 @@
   (function () {
     var RM = calm, clamp = function (x) { return Math.max(0, Math.min(1, x)); };
     var box = $('#xIsl'), btn = $('#xIslT'), label = $('#xIslL'), panel = $('#xIslP'); if (!box || !btn || !panel) return;
-    var links = $$('a', panel), pic = $('.x-isl-pic', panel), glyph = $('path', btn), open = false, tm = 0, gh = 0, gw = 0, graf = 0;
-    function gpath(hp, wp) {            // 버튼 속 그림은 상자의 모양을 그대로 따라 한다
-      var w = 16 + 4 * wp, h = 10 + 10 * hp, x = (22 - w) / 2, y = (22 - h) / 2, t = (hp + wp) / 2, r = Math.min(w, h) / 2 - t * 2.4, c = r * (0.55 + 0.3 * t);
-      return 'M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'C' + (x + w - r + c) + ' ' + y + ' ' + (x + w) + ' ' + (y + r - c) + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r)
-        + 'C' + (x + w) + ' ' + (y + h - r + c) + ' ' + (x + w - r + c) + ' ' + (y + h) + ' ' + (x + w - r) + ' ' + (y + h) + 'H' + (x + r) + 'C' + (x + r - c) + ' ' + (y + h) + ' ' + x + ' ' + (y + h - r + c) + ' ' + x + ' ' + (y + h - r)
-        + 'V' + (y + r) + 'C' + x + ' ' + (y + r - c) + ' ' + (x + r - c) + ' ' + y + ' ' + (x + r) + ' ' + y + 'Z';
-    }
-    function tween() {
-      cancelAnimationFrame(graf); var t0 = performance.now(), h0 = gh, w0 = gw, to = open ? 1 : 0, dh = RM ? 0 : open ? 0 : 450, dw = RM ? 0 : open ? 250 : 200, D = RM ? 1 : 360;
-      var ez = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
-      (function f(now) { var e = now - t0; gh = h0 + (to - h0) * ez((e - dh) / D); gw = w0 + (to - w0) * ez((e - dw) / D); glyph.setAttribute('d', gpath(gh, gw)); if (e < Math.max(dh, dw) + D) graf = requestAnimationFrame(f); })(t0);
-    }
+    var links = $$('a', panel), pic = $('.x-isl-pic', panel), open = false, tm = 0;
     function name() { var a = links.filter(function (l) { return l.getAttribute('aria-current') === 'true'; })[0]; return a ? a.firstChild.textContent : T.menu; }
     function preview(a) {
       if (!a || !pic) return;
@@ -41,7 +30,7 @@
       if (open === v) return;
       if (v) preview(links.find(function (a) { return a.getAttribute('aria-current') === 'true'; }) || links[0]);
       open = v; box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); panel.inert = !v;
-      clearTimeout(tm); tm = setTimeout(function () { label.textContent = open ? T.close : name(); }, RM ? 0 : open ? 250 : 620); tween();
+      clearTimeout(tm); tm = setTimeout(function () { label.textContent = open ? T.close : name(); }, RM ? 0 : open ? 250 : 620);
     }
     links.forEach(function (a, i) {
       a.style.setProperty('--i', i);
@@ -54,7 +43,7 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
     document.addEventListener('pointerdown', function (e) { if (open && !box.contains(e.target)) set(false); });
     var tick = false; addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; if (!open) { var n = name(); if (label.textContent !== n) label.textContent = n; } }); }, { passive: true });
-    panel.inert = true; glyph.setAttribute('d', gpath(0, 0));
+    panel.inert = true;
   })();
 
   /* 첫 화면: 마우스가 지나간 자리에 위젯과 스티커가 떠올랐다 사라진다. 손을 대지 않으면 양옆에서 천천히 저절로. 글과 로고 위로는 나오지 않는다 */
