@@ -110,7 +110,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .hero .sub{margin-top:16px;font-size:18px;line-height:1.6;font-weight:500;color:var(--body)}
 .act{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:28px}
 /* 하트는 잘리거나 가려지지 않게 통째로. 안내 글은 하트 아래에 둔다 */
-.heart{position:relative;z-index:2;width:clamp(300px,calc((100svh - 592px)*1.55),540px);max-width:80vw;aspect-ratio:110/71;margin:auto;margin-bottom:112px;perspective:1100px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.heart{position:relative;z-index:2;width:clamp(300px,calc((100svh - 612px)*1.55),540px);max-width:80vw;aspect-ratio:110/71;margin:auto;margin-bottom:112px;perspective:1100px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .heart::before{content:"";opacity:.34;transition:opacity .3s;position:absolute;left:14%;right:14%;bottom:-13%;height:14%;background:radial-gradient(closest-side,var(--glow,#6655D2),transparent)}
 .heart canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none}
 .heart .mini{position:absolute;inset:0;width:100%;height:auto;margin:0}.heart.on3d .mini{display:none}
@@ -230,10 +230,12 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:760px){.fq-c{padding:28px 16px 24px;border-radius:26px}.fq-b{display:grid;max-width:320px;margin-inline:auto}}
 .fq .note{margin-top:20px;text-wrap:balance}
 /* 하트 속 액체 색 고르기 */
-.inks{position:relative;z-index:4;display:flex;justify-content:center;align-self:stretch;margin:-22px 12px 30px}.inks[hidden]{display:none}
-.inks button{display:grid;place-items:center;flex:0 1 auto;width:42px;height:44px;padding:0;min-width:0}
-.inks button::before{content:"";width:26px;height:26px;border-radius:50%;background:radial-gradient(38% 28% at 34% 24%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(70% 70% at 42% 30%,var(--a),transparent),radial-gradient(75% 75% at 10% 82%,var(--b),transparent),radial-gradient(75% 75% at 92% 78%,var(--c),transparent),var(--g);box-shadow:0 2px 6px rgba(70,30,120,.18);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
-.inks button:hover::before{transform:scale(1.14)}.inks button[aria-pressed=true]::before{transform:scale(1.1);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
-.inks button:focus-visible{outline:3px solid var(--violet);outline-offset:-2px;border-radius:14px}
-@media (max-width:760px){.inks{margin-top:-14px}.inks button{width:32px}.inks button::before{width:23px;height:23px}}
-@media (min-width:761px) and (max-height:780px){.hero-t{padding-top:88px}.hero .sub{margin-top:10px}.act{margin-top:18px}.heart{width:240px;margin-bottom:100px}.inks{margin-bottom:14px}}
+.inks{--w:60px;position:relative;z-index:4;display:flex;margin:-16px auto 24px;padding:6px;border-radius:999px;background:rgba(255,255,255,.5)}.inks[hidden]{display:none}
+.inks::before{content:"";position:absolute;left:6px;top:6px;width:var(--w);height:var(--w);border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(70,30,120,.12);transform:translateX(calc(var(--i,0)*var(--w)));transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.inks button{position:relative;display:grid;place-items:center;width:var(--w);height:var(--w);padding:0;border-radius:50%}
+.inks img{width:42px;height:auto;pointer-events:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.inks button:hover img{transform:scale(1.08)}.inks button[aria-pressed=true] img{transform:scale(1.22)}
+.inks button:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
+@media (max-width:760px){.inks{--w:52px;margin-top:-12px}.inks img{width:36px}}
+@media (prefers-reduced-motion:reduce){.inks::before,.inks img{transition:none}}
+@media (min-width:761px) and (max-height:780px){.hero-t{padding-top:88px}.hero .sub{margin-top:10px}.act{margin-top:18px}.heart{width:256px;margin-bottom:98px}.inks{--w:48px;margin-bottom:12px}.inks img{width:34px}}

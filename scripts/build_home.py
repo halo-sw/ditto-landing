@@ -51,7 +51,7 @@ KO = dict(
     and_h="안드로이드는 준비하고 있어요", and_p="이메일을 남겨 주시면 앱이 나올 때 가장 먼저 알려 드릴게요.", email="이메일 주소",
     agree="안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. 알림을 보낸 뒤 바로 지워요.", close="닫기",
     menu=["디토", "플래터", "주파수", "위젯", "앱 화면", "질문"],
-    inks_label="하트 색 고르기", inks=["스플럽 퍼플", "딥 퍼플", "플래터 핑크", "마젠타", "로즈", "코랄", "레몬", "민트", "아쿠아", "스카이", "페리윙클"],
+    inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
     js=dict(stage=["고요함", "선명함", "곧 열림", "열림"], line=["아직은 서로 조용해요", "조금씩 서로가 보여요", "조금만 더 가까워지면 돼요", "이제 친구 신청을 보낼 수 있어요"], day="%d일째", act=["태율의 사진에 댓글을 달았어요", "그룹 대화에서 같이 이야기했어요", "태율의 사진을 디토했어요"], friend="이제 태율과 친구예요!", again="처음부터 다시", menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!", sending="보내는 중", join="출시 알림 받기",
             joined="신청이 완료됐어요", already="이미 신청해 주셨어요", joinedSub="안드로이드 앱이 나오면 아래 주소로 알려 드릴게요. 메일을 보낸 뒤에는 바로 지워요.", ok="확인",
             badMail="이메일 주소를 다시 확인해 주세요.", fail="지금은 보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.", andShort="출시 알림", andLong="안드로이드 출시 알림 받기"),
@@ -93,7 +93,7 @@ EN = dict(
     and_h="Android is on its way", and_p="Leave your email and you’ll be the first to know when it’s out.", email="Email address",
     agree="I agree to Ditto collecting my email to tell me about the Android launch. It’s deleted right after.", close="Close",
     menu=["Ditto", "Platter", "Frequency", "Widgets", "Screens", "FAQ"],
-    inks_label="Pick a heart color", inks=["Splup Purple", "Deep Purple", "Platter Pink", "Magenta", "Rose", "Coral", "Lemon", "Mint", "Aqua", "Sky", "Periwinkle"],
+    inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
     js=dict(stage=["Quiet", "Clear", "Almost open", "Open"], line=["It’s quiet between you for now", "You’re starting to notice each other", "Just a little closer", "You can send a friend request now"], day="Day %d", act=["You commented on Taeyul’s photo", "You talked in a group chat", "You Dittoed Taeyul’s photo"], friend="You and Taeyul are friends!", again="Start over", menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!", sending="Sending", join="Notify me",
             joined="You’re on the list", already="You’re already on the list", joinedSub="We’ll write to the address below when the Android app is out, then delete it.", ok="OK",
             badMail="Please check your email address.", fail="We couldn’t send that. Please try again in a moment.", andShort="Notify me", andLong="Tell me when Android is ready"),
@@ -110,10 +110,9 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
 MENU = "/assets/home/menu/%s.webp?v=1"
-# 하트 속 액체 색: 앱 Studio의 브랜드 색 11가지와 짝 (web/studio/js/heart.js TRIO). [가운데, 왼쪽, 오른쪽, 바탕]
-INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#6655D2", "#6A99F6", "#AA4AF4", "#DDDAF5"), ("#FA97E2", "#AA4AF4", "#FF8FB0", "#FEE8F9"), ("#FF2CBF", "#AA4AF4", "#FA97E2", "#FFD0F1"),
-        ("#FF5488", "#FF2CBF", "#FF925D", "#FFD9E5"), ("#FF925D", "#FF5488", "#FFC46B", "#FFE7DB"), ("#F9F871", "#FFB25C", "#FFB8D9", "#FEFDE0"), ("#07E7B4", "#48B5F4", "#27E5F2", "#C8FAEE"),
-        ("#27E5F2", "#48B5F4", "#07E7B4", "#CFF9FC"), ("#48B5F4", "#6A99F6", "#27E5F2", "#D7EFFD"), ("#6A99F6", "#6655D2", "#48B5F4", "#DEE8FD")]
+# 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
+INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
+        ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
 
 
 def freq():
@@ -159,7 +158,7 @@ def page(t):
     spots = [("#main", "ditto"), ("#platter", "platter"), ("#frequency", "frequency"), ("#widgets", "widgets"), ("#screens", "screens"), ("#faq", "faq")]
     eng = ["Ditto!", "Platter", "Frequency", "Widgets", "Screens", "FAQ"] if t["lang"] == "ko" else [""] * 6
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
-    inks = "".join(f'<button type="button" data-ink="{",".join(c)}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}" style="--a:{c[0]};--b:{c[1]};--c:{c[2]};--g:{c[3]}"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
+    inks = "".join(f'<button type="button" data-ink="{",".join(c)}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": "https://ditto.place/assets/og/home-front.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>

@@ -82,15 +82,19 @@
     function still() { if (H) H.draw({ ink: ink, ry: -.04, rx: .22, t: 1 }); }
     /* 속 액체 색 고르기: 고르면 한 바퀴 돌며 새 색이 번지고, 아래쪽 작은 하트들도 같은 색이 된다. 이 기기에만 기억한다 */
     var small = $$('img.mini').filter(function (m) { return !b.contains(m); }), old = small.map(function (m) { return m.getAttribute('src'); }), pen = null;
+    function paint(k, w, h) {      // 같은 3D 모델로 작은 그림을 찍는다
+      if (!pen) { pen = document.createElement('canvas'); pen.h3 = HEART3D(pen); }
+      if (!pen.h3) return ''; pen.h3.draw({ w: w, h: h, pad: 1.06, ink: k, ry: -.04, rx: .22, t: 1 }); return pen.toDataURL();
+    }
     function pick(d, first) {
       names = d.dataset.ink.split(','); inkTo = HEART3D_INK(names); if (first || calm || !ink) ink = inkTo;
-      dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); b.style.setProperty('--glow', names[1]);
+      dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); box.style.setProperty('--i', dots.indexOf(d)); b.style.setProperty('--glow', names[1]);
       if (d === dots[0]) small.forEach(function (m, i) { m.src = old[i]; });
-      else { if (!pen) { pen = document.createElement('canvas'); pen.h3 = HEART3D(pen); } if (pen.h3) { pen.h3.draw({ w: 720, h: 460, pad: 1.06, ink: inkTo, ry: -.04, rx: .22, t: 1 }); var u = pen.toDataURL(); small.forEach(function (m) { m.src = u; }); } }
+      else { var u = paint(inkTo, 720, 460); if (u) small.forEach(function (m) { m.src = u; }); }
       if (first) return; try { localStorage.setItem('ditto-heart', dots.indexOf(d)); } catch (e) {} ga('heart_color', { color: d.getAttribute('aria-label') });
       if (calm) still(); else { go(1, 1200, false); sqv -= 1.6; }
     }
-    if (H) { box.hidden = false; var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); }); }
+    if (H) { box.hidden = false; dots.forEach(function (d) { $('img', d).src = paint(HEART3D_INK(d.dataset.ink.split(',')), 165, 106); }); var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); }); }
     if (H && !calm) {
       go(1.5, 1900, true); raf = requestAnimationFrame(frame);
       new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; pry = null; raf = requestAnimationFrame(frame); } }).observe(b);
