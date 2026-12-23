@@ -6,10 +6,9 @@
   function ga(n, p) { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} }
 
   /* 상단 메뉴바: 모양은 예전 랜딩의 섬 메뉴, 항목은 이 페이지의 구역. 지금 보는 곳을 메뉴에 표시한다 */
-  var scene = function () {}, at = 0;
   function mark() {
     var y = innerHeight * .45, k = -1;      // 지금 화면 가운데를 지나는 구역 (맨 위에서는 '메뉴'라고 둔다)
-    ['#platter', '#frequency', '#widgets', '#screens', '#faq'].forEach(function (s, i) { var r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = i + 1; });
+    ['#platter', '#screens', '#frequency', '#widgets', '#faq'].forEach(function (s, i) { var r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = i + 1; });
     $$('#tabs a').forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, { passive: true });
@@ -170,7 +169,10 @@
       return Math.max(0, h + m[0] * (.68 * Math.sin(PI2 * ph) + .32 * Math.sin(PI2 * (ph * 2.3 + u * .7))));
     }
     // o: a, b 단계를 k만큼 섞는다. sig 세기(0~1), grow 봉우리 크기, kick 누른 순간의 튐
+    // SPEED: 앱 시계보다 빠르게 (12-23 사용자 '좀 느린 것 같다')
+    var SPEED = 1.9;
     return function (cv, t, o) {
+      t *= SPEED;
       var c = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight, d = Math.min(3, devicePixelRatio || 1), pad; if (!W) return;
       if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
       c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); pad = W * (+cv.dataset.p || 0); c.translate(pad, pad); W -= pad * 2; H -= pad * 2;      // 가장자리 여백 = 빛이 잘리지 않게
@@ -190,10 +192,10 @@
 
   /* 소개 카드의 주파수: 앱의 '라이브 주파수' 카드 그대로. 네 단계를 지나 열리면 친구 신청 버튼으로 바뀐다 */
   (function () {
-    var cv = $('canvas.freq'), card = $('.live'), HOLD = [2, 2.8, 3.4, 5.2], FADE = .8, st = 0, at = 0, seen = false, raf = 0, last = 0; if (!cv) return;
+    var cv = $('canvas.freq'), card = $('.live'), HOLD = [1, 1.3, 1.7, 3.6], FADE = .45, st = 0, at = 0, seen = false, raf = 0, last = 0; if (!cv) return;
     function draw(n) {
-      raf = 0; if (n - last > 30 || calm) { last = n; var t = n / 1000; if (!at) at = t; var k = Math.max(0, Math.min(1, (t - at - HOLD[st]) / FADE)); if (k >= 1) { st = (st + 1) % 4; at = t; k = 0; }
-        card.classList.toggle('ask', !calm && st === 3 && t - at > 2 && t - at < HOLD[3] - .1);
+      raf = 0; { last = n; var t = n / 1000; if (!at) at = t; var k = Math.max(0, Math.min(1, (t - at - HOLD[st]) / FADE)); if (k >= 1) { st = (st + 1) % 4; at = t; k = 0; }
+        card.classList.toggle('ask', !calm && st === 3 && t - at > 1.2 && t - at < HOLD[3] - .1);
         WAVE(cv, t, calm ? { a: 3, b: 3, k: 0, sig: 1, grow: 1 } : { a: st, b: (st + 1) % 4, k: k * k * (3 - 2 * k), sig: .7, grow: 1 }); }
       if (seen && !calm) raf = requestAnimationFrame(draw);
     }
@@ -207,7 +209,7 @@
     var pts = 0, n = 0, day = 1, st = 0, lv = .16, to = .16, hit = 0, seen = false, raf = 0, done = false, one = document.createElement('button');
     one.type = 'button'; one.className = 'one';
     function draw(now) {
-      var dt = Math.min(.05, (now - (lt || now)) / 1000); lt = now; lv += (to - lv) * (calm ? 1 : .06); hit *= .94; pk = calm ? 1 : Math.min(1, pk + dt / .7);
+      var dt = Math.min(.05, (now - (lt || now)) / 1000); lt = now; lv += (to - lv) * (calm ? 1 : .12); hit *= .92; pk = calm ? 1 : Math.min(1, pk + dt / .4);
       WAVE(cv, now / 1000, { a: pa, b: st, k: pk * pk * (3 - 2 * pk), sig: lv, grow: .3 + .7 * lv, kick: calm ? 0 : hit * .8 });
       raf = seen && !calm ? requestAnimationFrame(draw) : 0;
     }
@@ -224,21 +226,30 @@
     put('');
   })();
 
-  /* 앱 화면 넘기기 */
+  /* 기능 둘러보기: 탭을 누르면 장면이 처음부터 다시 움직인다. 저절로 넘어가다가, 사용자가 고르면 멈춘다 */
   (function () {
-    var s = $('.scn'), sets = $$('.st', s), dots = $$('.dots button', s), n = dots.length, i = 0, x = null, y = 0;
-    function go(k) {
-      i = at = (k + n) % n;
-      sets.forEach(function (g) { [].forEach.call(g.children, function (c, m) { c.classList.toggle('on', m === i); }); });
-      dots.forEach(function (d, m) { d.setAttribute('aria-current', m === i); });
-      [i + 1, i - 1].forEach(function (m) { var im = $$('.ph img', s)[(m + n) % n]; if (im) im.loading = 'eager'; });
-      dispatchEvent(new Event('scroll'));   // 메뉴바의 지금 위치도 함께 바꾼다
+    var s = $('.tour'), tabs = $$('[role=tab]', s), ps = $$('.tp', s), LEN = [7200, 5400, 6400, 6400, 5800], n = tabs.length, i = 0, left = LEN[0], last = 0, seen = false, auto = !calm, raf = 0;
+    function go(k, hand) {
+      i = (k + n) % n; left = LEN[i]; s.style.setProperty('--len', LEN[i] + 'ms');
+      tabs.forEach(function (b, m) { b.setAttribute('aria-selected', m === i); b.tabIndex = m === i ? 0 : -1; }); ps.forEach(function (p, m) { p.classList.toggle('on', m === i); });
+      if (hand) { auto = false; s.classList.remove('auto'); }
+      var row = tabs[0].parentNode; row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
     }
-    scene = go;
-    dots.forEach(function (d, m) { d.addEventListener('click', function () { go(m); }); });
-    $('.prev', s).addEventListener('click', function () { go(i - 1); }); $('.next', s).addEventListener('click', function () { go(i + 1); });
-    s.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
-    s.addEventListener('touchend', function (e) { if (x === null) return; var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y; x = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) go(i + (dx < 0 ? 1 : -1)); }, { passive: true });
+    function tick(t) { raf = 0; if (!seen || !auto) return; var hold = s.matches('.tps:hover') || !!s.querySelector('.tps:hover,.tb :focus-visible'); s.classList.toggle('hold', hold); if (!hold) left -= Math.min(100, t - (last || t)); last = t; if (left <= 0) go(i + 1); raf = requestAnimationFrame(tick); }
+    tabs.forEach(function (b, m) {
+      b.addEventListener('click', function () { go(m, true); ga('tour_tab', { tab: m }); });
+      b.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(i + d, true); tabs[i].focus(); } });
+    });
+    // 화면에 들어올 때 장면을 처음부터
+    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; s.classList.toggle('auto', auto); left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } if (!seen) s.classList.remove('auto'); }, { threshold: .25 }).observe($('.tps', s));
+  })();
+
+  /* 위젯 카드 넘기기 */
+  (function () {
+    var r = $('.rail'), a = $('#widgets .prev'), b = $('#widgets .next');
+    function mv(d) { r.scrollBy({ left: d * Math.max(316, Math.floor(r.clientWidth / 324 - 1) * 324), behavior: calm ? 'auto' : 'smooth' }); }
+    function ck() { a.disabled = r.scrollLeft < 4; b.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; }
+    a.addEventListener('click', function () { mv(-1); }); b.addEventListener('click', function () { mv(1); }); r.addEventListener('scroll', ck, { passive: true }); addEventListener('resize', ck); ck();
   })();
 
   /* 안드로이드 알림 신청 (서버 join_android_waitlist, 아카이브 랜딩과 같은 함수) */
