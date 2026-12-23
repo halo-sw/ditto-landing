@@ -95,7 +95,7 @@ def shell(lang, slug, d, body, script=""):
 <title>{e(d["title"])} | Ditto!</title>
 <meta name="description" content="{e(d["desc"])}">
 <link rel="canonical" href="https://ditto.place{p}/{slug}/">{alt}
-<meta property="og:title" content="{e(d["title"])} | Ditto!"><meta property="og:description" content="{e(d["desc"])}"><meta property="og:image" content="https://ditto.place/assets/og/home-simple.jpg">
+<meta property="og:title" content="{e(d["title"])} | Ditto!"><meta property="og:description" content="{e(d["desc"])}"><meta property="og:image" content="https://ditto.place/assets/og/home-front.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F0F7">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
