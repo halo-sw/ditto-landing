@@ -223,13 +223,13 @@ def page(t):
     <canvas aria-hidden="true"></canvas>{HEART}
     <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
+  <div class="hero-t"><a class="pill" href="{e(STORE % "home_hero")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <div class="inks" role="group" aria-label="{e(t["inks_label"])}" hidden>{inks}</div>
-  <div class="hero-t"><h1>{e(t["h1"])}</h1><p class="sub br">{e(t["sub"])}</p>
-    <div class="act">{pill("home_hero")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></div>
   <template id="tr">{trail}</template>
   <div class="bits" aria-hidden="true"></div>
   <template id="bit">{"".join(f'<img class="bit" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" width="420" height="420">' for k in JELLY)}</template>
 </section>
+<section class="intro"><h1>{e(t["h1"])}</h1><p>{e(t["sub"])}</p><div class="act"><button type="button" class="txt" data-and>{e(t["android"])}</button></div></section>
 <section class="sec" id="platter"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>

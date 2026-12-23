@@ -51,7 +51,7 @@
     var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, side = 0, lit = 0, root = document.documentElement;
     new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
     function free(x, y, r) {
-      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), half = Math.min(300, t.width / 2) + r;
+      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), half = Math.max(t.width, 210) / 2 + r;
       x += H.left; y += H.top; if (x > m.left - r && x < m.right + r && y > m.top - r && y < m.bottom + r * .8) return false;
       return !(y > h.bottom - r * .4 && Math.abs(x - H.left - H.width / 2) < half);
     }
