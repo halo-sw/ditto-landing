@@ -109,7 +109,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .tp1{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.8em;box-shadow:0 0 0 .3em #fff,0 1.2em 2em -.6em rgba(60,20,90,.32)}.tw .ts{display:block;width:7.4em;height:auto;margin:1.3em auto;filter:drop-shadow(0 6px 6px rgba(70,20,120,.18))}
 .mark{position:absolute;z-index:3;left:50%;top:6.9%;width:min(311px,34.5svh);aspect-ratio:370/134;transform:translateX(-50%)}
 .mark::before{content:"";position:absolute;inset:0;-webkit-mask:url(/assets/wordmark.svg) center/contain no-repeat;mask:url(/assets/wordmark.svg) center/contain no-repeat;background:radial-gradient(130px 110px at var(--mx,-200px) var(--my,0),#FA97E2 0,#AA4AF4 45%,transparent 100%),var(--mk,#1C1326)}
-.hero-t{position:absolute;z-index:3;left:50%;top:82.8%;transform:translateX(-50%)}.hero .pill{min-height:60px;padding:0 30px;font-size:17px}
+.hero-t{position:absolute;z-index:3;left:50%;top:82.8%;transform:translateX(-50%)}
 .intro{padding:140px 24px 0;text-align:center}.intro h1{font-size:clamp(32px,3.6vw,48px);line-height:1.3;font-weight:700;letter-spacing:-.02em}.intro p{margin-top:16px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:var(--body);white-space:pre-line;text-wrap:balance}.intro .act{margin-top:16px}
 .act{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:28px}
 /* 하트는 잘리거나 가려지지 않게 통째로. 안내 글은 하트 아래에 둔다 */
@@ -118,12 +118,15 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .heart::after{content:"";position:absolute;z-index:-1;inset:-42% -38%;background:radial-gradient(closest-side,var(--glow,#6655D2),transparent);opacity:calc(var(--go,.2) + var(--lit,0)*.16);transition:opacity .5s}
 .heart canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none}
 .heart .mini{position:absolute;inset:0;width:100%;height:auto;margin:0}.heart.on3d .mini{display:none}
-.heart:focus-visible{outline:0}.heart:focus-visible .hint{outline:3px solid var(--violet);outline-offset:3px}
-.hint{position:absolute;z-index:4;left:50%;top:calc(100% + 14px);transform:translateX(-50%);padding:8px 16px;border-radius:999px;font-size:14px;line-height:1.4;font-weight:500;white-space:nowrap;color:var(--body);pointer-events:none;overflow:hidden;transition:background .25s,color .25s}
-.hint.on{background:rgba(255,255,255,.9);color:var(--deep)}
-.hint.ok{background:var(--deep);color:#fff}
-.hint::before{content:"";position:absolute;inset:0;background:#E3CCFB;transform:scaleX(var(--p,0));transform-origin:0 50%}
-.hint span{position:relative}
+.heart:focus-visible{outline:0}.heart:focus-visible .touch{stroke:var(--violet)}
+/* 안내 고리: 글 대신 하트를 누르는 자리를 보여 준다. 마우스에서는 커서를 대신한다 */
+.touch{position:absolute;z-index:3;left:var(--x,50%);top:var(--y,47%);width:80px;height:80px;margin:-40px 0 0 -40px;rotate:-90deg;scale:1.35;opacity:0;pointer-events:none;fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.6);stroke-width:5;filter:drop-shadow(0 3px 10px rgba(70,20,130,.28));transition:opacity .3s,scale .35s cubic-bezier(.32,.72,0,1)}
+.touch .go{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--p,0));opacity:min(1,calc(var(--p,0)*30))}
+.show .touch,.near .touch,.still .touch,.heart:focus-visible .touch{opacity:1;scale:1}.heart.down .touch{opacity:1;scale:.86}.heart.finger.down .touch{scale:1.5}
+@media (hover:hover){.heart.on3d:not(.still){cursor:none}}
+/* 디토됐어요! 만 눈에 보이고, 누르는 동안의 말은 화면 읽기에만 들린다 */
+.hint{position:absolute;z-index:4;left:50%;top:calc(100% - 20px);transform:translateX(-50%) scale(.8);padding:8px 18px;border-radius:999px;font-size:15px;line-height:1.4;font-weight:700;white-space:nowrap;background:var(--deep);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.hint.ok{opacity:1;transform:translateX(-50%)}
 .bits{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 .bit{position:absolute;left:0;top:0;height:auto;opacity:0;will-change:transform;filter:drop-shadow(0 8px 8px rgba(70,20,120,.20))}
 
@@ -264,7 +267,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .and .mail{padding:12px 16px;border-radius:12px;background:var(--soft);font-weight:700;color:var(--ink);word-break:break-all}
 
 @media (max-width:760px){
-  .mark{top:16.5%;width:min(63vw,30svh)}.hero .pill{min-height:56px;padding:0 26px;font-size:16px}.intro{padding-top:96px}
+  .mark{top:16.5%;width:min(63vw,30svh)}.intro{padding-top:96px}
   .hint{font-size:14px}
   .sec{padding-top:112px}
   .grid{grid-template-columns:1fr;gap:44px;margin-top:48px;max-width:460px}.grid h3{margin-top:18px}.grid p{margin-top:6px}
@@ -289,7 +292,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:760px){.fq-c{padding:28px 16px 24px;border-radius:26px}.fq-b{display:grid;max-width:320px;margin-inline:auto}}
 .fq .note{margin-top:20px;text-wrap:balance}
 /* 하트 속 액체 색 고르기 */
-.inks{--w:32px;--g:4px;--m:3px;position:absolute;z-index:4;left:50%;top:95.6%;transform:translate(-50%,-50%);display:flex;gap:var(--g);padding:var(--m);border-radius:999px;background:rgba(102,74,168,.10)}.inks[hidden]{display:none}
+.inks{--w:40px;--g:4px;--m:4px;position:absolute;z-index:4;left:50%;top:76.4%;transform:translate(-50%,-50%);display:flex;gap:var(--g);padding:var(--m);border-radius:999px;background:rgba(102,74,168,.10)}.inks[hidden]{display:none}
 .inks::before{content:"";position:absolute;left:var(--m);top:var(--m);width:var(--w);height:var(--w);border-radius:50%;background:rgba(255,255,255,var(--o,.6));box-shadow:0 1px 2px rgba(60,30,110,.08),0 6px 14px -4px color-mix(in srgb,var(--glow,#6655D2) 45%,transparent);translate:calc(var(--i,0)*(var(--w) + var(--g))) 0;transition:translate .38s cubic-bezier(.32,.72,0,1),box-shadow .38s}
 .inks button{position:relative;display:grid;place-items:center;width:var(--w);height:var(--w);padding:0;border-radius:50%}
 .inks button::after{content:"";position:absolute;inset:0 calc(var(--g)/-2)}
@@ -310,5 +313,5 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .at-top .x-isl-box:not(.open){translate:0 -90px;opacity:0;visibility:hidden;transition-delay:0s,0s,0s,0s,0s,.4s}
 @media (prefers-reduced-motion:reduce){.x-isl-bar .logo,.gnb.x-isl .cta.store,.mi path,.x-isl-box{transition:none}}
 
-@media (max-width:760px){.inks{--w:36px}.inks button::after{inset:-5px calc(var(--g)/-2)}}
-@media (max-height:760px){.hero-t{top:80.5%}.hero .pill{min-height:48px;padding:0 24px;font-size:16px}.inks{--w:30px}}
+@media (max-width:760px){.inks button::after{inset:-5px calc(var(--g)/-2)}}
+@media (max-height:760px){.hero-t{top:82%}.hero .pill{min-height:52px}.inks{--w:34px;top:75%}}
