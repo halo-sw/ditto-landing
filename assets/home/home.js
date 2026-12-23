@@ -171,28 +171,29 @@
     }
     // o: a, b 단계를 k만큼 섞는다. sig 세기(0~1), grow 봉우리 크기, kick 누른 순간의 튐
     return function (cv, t, o) {
-      var c = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!W) return;
+      var c = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight, d = Math.min(3, devicePixelRatio || 1), pad; if (!W) return;
       if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); pad = W * (+cv.dataset.p || 0); c.translate(pad, pad); W -= pad * 2; H -= pad * 2;      // 가장자리 여백 = 빛이 잘리지 않게
       var gx = W / NX, gy = H / NY, R = Math.min(gx, gy) * .42, breath = calm ? .5 : .5 + .5 * Math.sin(t * PI2 / 1.6), near = (o.a === 2 ? 1 - o.k : 0) + (o.b === 2 ? o.k : 0), hs = [], x, r;
       for (x = 0; x < NX; x++) { var A = tall(o.a, x, t, o.sig, o.grow), B = tall(o.b, x, t, o.sig, o.grow); hs.push(A < 0 ? -1 : A + (B - A) * o.k + (o.kick || 0) * (.6 + .6 * Math.sin(x * 1.7 + t * 9))); }
       function each(f) { for (x = 0; x < NX; x++) for (r = 0; r < NY; r++) f(x, r, gx * (x + .5), gy * (r + .5), R * (.34 + .66 * (1 - Math.abs(r - MID) / MID)), hs[x] < 0 ? 0 : Math.max(0, Math.min(1, hs[x] - Math.abs(r - MID) + 1))); }
       function col() { return mix(tint(o.a, x, r, breath, t), tint(o.b, x, r, breath, t), o.k); }
-      if (near > .01) each(function (_, __, X, Y, q, l) { if (!l) return; var g = R * 2.6, G = c.createRadialGradient(X, Y, 0, X, Y, g), k = col(); G.addColorStop(0, css(k, (.18 + .42 * breath) * l * near * .6)); G.addColorStop(1, css(k, 0)); c.fillStyle = G; c.beginPath(); c.arc(X, Y, g, 0, 7); c.fill(); });
-      c.fillStyle = 'rgba(40,20,80,.08)'; c.beginPath(); each(function (_, __, X, Y, q, l) { if (l < .98) { c.moveTo(X + q, Y); c.arc(X, Y, q, 0, 7); } }); c.fill();
+      if (near > .01) each(function (_, __, X, Y, q, l) { if (!l) return; var g = R * 4.4, G = c.createRadialGradient(X, Y, 0, X, Y, g), k = col(); [[0, .30], [.25, .24], [.5, .11], [.75, .03], [1, 0]].forEach(function (s) { G.addColorStop(s[0], css(k, (.18 + .42 * breath) * l * near * s[1])); }); c.fillStyle = G; c.beginPath(); c.arc(X, Y, g, 0, 7); c.fill(); });
+      c.fillStyle = 'rgba(0,0,0,.08)'; c.beginPath(); each(function (_, __, X, Y, q, l) { if (l < .98) { c.moveTo(X + q, Y); c.arc(X, Y, q, 0, 7); } }); c.fill();
       each(function (_, y, X, Y, q, l) {
-        if (l <= .02) return; var k = col(), G = c.createLinearGradient(X - q, Y - q, X + q, Y + q); G.addColorStop(0, css(mix(k, WHITE, .42))); G.addColorStop(.5, css(k)); G.addColorStop(1, css(mix(k, BLACK, .12)));
+        if (l <= .02) return; var k = col(), G = css(k); if (q >= 3) { G = c.createLinearGradient(X - q, Y - q, X + q, Y + q); G.addColorStop(0, css(mix(k, WHITE, .42))); G.addColorStop(.5, css(k)); G.addColorStop(1, css(mix(k, BLACK, .12))); }      // 앱처럼 작은 점은 단색
         c.fillStyle = G; if (l >= .98) { c.beginPath(); c.arc(X, Y, q, 0, 7); c.fill(); return; }
         c.save(); c.beginPath(); c.arc(X, Y, q, 0, 7); c.clip(); c.beginPath(); c.arc(X, Y + (1 - l) * q * 2 * (y < MID ? 1 : -1), q, 0, 7); c.fill(); c.restore();      // 가운데 쪽부터 반달처럼 차오른다
       });
     };
   })();
 
-  /* 소개 카드의 주파수: 고요함에서 열림까지 네 단계를 천천히 오간다 */
+  /* 소개 카드의 주파수: 앱의 '라이브 주파수' 카드 그대로. 네 단계를 지나 열리면 친구 신청 버튼으로 바뀐다 */
   (function () {
-    var cv = $('canvas.freq'), HOLD = [1.4, 2.6, 3.2, 4.6], FADE = .9, st = 0, at = 0, seen = false, raf = 0, last = 0; if (!cv) return;
+    var cv = $('canvas.freq'), card = $('.live'), HOLD = [2, 2.8, 3.4, 5.2], FADE = .8, st = 0, at = 0, seen = false, raf = 0, last = 0; if (!cv) return;
     function draw(n) {
       raf = 0; if (n - last > 30 || calm) { last = n; var t = n / 1000; if (!at) at = t; var k = Math.max(0, Math.min(1, (t - at - HOLD[st]) / FADE)); if (k >= 1) { st = (st + 1) % 4; at = t; k = 0; }
+        card.classList.toggle('ask', !calm && st === 3 && t - at > 2 && t - at < HOLD[3] - .1);
         WAVE(cv, t, calm ? { a: 3, b: 3, k: 0, sig: 1, grow: 1 } : { a: st, b: (st + 1) % 4, k: k * k * (3 - 2 * k), sig: .7, grow: 1 }); }
       if (seen && !calm) raf = requestAnimationFrame(draw);
     }
@@ -201,7 +202,7 @@
 
   /* 주파수: 교류를 누를수록 점이 켜지고 색이 바뀐다. 기준은 앱과 같다 (10점, 서로 다른 4일) */
   (function () {
-    var w = $('.fq'), cv = $('canvas', w), nm = $('.fq-s b', w), ln = $('.fq-s span', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
+    var w = $('.fq'), cv = $('canvas', w), nm = $('.fq-s b', w), ln = $('.fq-l', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
     var pa = 0, pk = 1, lt = 0;
     var pts = 0, n = 0, day = 1, st = 0, lv = .16, to = .16, hit = 0, seen = false, raf = 0, done = false, one = document.createElement('button');
     one.type = 'button'; one.className = 'one';

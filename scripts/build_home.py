@@ -35,7 +35,7 @@ KO = dict(
          ("chat", "사진도 위젯도\n바로 보내는 대화방", "친한 친구들과 모여 이야기해요.\n마음에 드는 건 대화에서 바로 디토해요.", "친구들과 음악 위젯을 나누는 그룹 대화 화면"),
          ("frequency", "자주 오가다 보면\n새로운 친구로", "교류가 쌓이면 주파수가 또렷해지고\n친구 신청이 열려요.", "주변 친구와의 주파수를 보여 주는 화면")],
     fq_h="팔로우 한 번으로는\n친해질 수 없으니까", fq_p="태율은 친구의 친구예요. 아래 버튼을 눌러 태율과 가까워져 보세요.",
-    fq_b=[("댓글 달기", "1.5"), ("같이 이야기하기", "2"), ("디토하기", "3")], fq_send="친구 신청 보내기", fq_n="실제로는 여러 날에 걸쳐 천천히 켜져요. 점수는 보여 주지 않아요.",
+    fq_b=[("댓글 달기", "1.5"), ("같이 이야기하기", "2"), ("디토하기", "3")], fq_send="친구 신청 보내기", fq_who="태율", fq_add="친구 신청", fq_n="실제로는 여러 날에 걸쳐 천천히 켜져요. 점수는 보여 주지 않아요.",
     faq_h="자주 묻는 질문",
     faq=[("디토는 무료인가요?", "네, 앱은 App Store에서 무료로 받을 수 있어요."),
          ("초대장이 있어야 하나요?", "아니요. 이제 초대장 없이 바로 시작할 수 있어요. 친구에게 받은 초대장이 있다면 그 링크로 들어와 주세요."),
@@ -77,7 +77,7 @@ EN = dict(
          ("chat", "Send photos and widgets\nright in the chat", "Get together with close friends,\nand Ditto what you like as you talk.", "A group chat sharing a music widget"),
          ("frequency", "Cross paths often,\nbecome new friends", "The more you share, the clearer the Frequency,\nuntil a friend request opens.", "Frequencies with people nearby")],
     fq_h="One follow doesn’t\nmake a friend", fq_p="Taeyul is a friend of a friend. Tap below to get closer.",
-    fq_b=[("Comment", "1.5"), ("Chat together", "2"), ("Ditto", "3")], fq_send="Send a friend request", fq_n="In the app this builds slowly over many days. We never show a score.",
+    fq_b=[("Comment", "1.5"), ("Chat together", "2"), ("Ditto", "3")], fq_send="Send a friend request", fq_who="Taeyul", fq_add="Add friend", fq_n="In the app this builds slowly over many days. We never show a score.",
     faq_h="Questions and answers",
     faq=[("Is Ditto free?", "Yes. The app is free to download on the App Store."),
          ("Do I need an invite?", "No. You can start right away without one. If a friend sent you an invite, open the app through that link."),
@@ -137,7 +137,7 @@ def page(t):
     # 플래터 = 크기가 다른 위젯을 한 판에 (사진 1×2, 사진 2×1, 스티커와 디데이 1×1)
     im = lambda c, s: f'<img class="{c}" src="{s}" alt="" loading="lazy">'
     pics = [f'<div class="pic w1"><div class="plat">{im("tall", v("/assets/home/pl-photo.webp"))}{im("wide", v("/assets/home/pl-sky.webp"))}{im("", W + "sticker.webp")}{im("", W + "dday.webp")}</div></div>',
-            f'<div class="pic w3">{HEART}</div>', '<div class="pic w2"><canvas class="freq" aria-hidden="true"></canvas></div>']
+            f'<div class="pic w3">{HEART}</div>', f'<div class="pic w2"><div class="live" aria-hidden="true"><img src="/assets/cast/taeyul/avatar.webp" alt="" width="48" height="48" loading="lazy"><b>{e(t["fq_who"])}</b><canvas class="freq" data-p=".1167"></canvas><i>{e(t["fq_add"])}</i></div></div>']
     core = "".join(f'<li>{p}<h3>{e(k)}</h3><p class="def">{e(a)}</p><p>{e(b)}</p></li>' for p, (k, a, b) in zip(pics, t["core"]))
     names = ["image", "playlist", "block", "dday", "guestbook", "sticker"]
     wid = "".join(f'<li><div class="pic w{n+1}"><img class="wd" src="{W}{k}.webp" alt="" width="350" height="350" loading="lazy"></div><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (k, (a, b)) in enumerate(zip(names, t["wid"])))
@@ -199,8 +199,8 @@ def page(t):
 </section>
 <section class="sec" id="platter"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec fq" id="frequency"><h2>{e(t["fq_h"])}</h2><p class="lead">{e(t["fq_p"])}</p>
-  <div class="fq-c"><canvas aria-hidden="true"></canvas>
-  <div class="fq-s" aria-live="polite"><img src="/assets/cast/taeyul/avatar.webp" alt="" width="48" height="48" loading="lazy"><p><b></b><span></span></p></div><p class="fq-d"></p>
+  <div class="fq-c"><div class="fq-s" aria-live="polite"><img src="/assets/cast/taeyul/avatar.webp" alt="" width="64" height="64" loading="lazy"><strong>{e(t["fq_who"])}</strong><b></b></div>
+  <canvas data-p=".1" aria-hidden="true"></canvas><p class="fq-l" aria-live="polite"></p><p class="fq-d"></p>
   <div class="fq-b">{fqb}</div></div><p class="note">{e(t["fq_n"])}</p></section>
 <section class="sec" id="widgets"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="grid" role="list">{wid}</ul><p class="note">{e(t["wid_n"])}</p></section>
 <section class="scn" id="screens" aria-label="{e(t["scn_label"])}"><div class="scn-in">
