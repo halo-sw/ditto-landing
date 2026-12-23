@@ -5,11 +5,11 @@
   var T = JSON.parse($('#t').textContent), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ga(n, p) { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} }
 
-  /* 상단 메뉴바: 예전 랜딩의 섬 메뉴 그대로. 지금 보는 곳을 메뉴에 표시한다 */
+  /* 상단 메뉴바: 모양은 예전 랜딩의 섬 메뉴, 항목은 이 페이지의 구역. 지금 보는 곳을 메뉴에 표시한다 */
   var scene = function () {}, at = 0;
   function mark() {
-    var y = innerHeight * .45, r = function (s) { return $(s).getBoundingClientRect(); }, c = r('#platter'), q = r('#frequency'), s = r('#screens'), k = -1;
-    if (s.top < y && s.bottom > y) k = at === 4 ? 2 : at === 1 ? 1 : at === 0 ? 0 : -1; else if (q.top < y && q.bottom > y) k = 2; else if (c.top < y && s.top >= y) k = 0;
+    var y = innerHeight * .45, k = -1;      // 지금 화면 가운데를 지나는 구역 (맨 위에서는 '메뉴'라고 둔다)
+    ['#platter', '#frequency', '#widgets', '#screens', '#faq'].forEach(function (s, i) { var r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = i + 1; });
     $$('#tabs a').forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, { passive: true });
@@ -49,7 +49,7 @@
       if (a.dataset.e) a.insertAdjacentHTML('beforeend', '<i lang="en">' + a.dataset.e + '</i>');
       a.addEventListener('pointerenter', function () { if (open) preview(a); });
       a.addEventListener('focus', function () { if (open) preview(a); });
-      a.addEventListener('click', function () { set(false); if (a.dataset.go) scene(+a.dataset.go); });
+      a.addEventListener('click', function () { set(false); });
     });
     btn.addEventListener('click', function () { set(!open); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
@@ -61,7 +61,7 @@
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */
   (function () {
     var b = $('.heart'), h = $('.hint'), ht = $('span', h), cv = $('canvas', b), H = window.HEART3D && HEART3D(cv), HOLD = 1500, t0 = 0, hold = false, timer = 0, ox = 0, oy = 0;
-    var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null;
+    var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null, box = $('.inks'), dots = $$('button', box), names = null, ink = null, inkTo = null;
     if (H) b.classList.add('on3d');
     function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); }
     function back(ms) { clearTimeout(timer); timer = setTimeout(function () { say(T.hold); }, ms); }
@@ -75,10 +75,22 @@
       // 젤리: 도는 속도만큼 뒤틀렸다가 출렁이며 돌아온다
       var v = pry === null || !dt ? 0 : (ry - pry) / dt; pry = ry;
       twv += ((Math.max(-.5, Math.min(.5, v * .045)) - tw) * 170 - twv * 11) * dt; tw += twv * dt; sqv += (-sq * 260 - sqv * 9) * dt; sq += sqv * dt;
-      H.draw({ ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
+      if (inkTo) ink = ink.map(function (c, i) { return c.map(function (x, m) { return x + (inkTo[i][m] - x) * Math.min(1, dt * 6); }); });
+      H.draw({ ink: ink, ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
       if (seen) raf = requestAnimationFrame(frame);
     }
-    function still() { if (H) H.draw({ ry: -.04, rx: .22, t: 1 }); }
+    function still() { if (H) H.draw({ ink: ink, ry: -.04, rx: .22, t: 1 }); }
+    /* 속 액체 색 고르기: 고르면 한 바퀴 돌며 새 색이 번지고, 아래쪽 작은 하트들도 같은 색이 된다. 이 기기에만 기억한다 */
+    var small = $$('img.mini').filter(function (m) { return !b.contains(m); }), old = small.map(function (m) { return m.getAttribute('src'); }), pen = null;
+    function pick(d, first) {
+      names = d.dataset.ink.split(','); inkTo = HEART3D_INK(names); if (first || calm || !ink) ink = inkTo;
+      dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); b.style.setProperty('--glow', names[1]);
+      if (d === dots[0]) small.forEach(function (m, i) { m.src = old[i]; });
+      else { if (!pen) { pen = document.createElement('canvas'); pen.h3 = HEART3D(pen); } if (pen.h3) { pen.h3.draw({ w: 720, h: 460, pad: 1.06, ink: inkTo, ry: -.04, rx: .22, t: 1 }); var u = pen.toDataURL(); small.forEach(function (m) { m.src = u; }); } }
+      if (first) return; try { localStorage.setItem('ditto-heart', dots.indexOf(d)); } catch (e) {} ga('heart_color', { color: d.getAttribute('aria-label') });
+      if (calm) still(); else { go(1, 1200, false); sqv -= 1.6; }
+    }
+    if (H) { box.hidden = false; var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); }); }
     if (H && !calm) {
       go(1.5, 1900, true); raf = requestAnimationFrame(frame);
       new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; pry = null; raf = requestAnimationFrame(frame); } }).observe(b);
@@ -86,21 +98,45 @@
     } else { still(); addEventListener('resize', still); }
     /* 3D를 그리지 않을 때(움직임 줄이기, WebGL 없는 기기)는 시간만 잰다 */
     function plain(n) { if (!hold) return; p = Math.min(1, (n - t0) / HOLD); h.style.setProperty('--p', p); if (p < 1) return requestAnimationFrame(plain); hold = false; h.style.setProperty('--p', 0); pop(); }
-    function down() { if (hold) return; hold = true; p = 0; clearTimeout(timer); say(T.holding); t0 = performance.now(); if (!H || calm) requestAnimationFrame(plain); }
+    function down() { if (hold) return; hold = true; load(); p = 0; clearTimeout(timer); say(T.holding); t0 = performance.now(); if (!H || calm) requestAnimationFrame(plain); }
     function up() { if (!hold) return; hold = false; p = 0; h.style.setProperty('--p', 0); sqv += .9; say(T.early); back(2200); }
     function pop() {
       say(T.done); back(3200); ga('hero_ditto');
       try { if (navigator.vibrate) navigator.vibrate([18, 40, 26]); } catch (e) {}
       if (calm) return;
       if (H) { go(2, 2100, false); sqv -= 2.4; }
-      var W = b.offsetWidth;
-      for (var i = 0; i < 22; i++) {
-        var d = $('#bit').content.firstElementChild.cloneNode(true), a = -Math.PI * (.06 + .88 * (i + Math.random() * .7) / 22), r = W * (.34 + Math.random() * .3), s = .5 + Math.random() * 1.1;
-        d.querySelector('g').setAttribute('fill', ['#AA4AF4', '#C27BF8', '#F58FDD', '#7A66DE'][i % 4]);
-        var x = Math.cos(a) * r * 1.15, y = Math.sin(a) * r, z = (Math.random() * 60 - 30) + 'deg'; b.appendChild(d);
-        d.animate([{ transform: 'translate(0,0) scale(.2)', opacity: 1 }, { transform: 'translate(' + x * .8 + 'px,' + y + 'px) scale(' + s + ') rotate(' + z + ')', opacity: 1, offset: .5, easing: 'ease-in' }, { transform: 'translate(' + x + 'px,' + (y * .72) + 'px) scale(' + s * .8 + ') rotate(' + z + ')', opacity: 0 }], { duration: 1000 + Math.random() * 500, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
-      }
+      jelly();
     }
+
+    /* 젤리 스티커들이 하트에서 튀어나와 첫 화면 바닥에 말랑하게 떨어지고, 조금 있다 하나씩 뽁 사라진다 */
+    var lay = $('.bits'), kinds = [].slice.call($('#bit').content.children), J = [], jf = 0, jl = 0, turnOf = 0, ready = false;
+    function load() { if (ready || calm) return; ready = true; kinds.forEach(function (k) { new Image().src = k.src; }); }
+    function jelly() {
+      var B = b.getBoundingClientRect(), A = lay.getBoundingClientRect(), n = innerWidth < 760 ? 9 : 14, x0 = B.left - A.left + B.width / 2, y0 = B.top - A.top + B.height * .45, big = Math.min(1, .62 + innerWidth / 3600);
+      for (var i = 0; i < n; i++) {
+        var el = kinds[turnOf++ % kinds.length].cloneNode(), u = (i + .5) / n * 2 - 1, s = (58 + Math.random() * 40) * big; el.style.width = s + 'px'; lay.appendChild(el);
+        J.push({ el: el, s: s, x: x0 + u * B.width * .22, y: y0, vx: u * (A.width * .30 + 120) * (.75 + Math.random() * .5), vy: -(780 + Math.random() * 420) * (1.08 - Math.abs(u) * .3), a: Math.random() * 60 - 30, va: (Math.random() - .5) * 620, q: -.35, vq: 0, wait: i * 22, floor: 4 + Math.random() * 26, end: 2500 + i * 110 + Math.random() * 120, age: 0 });
+      }
+      if (!jf) { jl = 0; jf = requestAnimationFrame(fall); }
+    }
+    function fall(n) {
+      var dt = Math.min(.034, (n - (jl || n)) / 1000), W = lay.clientWidth, H = lay.clientHeight; jl = n;
+      J = J.filter(function (o) {
+        o.age += dt * 1000; if (o.age < o.wait) { o.el.style.opacity = 0; return true; }
+        o.vy += 2300 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.va * dt;
+        var g = H - o.s * .45 - o.floor, r = o.s / 2;
+        if (o.y > g) { o.y = g; if (o.vy > 90) { o.vq += Math.min(9, o.vy / 130); o.vy *= -.52; o.va = -o.va * .45 + o.vx * .25; } else o.vy = 0; o.vx *= .72; }
+        if (o.vy === 0) { o.vx *= .9; o.va *= .86; o.a += (Math.round(o.a / 360) * 360 - o.a) * Math.min(1, dt * 7); }       // 멈추면 오뚝이처럼 바로 선다
+        if (o.x < r && o.vx < 0 || o.x > W - r && o.vx > 0) { o.vx *= -.6; o.vq += 2; }
+        o.vq += (-o.q * 420 - o.vq * 10) * dt; o.q += o.vq * dt;                                                               // 눌렸다 펴지는 젤리
+        var left = o.end - o.age, z = Math.min(1, (o.age - o.wait) / 140), p = left < 200 ? (left > 110 ? 1 + (200 - left) / 90 * .22 : 1.22 * Math.max(0, left / 110)) : 1, q = Math.max(-.4, Math.min(.42, o.q));
+        if (left <= 0) { o.el.remove(); return false; }
+        o.el.style.opacity = 1; o.el.style.transform = 'translate(' + (o.x - r) + 'px,' + (o.y - r + q * r * .7) + 'px) scale(' + (z * p * (1 + q)) + ',' + (z * p * (1 - q)) + ') rotate(' + o.a + 'deg)';
+        return true;
+      });
+      jf = J.length ? requestAnimationFrame(fall) : 0;
+    }
+    addEventListener('load', function () { setTimeout(load, 1500); });
     b.addEventListener('pointerdown', function (e) { if (e.button) return; ox = e.clientX; oy = e.clientY; try { b.setPointerCapture(e.pointerId); } catch (x) {} down(); });
     b.addEventListener('pointermove', function (e) { if (hold && Math.hypot(e.clientX - ox, e.clientY - oy) > 24) up(); });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, up); });

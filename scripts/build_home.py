@@ -50,7 +50,8 @@ KO = dict(
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시 아카이브", foot="바닥글",
     and_h="안드로이드는 준비하고 있어요", and_p="이메일을 남겨 주시면 앱이 나올 때 가장 먼저 알려 드릴게요.", email="이메일 주소",
     agree="안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. 알림을 보낸 뒤 바로 지워요.", close="닫기",
-    menu=["플래터", "디토", "주파수", "아날로그", "초대장"],
+    menu=["디토", "플래터", "주파수", "위젯", "앱 화면", "질문"],
+    inks_label="하트 색 고르기", inks=["스플럽 퍼플", "딥 퍼플", "플래터 핑크", "마젠타", "로즈", "코랄", "레몬", "민트", "아쿠아", "스카이", "페리윙클"],
     js=dict(stage=["고요함", "선명함", "곧 열림", "열림"], line=["아직은 서로 조용해요", "조금씩 서로가 보여요", "조금만 더 가까워지면 돼요", "이제 친구 신청을 보낼 수 있어요"], day="%d일째", act=["태율의 사진에 댓글을 달았어요", "그룹 대화에서 같이 이야기했어요", "태율의 사진을 디토했어요"], friend="이제 태율과 친구예요!", again="처음부터 다시", menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!", sending="보내는 중", join="출시 알림 받기",
             joined="신청이 완료됐어요", already="이미 신청해 주셨어요", joinedSub="안드로이드 앱이 나오면 아래 주소로 알려 드릴게요. 메일을 보낸 뒤에는 바로 지워요.", ok="확인",
             badMail="이메일 주소를 다시 확인해 주세요.", fail="지금은 보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.", andShort="출시 알림", andLong="안드로이드 출시 알림 받기"),
@@ -91,7 +92,8 @@ EN = dict(
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show archive", foot="Footer",
     and_h="Android is on its way", and_p="Leave your email and you’ll be the first to know when it’s out.", email="Email address",
     agree="I agree to Ditto collecting my email to tell me about the Android launch. It’s deleted right after.", close="Close",
-    menu=["Platter", "Ditto", "Frequency", "Analog", "Invites"],
+    menu=["Ditto", "Platter", "Frequency", "Widgets", "Screens", "FAQ"],
+    inks_label="Pick a heart color", inks=["Splup Purple", "Deep Purple", "Platter Pink", "Magenta", "Rose", "Coral", "Lemon", "Mint", "Aqua", "Sky", "Periwinkle"],
     js=dict(stage=["Quiet", "Clear", "Almost open", "Open"], line=["It’s quiet between you for now", "You’re starting to notice each other", "Just a little closer", "You can send a friend request now"], day="Day %d", act=["You commented on Taeyul’s photo", "You talked in a group chat", "You Dittoed Taeyul’s photo"], friend="You and Taeyul are friends!", again="Start over", menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!", sending="Sending", join="Notify me",
             joined="You’re on the list", already="You’re already on the list", joinedSub="We’ll write to the address below when the Android app is out, then delete it.", ok="OK",
             badMail="Please check your email address.", fail="We couldn’t send that. Please try again in a moment.", andShort="Notify me", andLong="Tell me when Android is ready"),
@@ -101,16 +103,17 @@ EN = dict(
 S = 40; Hh = S / (2 * math.sqrt(2)); C = 38.14; D = S / math.sqrt(2); K = 4.2 / math.sqrt(2)
 
 
-def shape():
-    out = ""
-    for x in (38.15, 71.85):
-        out += (f'<path d="M{x-D:.2f} {C}L{x:.2f} {C-D:.2f}L{x+D:.2f} {C}L{x+K:.2f} {C+D-K:.2f}Q{x:.2f} {C+D:.2f} {x-K:.2f} {C+D-K:.2f}Z"/>'
-                f'<circle cx="{x-Hh:.2f}" cy="{C-Hh:.2f}" r="20"/><circle cx="{x+Hh:.2f}" cy="{C-Hh:.2f}" r="20"/>')
-    return out
-
-
 # 3D 하트를 찍은 그림: 카드, 맨 아래, WebGL이 없는 기기의 첫 화면에 쓴다 (모델: heart_mesh.py, heart3d.js)
-HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=2" alt="" width="720" height="418">'
+HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720" height="460">'
+
+
+# 디토되면 튀어나오는 앱의 젤리 스티커 팩
+JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
+MENU = "/assets/home/menu/%s.webp?v=1"
+# 하트 속 액체 색: 앱 Studio의 브랜드 색 11가지와 짝 (web/studio/js/heart.js TRIO). [가운데, 왼쪽, 오른쪽, 바탕]
+INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#6655D2", "#6A99F6", "#AA4AF4", "#DDDAF5"), ("#FA97E2", "#AA4AF4", "#FF8FB0", "#FEE8F9"), ("#FF2CBF", "#AA4AF4", "#FA97E2", "#FFD0F1"),
+        ("#FF5488", "#FF2CBF", "#FF925D", "#FFD9E5"), ("#FF925D", "#FF5488", "#FFC46B", "#FFE7DB"), ("#F9F871", "#FFB25C", "#FFB8D9", "#FEFDE0"), ("#07E7B4", "#48B5F4", "#27E5F2", "#C8FAEE"),
+        ("#27E5F2", "#48B5F4", "#07E7B4", "#CFF9FC"), ("#48B5F4", "#6A99F6", "#27E5F2", "#D7EFFD"), ("#6A99F6", "#6655D2", "#48B5F4", "#DEE8FD")]
 
 
 def freq():
@@ -152,10 +155,11 @@ def page(t):
     phs = "".join(f'<img{on(n)} src="{v("/assets/home/screen-"+k+".webp")}" alt="{e(alt)}" width="900" height="1954" loading="lazy" decoding="sync">' for n, (k, _a, _b, alt) in enumerate(t["scn"]))
     fqb = "".join(f'<button type="button" data-p="{x}">{e(a)}</button>' for a, x in t["fq_b"])
     faq = "".join(f'<details{" open" if n == 0 else ""}><summary>{e(q)}{CHEV}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(t["faq"]))
-    arc = "/archive/en/" if t["lang"] == "en" else "/archive/"
-    spots = [("#platter", "platter", ""), ("#screens", "ditto", "1"), ("#frequency", "frequency", ""), (arc + "#h8-analog", "analog", ""), (arc + "#tm", "invitation", "")]
-    eng = ["Platter", "Ditto!", "Frequency", "Analog", "Invitation"] if t["lang"] == "ko" else [""] * 5
-    menu = "".join(f'<li><a href="{href}" data-img="/assets/cast/menu/{img}.webp?v=2"' + (f' data-go="{go}"' if go else "") + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img, go), en in zip(t["menu"], spots, eng))
+    # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
+    spots = [("#main", "ditto"), ("#platter", "platter"), ("#frequency", "frequency"), ("#widgets", "widgets"), ("#screens", "screens"), ("#faq", "faq")]
+    eng = ["Ditto!", "Platter", "Frequency", "Widgets", "Screens", "FAQ"] if t["lang"] == "ko" else [""] * 6
+    menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
+    inks = "".join(f'<button type="button" data-ink="{",".join(c)}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}" style="--a:{c[0]};--b:{c[1]};--c:{c[2]};--g:{c[3]}"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": "https://ditto.place/assets/og/home-front.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>
@@ -187,7 +191,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/cast/menu/platter-narrow.webp?v=2"><img src="/assets/cast/menu/platter.webp?v=2" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=1"><img src="/assets/home/menu/ditto.webp?v=1" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -197,20 +201,22 @@ def page(t):
     <canvas aria-hidden="true"></canvas>{HEART}
     <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
-  <template id="bit"><svg class="bit" viewBox="0 0 110 71" aria-hidden="true"><g fill="#C27BF8">{shape()}</g><ellipse cx="17" cy="14" rx="8" ry="3.500" transform="rotate(-43 17 14)" fill="#fff" opacity=".8"/></svg></template>
+  <div class="inks" role="group" aria-label="{e(t["inks_label"])}" hidden>{inks}</div>
+  <div class="bits" aria-hidden="true"></div>
+  <template id="bit">{"".join(f'<img class="bit" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" width="420" height="420">' for k in JELLY)}</template>
 </section>
 <section class="sec" id="platter"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec fq" id="frequency"><h2>{e(t["fq_h"])}</h2><p class="lead">{e(t["fq_p"])}</p>
   <div class="fq-c"><canvas aria-hidden="true"></canvas>
   <div class="fq-s" aria-live="polite"><img src="/assets/cast/taeyul/avatar.webp" alt="" width="48" height="48" loading="lazy"><p><b></b><span></span></p></div><p class="fq-d"></p>
   <div class="fq-b">{fqb}</div></div><p class="note">{e(t["fq_n"])}</p></section>
-<section class="sec"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="grid" role="list">{wid}</ul><p class="note">{e(t["wid_n"])}</p></section>
+<section class="sec" id="widgets"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="grid" role="list">{wid}</ul><p class="note">{e(t["wid_n"])}</p></section>
 <section class="scn" id="screens" aria-label="{e(t["scn_label"])}"><div class="scn-in">
   <div class="scn-l"><div class="st" aria-live="polite">{says}</div>
     <div class="ctl"><button type="button" class="ar prev" aria-label="{e(t["prev"])}"><svg {LINE % 2}><path d="M15 6l-6 6 6 6"/></svg></button><div class="dots">{dots}</div><button type="button" class="ar next" aria-label="{e(t["next"])}"><svg {LINE % 2}><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="ph"><div class="st">{phs}</div></div>
 </div></section>
-<section class="sec faq"><h2>{e(t["faq_h"])}</h2><div class="qs">{faq}</div></section>
+<section class="sec faq" id="faq"><h2>{e(t["faq_h"])}</h2><div class="qs">{faq}</div></section>
 <section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
