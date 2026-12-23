@@ -34,7 +34,8 @@ KO = dict(
     tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gbk="방명록", gb="다녀간 마음", gbs="안부 남기기", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
     fq_who="도윤", fq_add="친구 신청", wx=dict(cup="아침은 크루아상"),
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
-    st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 흐린 편집 화면 위에 크리스마스와 제주 여행 디데이 위젯이 놓여 있어요",
+    st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 흐린 편집 화면 위에 하린이 글을 남긴 방명록 위젯이 놓여 있어요",
+    st_w=("방명록", "새 글 3", "하린", "방금", "플래터 너무 귀여워\n이번 주에 꼭 보자🥰"),
     end_h="생각나는 친구가 있다면\n오늘 디토해요",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
@@ -60,7 +61,8 @@ EN = dict(
     tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", gb="Who stopped by", gbs="Leave a note", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
     fq_who="Doyun", fq_add="Add friend", wx=dict(cup="Croissant first"),
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
-    st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: a countdown widget for Christmas and a Jeju trip on top of the blurred editor",
+    st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: a guestbook widget with a note from Harin on top of the blurred editor",
+    st_w=("Guestbook", "3 new", "Harin", "now", "Love your Platter!\nSee you soon 🥰"),
     end_h="Thinking of a friend?\nDitto them today",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
@@ -78,7 +80,7 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=9"
+MENU = "/assets/home/menu/%s.webp?v=10"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
@@ -164,7 +166,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul><p class="x-isl-more">{links}</p>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=9"><img src="/assets/home/menu/ditto.webp?v=9" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=10"><img src="/assets/home/menu/ditto.webp?v=10" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -184,7 +186,7 @@ def page(t):
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
-  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><img class="st-w" src="{v("/assets/home/studio/dday%s.webp" % ("" if t["lang"] == "ko" else "-en"))}" alt="" width="870" height="416" loading="lazy"></div><p class="note">{e(t["st_n"])}</p></section>
+  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}</div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">

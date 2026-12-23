@@ -279,5 +279,12 @@
   })();
 
   /* 디토 스튜디오 티저: 화면에 들어오면 위젯이 흐린 편집 화면 위로 떠오른다 */
-  (function () { var c = $('.st-c'); new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { c.classList.add('on'); o.disconnect(); } }, { threshold: .4 }).observe(c); })();
+  // 보이는 동안 카드 색이 핸들 색으로 천천히 바뀐다 (동작 줄이기에서는 그대로)
+  (function () {
+    var c = $('.st-c'), w = $('.st-w'), n = 0, id = 0, calm = matchMedia('(prefers-reduced-motion:reduce)');
+    new IntersectionObserver(function (e) {
+      var on = e[e.length - 1].isIntersecting; clearInterval(id); id = 0;
+      if (on) { c.classList.add('on'); if (!calm.matches) id = setInterval(function () { w.dataset.c = n = (n + 1) % 5; }, 2400); }
+    }, { threshold: .4 }).observe(c);
+  })();
 })();

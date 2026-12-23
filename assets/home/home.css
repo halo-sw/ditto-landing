@@ -264,11 +264,22 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 디토 스튜디오 티저 */
 .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:0 14px;border-radius:999px;background:#F2E8FF;font-size:14px;line-height:32px;font-weight:500;color:var(--deep)}.tag b{font-weight:700}
 /* 실제 스튜디오 화면(가로 1360 기준)을 흐리게 깔고, 고치는 중인 위젯만 제자리에 또렷하게 띄운다 */
-.st-c{position:relative;max-width:1040px;margin:56px auto 0;border-radius:28px;overflow:hidden;background:#F3F3F3;box-shadow:0 0 0 1px rgba(60,20,110,.08),0 40px 70px -44px rgba(60,20,110,.5);aspect-ratio:1360/850}
+.st-c{position:relative;max-width:1040px;margin:56px auto 0;border-radius:28px;overflow:hidden;background:#F3F3F3;box-shadow:0 0 0 1px rgba(60,20,110,.08),0 40px 70px -44px rgba(60,20,110,.5);aspect-ratio:1360/850;container-type:inline-size}
 .st-bg{display:block;width:100%;height:100%;object-fit:cover}
-.st-w{position:absolute;left:58.8%;top:50.7%;width:29%;height:auto;translate:-50% -50%;filter:drop-shadow(0 18px 22px rgba(30,40,30,.28));opacity:0;transform:translateY(12%) scale(.86);transition:opacity .3s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+/* 방명록 v3 4x4 규격(172pt): --u = 1pt. 색은 프로필 핸들 색 */
+.st-w{--u:calc(23.4cqw/172);position:absolute;left:58.8%;top:50.7%;width:calc(172*var(--u));height:calc(172*var(--u));translate:-50% -50%;padding:calc(20*var(--u));border-radius:calc(20*var(--u));background:#6655D2;color:#fff;--b:rgba(255,255,255,.14);--m:rgba(255,255,255,.72);text-align:left;box-shadow:0 18px 32px -10px rgba(30,20,60,.4);opacity:0;transform:translateY(12%) scale(.86);transition:opacity .3s,transform .7s cubic-bezier(.3,1.5,.5,1),background-color .6s,color .6s}
+.st-w[data-c="1"]{background:#F6844F}.st-w[data-c="2"]{background:#5894E8}.st-w[data-c="3"]{background:#C6E062}.st-w[data-c="4"]{background:#4BC5A3}
+.st-w[data-c]:not([data-c="0"]){color:#171719;--b:rgba(255,255,255,.42);--m:rgba(23,23,25,.72)}
+.st-w p{margin:0;letter-spacing:0;color:inherit}.st-w b{font-weight:600}
+.sg-h{display:flex;justify-content:space-between;align-items:center;height:calc(21*var(--u));font-size:calc(13*var(--u))!important;line-height:1}
+.sg-h i{font-style:normal;font-weight:600;font-size:calc(11*var(--u));line-height:calc(21*var(--u));padding:0 calc(8*var(--u));border-radius:calc(11*var(--u));background:var(--b)}
+.sg-p{display:flex;align-items:center;gap:calc(8*var(--u));margin-top:calc(10.5*var(--u))!important}
+.sg-p img{width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;object-fit:cover}
+.sg-p span{font-size:calc(11*var(--u));line-height:calc(15*var(--u));color:var(--m)}.sg-p b{display:block;font-size:calc(13*var(--u));line-height:calc(17*var(--u));color:var(--t,currentColor)}
+.st-w .sg-p b{color:#fff}.st-w[data-c]:not([data-c="0"]) .sg-p b{color:#171719}
+.sg-b{margin-top:calc(9*var(--u))!important;padding:calc(10*var(--u)) calc(12*var(--u));border-radius:calc(14*var(--u));background:var(--b);font-size:calc(13*var(--u))!important;font-weight:500;line-height:calc(17.5*var(--u))!important;white-space:pre}
 .st-c.on .st-w{opacity:1;transform:none}
 @media (hover:hover){.st-c.on:hover .st-w{transform:translateY(-5%) scale(1.03)}}
 .stu .note{margin-top:20px;line-height:1.5;text-wrap:balance;white-space:pre-line}
-@media (max-width:760px){.st-c{margin-top:40px;border-radius:24px;aspect-ratio:790/850}.st-w{left:36%;top:50.7%;width:60%}}
+@media (max-width:760px){.st-c{margin-top:40px;border-radius:24px;aspect-ratio:790/850}.st-w{--u:calc(50cqw/172);left:50%}}
 @media (prefers-reduced-motion:reduce){.st-w{transition:none}}
