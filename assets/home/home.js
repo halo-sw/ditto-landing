@@ -1,4 +1,4 @@
-/* ditto.place 첫 화면 동작 (2026-12-23): 디토 아이콘 꾹 누르기, 앱 화면 넘기기, 안드로이드 알림 신청 */
+/* ditto.place 첫 화면 동작 (2026-12-23): 디토 아이콘 꾹 누르기, 기능 둘러보기, 디토 스튜디오 티저 */
 (function () {
   'use strict';
   var $ = function (s, e) { return (e || document).querySelector(s); }, $$ = function (s, e) { return [].slice.call((e || document).querySelectorAll(s)); };
@@ -8,7 +8,7 @@
   /* 상단 메뉴바: 모양은 예전 랜딩의 섬 메뉴, 항목은 이 페이지의 구역. 지금 보는 곳을 메뉴에 표시한다 */
   function mark() {
     var y = innerHeight * .45, k = -1;      // 지금 화면 가운데를 지나는 구역 (맨 위에서는 '메뉴'라고 둔다)
-    ['#platter', '#screens', '#frequency', '#widgets', '#faq'].forEach(function (s, i) { var r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = i + 1; });
+    ['#platter', '#screens', '#studio'].forEach(function (s, i) { var r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) k = i + 1; });
     $$('#tabs a').forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, { passive: true });
@@ -260,30 +260,6 @@
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { at = 0; raf = requestAnimationFrame(draw); } }).observe(cv);
   })();
 
-  /* 주파수: 교류를 누를수록 점이 켜지고 색이 바뀐다. 기준은 앱과 같다 (10점, 서로 다른 4일) */
-  (function () {
-    var w = $('.fq'), cv = $('canvas', w), nm = $('.fq-s b', w), ln = $('.fq-l', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
-    var pa = 0, pk = 1, lt = 0;
-    var pts = 0, n = 0, day = 1, st = 0, lv = .16, to = .16, hit = 0, seen = false, raf = 0, done = false, one = document.createElement('button');
-    one.type = 'button'; one.className = 'one';
-    function draw(now) {
-      var dt = Math.min(.05, (now - (lt || now)) / 1000); lt = now; lv += (to - lv) * (calm ? 1 : .12); hit *= .92; pk = calm ? 1 : Math.min(1, pk + dt / .4);
-      WAVE(cv, now / 1000, { a: pa, b: st, k: pk * pk * (3 - 2 * pk), sig: lv, grow: .3 + .7 * lv, kick: calm ? 0 : hit * .8 });
-      raf = seen && !calm ? requestAnimationFrame(draw) : 0;
-    }
-    function put(m) {
-      var was = st; st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; if (was !== st) { pa = was; pk = 0; } to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', ['#6B6D7C', '#138A76', '#5A5BF2', '#9A36F0'][st]);
-      nm.textContent = done ? T.friend : T.stage[st]; ln.textContent = done ? '' : T.line[st]; dl.textContent = m ? T.day.replace('%d', day) + ', ' + m : T.day.replace('%d', day);
-      if (st === 3 || done) { one.textContent = done ? T.again : T.send; if (!one.parentNode) { var had = box.contains(document.activeElement); box.replaceChildren(one); if (had) one.focus({ preventScroll: true }); } }
-      else if (one.parentNode) box.replaceChildren.apply(box, bs);
-      if (calm) requestAnimationFrame(draw);
-    }
-    bs.forEach(function (b, i) { b.addEventListener('click', function () { pts += +b.dataset.p; if (n) day += 1 + (n % 3); n++; hit = 1; put(T.act[i]); }); });
-    one.addEventListener('click', function () { if (done) { done = false; pts = n = 0; day = 1; } else { done = true; hit = 1.6; ga('freq_friend'); } put(''); });
-    new IntersectionObserver(function (s) { seen = s[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(draw); }).observe(cv);
-    put('');
-  })();
-
   /* 기능 둘러보기: 탭을 누르면 장면이 처음부터 다시 움직인다. 저절로 넘어가다가, 사용자가 고르면 멈춘다 */
   (function () {
     var s = $('.tour'), tabs = $$('[role=tab]', s), ps = $$('.tp', s), LEN = [7200, 5400, 6400, 6400, 5800], n = tabs.length, i = 0, left = LEN[0], last = 0, seen = false, auto = !calm, raf = 0;
@@ -302,41 +278,25 @@
     new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; s.classList.toggle('auto', auto); left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } if (!seen) s.classList.remove('auto'); }, { threshold: .25 }).observe($('.tps', s));
   })();
 
-  /* 위젯 카드 넘기기 */
+  /* 디토 스튜디오 티저: 한 문장이 써지면 위젯이 튀어나온다. 만지기 전까지는 저절로 다음 예시로 넘어간다 */
   (function () {
-    var r = $('.rail'), a = $('#widgets .prev'), b = $('#widgets .next');
-    function mv(d) { r.scrollBy({ left: d * Math.max(316, Math.floor(r.clientWidth / 324 - 1) * 324), behavior: calm ? 'auto' : 'smooth' }); }
-    function ck() { a.disabled = r.scrollLeft < 4; b.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; }
-    a.addEventListener('click', function () { mv(-1); }); b.addEventListener('click', function () { mv(1); }); r.addEventListener('scroll', ck, { passive: true }); addEventListener('resize', ck); ck();
-  })();
-
-  /* 안드로이드 알림 신청 (서버 join_android_waitlist, 아카이브 랜딩과 같은 함수) */
-  (function () {
-    var d = $('.and'), f = $('form', d), em = $('[type=email]', d), ok = $('[type=checkbox]', d), go = $('.go', d), m = $('.msg', d), busy = false;
-    var SB = 'https://lisqekczixwzshmpewzq.supabase.co', KEY = 'sb_publishable_wZhXPAWXra62J60VkWJlhQ_2OPv-Zpf';
-    var valid = function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()); };
-    function check() { go.disabled = busy || !(valid() && ok.checked); }
-    function open(e) { if (e) e.preventDefault(); ga('android_waitlist_open'); d.showModal(); }
-    em.addEventListener('input', function () { m.textContent = ''; check(); }); ok.addEventListener('change', check);
-    f.addEventListener('submit', function (e) {
-      e.preventDefault(); if (busy || !valid() || !ok.checked) return;
-      busy = true; check(); go.textContent = T.sending; var mail = em.value.trim();
-      fetch(SB + '/rest/v1/rpc/join_android_waitlist', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: mail, p_consent: true }) })
-        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) throw new Error((j && j.message) || r.status); return j; }); })
-        .then(function (r) {
-          var was = !!(r && r.already); ga('android_waitlist_join', { already: was });
-          f.innerHTML = '<h2 tabindex="-1"></h2><p></p><p class="mail"></p><div class="row"><button type="button" class="go"></button></div>';
-          $('h2', f).textContent = was ? T.already : T.joined; $('p', f).textContent = T.joinedSub; $('.mail', f).textContent = mail;
-          var c = $('.go', f); c.textContent = T.ok; c.addEventListener('click', function () { d.close(); }); c.focus();
-        }, function (er) { busy = false; go.textContent = T.join; check(); m.textContent = /invalid_email/.test(er && er.message) ? T.badMail : T.fail; });
-    });
-    $('.no', d).addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    $$('[data-and]').forEach(function (b) { b.addEventListener('click', open); });
-    /* 안드로이드 휴대폰에서는 App Store 대신 알림 신청을 앞세운다 */
-    if (/Android/i.test(navigator.userAgent)) {
-      $$('a.pill, .gnb .cta').forEach(function (a) { a.removeAttribute('aria-label'); a.textContent = a.classList.contains('cta') ? T.andShort : T.andLong; a.href = '#'; a.setAttribute('role', 'button'); a.addEventListener('click', open); });
-      $$('.act [data-and]').forEach(function (b) { b.hidden = true; });
+    var s = $('#studio'), bar = $('.st-b span', s), w = $$('.sw', s), idea = $$('.st-i button', s), tone = $$('.st-k button', s), i = 0, seen = false, auto = !calm, tm = 0;
+    function paint(k) { tone.forEach(function (b, m) { b.setAttribute('aria-pressed', m === k); }); var b = tone[k], c = getComputedStyle(b); ['--a', '--b', '--c'].forEach(function (v) { w[i].style.setProperty(v, c.getPropertyValue(v)); }); w[i].style.setProperty('--k', b.dataset.ink); w[i].dataset.tone = k; }
+    function show() { w.forEach(function (x, m) { x.classList.toggle('on', m === i); x.inert = m !== i; }); paint(+w[i].dataset.tone); s.classList.remove('typing'); }
+    function go(k, fast) {
+      clearTimeout(tm); i = (k + w.length) % w.length; idea.forEach(function (b, m) { b.setAttribute('aria-pressed', m === i); });
+      var t = idea[i].textContent, n = 0; if (calm || fast) { bar.textContent = t; return show(); }
+      s.classList.add('typing'); w.forEach(function (x) { x.classList.remove('on'); }); bar.textContent = '';
+      (function type() { bar.textContent = t.slice(0, ++n); if (n < t.length) tm = setTimeout(type, 48); else tm = setTimeout(function () { show(); next(); }, 380); })();
     }
+    function next() { clearTimeout(tm); if (auto && seen) tm = setTimeout(function () { go(i + 1); }, 3800); }
+    function touch() { auto = false; if (!s.classList.contains('typing')) clearTimeout(tm); }
+    idea.forEach(function (b, m) { b.addEventListener('click', function () { auto = false; go(m); ga('studio_teaser', { idea: m }); }); });
+    tone.forEach(function (b, m) { b.addEventListener('click', function () { if (s.classList.contains('typing')) { clearTimeout(tm); bar.textContent = idea[i].textContent; show(); } touch(); paint(m); }); });
+    var votes = $$('.s2 button', s);
+    function tally() { var all = votes.map(function (b) { return +b.dataset.n + (b.getAttribute('aria-pressed') === 'true' ? 1 : 0); }), sum = all.reduce(function (a, c) { return a + c; }, 0); votes.forEach(function (b, m) { $('b', b).textContent = all[m]; b.style.setProperty('--v', all[m] / sum); }); }
+    votes.forEach(function (b) { b.addEventListener('click', function () { touch(); var on = b.getAttribute('aria-pressed') === 'true'; votes.forEach(function (x) { x.setAttribute('aria-pressed', x === b && !on); }); tally(); }); }); tally(); go(0, true);
+    s.addEventListener('focusin', touch);
+    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was && auto) go(i); else if (!seen && auto) { clearTimeout(tm); bar.textContent = idea[i].textContent; show(); } }, { threshold: .35 }).observe($('.st-c', s));
   })();
 })();

@@ -18,92 +18,58 @@ STORE = "https://apps.apple.com/kr/app/id6824991758?ct=%s&mt=8"
 KO = dict(
     lang="ko", url="https://ditto.place/", other="/en/", other_lang="en", other_name="English", locale="ko_KR",
     title="Ditto! 통하면 디토해", desc="좋아하는 것을 놓고, 친구의 위젯을 꾹 눌러 가져와요. 친한 친구와 만드는 우리만의 공간, 디토.",
-    skip="본문으로 바로 가기", home="디토 홈", cta="앱 받기", store="App Store에서 받기", android="안드로이드 출시 알림 받기",
+    skip="본문으로 바로 가기", home="디토 홈", cta="앱 받기", store="App Store에서 받기",
     h1="통하면 디토해!", sub="친한 친구끼리 쓰는 소셜 앱이에요.\n친구 사진이 마음에 들면 꾹 눌러 가져와요.",
     heart="디토 아이콘. 1.5초 동안 누르면 하트가 돌면서 디토돼요",
-    core_h="이 세 가지만 알면 돼요", core_p="보여 주기 위한 피드 대신,\n친한 친구와 오래 머무는 공간을 만들어요.",
+   
     core=[("플래터", "좋아하는 것만 골라 담은 내 프로필", "똑같은 칸에 사진을 줄 세우는 대신, 사진, 음악, 글을 원하는 크기로 골라 한 판에 담아요. 친구는 여기 놀러 와서 요즘 내가 뭘 좋아하는지 알게 돼요."),
           ("디토", "“나도 좋아!” 하고 가져오는 일", "친구 플래터에서 마음에 드는 사진을 꾹 누르면 내 플래터에도 놓여요. 하트만 누르고 지나치는 대신, 취향이 통한 흔적이 서로에게 남아요."),
           ("주파수", "친구의 친구와 가까워진 만큼 켜지는 신호", "댓글을 달고, 이야기하고, 디토할수록 또렷해져요. 다 켜지면 그때 친구 신청이 열려요.")],
-    wid_h="플래터는\n이렇게 채워 가요", wid_p="취미, 여행, 생일까지. 여섯 사람의 플래터를 예시로 꾸며 봤어요.",
-    wid=[("유나, 동네 카페 기록", "다녀온 곳과 가 볼 곳을 나란히 놓아요. 친구들이 다음 카페를 골라 줘요."), ("민재, 퇴근길 음악", "요즘 듣는 노래를 묶어 두면 친구가 바로 눌러 들어요."),
-         ("지호, 새해 제주 여행", "출발까지 남은 날을 세고, 같이 가는 친구에게 전할 말도 옆에 적어 둬요."), ("예린, 스물셋 생일", "생일 사진 아래 방명록을 열어 두면 축하가 한자리에 모여요."),
-         ("채린, 첫 필름 사진전", "찍은 사진과 전시 날짜를 같이 올려요. 준비하는 동안의 이야기도 남아요."), ("하린, 요즘 모으는 것", "스티커와 짧은 글로 요즘 빠져 있는 걸 보여 줘요.")],
-    wx=dict(clay="그날의 케이크", cup="아침은 크루아상", todo="가 볼 카페", t1="창가 자리 카페", t2="마당 있는 카페", t3="일찍 여는 빵집", pl="퇴근길 40분", pls="12곡", memo1="3번 곡은 꼭\n이어폰으로 들어 줘", keys="자기 전 한 곡", jeju="제주 여행", jd="1월 4일 월요일", memo2="숙소는 예약했어.\n렌터카는 현우 담당!", train="지난번엔 맑음", bday="스물셋", gb="생일 방명록", g1="생일 축하해! 토요일에 봐", g2="케이크는 내가 들고 갈게", bass="필름 네 롤째", gig="첫 사진전", gd="1월 2일 토요일", post="스물네 장 골랐어", posts="한 장은 비밀이야.\n와서 봐 줘.", cafe="3층 창가 자리", book="이번 달은 소설 세 권,\n한 권은 반납 연장 중"),
-    wid_n="영상, GIF, 기분, 네컷 사진 위젯도 있어요.", wid_prev="이전 플래터", wid_next="다음 플래터",
     tour_h="친한 친구와\n디토는 이렇게 써요", tour_p="궁금한 기능을 눌러 보세요.",
     tour=[("플래터 꾸미기", "내 방을 꾸미듯\n좋아하는 걸 놓아요", "사진, 음악, 글 위젯을 한 판에 올리면 그대로 내 프로필이 돼요.", ["위젯의 크기와 자리를 마음대로 바꿔요", "바탕은 테마나 내 사진으로 골라요", "친구가 놀러 오면 이 모습 그대로 보여요"]),
           ("디토하기", "나도 좋아하면\n꾹 눌러 가져와요", "유나의 사진이 마음에 들면 1.5초만 꾹 누르세요. 내 플래터에도 똑같이 놓여요.", ["누구에게서 가져왔는지 이름이 남아요", "유나에게도 디토했다고 알려 줘요", "사진, GIF, 영상을 디토할 수 있어요"]),
           ("친구 소식", "친구가 올린 위젯을\n하나씩 봐요", "친구가 새 위젯을 올리면 친구 탭에 떠요. 마음에 들면 그 자리에서 답해요.", ["댓글과 리액션을 바로 남겨요", "이름을 누르면 친구 플래터로 놀러 가요", "친구는 15명까지, 가까운 사람만 모여요"]),
           ("그룹 대화", "이야기하다가\n위젯도 보내요", "친한 친구끼리 방을 만들어 이야기해요. 내 플래터의 위젯도 바로 보낼 수 있어요.", ["사진, 영상, 스티커를 함께 보내요", "메시지마다 답장과 리액션을 남겨요", "대화는 30일이 지나면 지워져요"]),
           ("방명록", "놀러 간 김에\n한마디 남겨요", "친구 플래터에 들렀다면 방명록에 인사를 남겨 보세요. 안부를 묻기 딱 좋은 자리예요.", ["친구끼리만 글을 남길 수 있어요", "새 글이 오면 바로 알려 드려요", "주인이 답글을 달 수 있어요"])],
-    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gb="내 방명록", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
-    fq_h="팔로우 한 번으로는\n친해질 수 없으니까", fq_p="도윤은 친구의 친구예요. 아래 버튼을 눌러 도윤과 가까워져 보세요.",
-    fq_b=[("댓글 달기", "1.5"), ("같이 이야기하기", "2"), ("디토하기", "3")], fq_send="친구 신청 보내기", fq_who="도윤", fq_add="친구 신청", fq_n="실제로는 여러 날에 걸쳐 천천히 켜져요. 점수는 보여 주지 않아요.",
-    faq_h="자주 묻는 질문",
-    faq=[("디토는 무료인가요?", "네, 앱은 App Store에서 무료로 받을 수 있어요."),
-         ("초대장이 있어야 하나요?", "아니요. 이제 초대장 없이 바로 시작할 수 있어요. 친구에게 받은 초대장이 있다면 그 링크로 들어와 주세요."),
-         ("누가 내 플래터를 볼 수 있나요?", "디토에 로그인한 사람이면 볼 수 있어요. 불편한 사람은 신고하거나 차단할 수 있고, 차단하면 서로의 플래터가 보이지 않아요."),
-         ("그룹 대화는 얼마나 보관되나요?", "메시지, 사진, 영상은 보낸 날부터 30일 동안만 보관하고 지워요."),
-         ("어떤 기기에서 쓸 수 있나요?", "iOS 18 이상인 iPhone에서 쓸 수 있어요."),
-         ("안드로이드 앱도 나오나요?", "준비하고 있어요. 이메일을 남겨 주시면 나올 때 가장 먼저 알려 드릴게요."),
-         ("몇 살부터 쓸 수 있나요?", "만 14세 이상이면 가입할 수 있어요."),
-         ("친구가 내 위젯을 디토하면 어떻게 되나요?", "내 위젯은 그대로 있고, 출처가 담긴 사본이 친구 플래터에 놓여요. 누가 가져갔는지 알려 드려요. 위젯마다 디토를 막아 둘 수도 있어요."),
-         ("탈퇴는 어떻게 하나요?", "앱의 설정에서 회원 탈퇴를 누르면 돼요.")],
+    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gbk="방명록", gb="다녀간 마음", gbs="안부 남기기", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
+    fq_who="도윤", fq_add="친구 신청", wx=dict(cup="아침은 크루아상"),
+    st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
+    st_n="디토 스튜디오는 지금 준비하고 있어요. 위 위젯은 미리 만들어 둔 예시예요.", st_pick="만들어 볼 위젯 고르기", st_color="위젯 색 고르기", st_c=["장미", "레몬", "바다", "하늘", "라일락"],
+    st_i=["제주 여행까지 남은 날", "주말에 뭐 할지 투표", "친구에게 하루 한 질문"],
+    st=dict(d1="제주 여행", d2="1월 4일 월요일에 출발", v0="같이 골라 줘", v1="주말에 뭐 할까?", v2="전시 보러 가기", v3="한강에서 라면", v4="집에서 영화", q0="오늘의 질문", q1="요즘 가장 많이 듣는 노래는?", q2="퇴근길엔 무조건 재즈", q3="캐럴 벌써 한 달째"),
     end_h="생각나는 친구가 있다면\n오늘 디토해요",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
-    and_h="안드로이드는 준비하고 있어요", and_p="이메일을 남겨 주시면 앱이 나올 때 가장 먼저 알려 드릴게요.", email="이메일 주소",
-    agree="안드로이드 출시 알림을 받기 위해 이메일을 모으는 데 동의해요. 알림을 보낸 뒤 바로 지워요.", close="닫기",
-    menu=["디토", "플래터", "기능", "주파수", "위젯", "질문"],
+    menu=["디토", "플래터", "기능", "스튜디오"],
     yuna="유나", hop="하트 색 바꾸기", inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
-    js=dict(stage=["고요함", "선명함", "곧 열림", "열림"], line=["아직은 서로 조용해요", "조금씩 서로가 보여요", "조금만 더 가까워지면 돼요", "이제 친구 신청을 보낼 수 있어요"], day="%d일째", act=["도윤의 사진에 댓글을 달았어요", "그룹 대화에서 같이 이야기했어요", "도윤의 사진을 디토했어요"], friend="이제 도윤과 친구예요!", again="처음부터 다시", menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!", sending="보내는 중", join="출시 알림 받기",
-            joined="신청이 완료됐어요", already="이미 신청해 주셨어요", joinedSub="안드로이드 앱이 나오면 아래 주소로 알려 드릴게요. 메일을 보낸 뒤에는 바로 지워요.", ok="확인",
-            badMail="이메일 주소를 다시 확인해 주세요.", fail="지금은 보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.", andShort="출시 알림", andLong="안드로이드 출시 알림 받기"),
+    js=dict(menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!"),
 )
 EN = dict(
     lang="en", url="https://ditto.place/en/", other="/", other_lang="ko", other_name="한국어", locale="en_US",
     title="Ditto! When it clicks, Ditto", desc="Set out the things you love, and press and hold a friend’s widget to bring it home. Ditto is a place you make with close friends.",
-    skip="Skip to content", home="Ditto home", cta="Get the app", store="Get it on the App Store", android="Tell me when Android is ready",
+    skip="Skip to content", home="Ditto home", cta="Get the app", store="Get it on the App Store",
     h1="When it clicks, Ditto!", sub="A social app for close friends.\nLove a friend’s photo? Hold it to bring it home.",
     heart="Ditto icon. Hold for 1.5 seconds and the heart spins into a Ditto",
-    core_h="Just three things to know", core_p="Not a feed for showing off. A place to stay a while with the people you know best.",
+   
     core=[("Platter", "Your profile, filled only with what you love", "Instead of lining up photos in identical squares, pick photos, music, and notes in any size and serve them on one platter. Friends drop by to see what you’re into."),
           ("Ditto", "Saying “me too!” and bringing it home", "Press and hold a photo you love on a friend’s Platter and it lands on yours. More than a passing like, it leaves a mark for both of you."),
           ("Frequency", "A signal that lights up as you get closer", "Comment, chat, and Ditto with a friend of a friend and it gets clearer. Once it’s fully lit, a friend request opens.")],
-    wid_h="How a Platter\ncomes together", wid_p="Hobbies, trips, birthdays. Here are six sample Platters we put together.",
-    wid=[("Yuna, neighborhood cafes", "Favorite spots sit next to places to try. Friends pick the next one."), ("Minjae, the ride home", "Songs on repeat stay in one place. Friends tap to listen."),
-         ("Jiho, New Year in Jeju", "Count down to the trip, with a note for the friends coming along."), ("Yerin, turning twenty-three", "A guestbook under the birthday photo keeps every wish together."),
-         ("Chaerin, first film show", "Photos and the opening date side by side, with notes from along the way."), ("Harin, small collections", "Stickers and short notes show the latest obsession.")],
-    wx=dict(clay="Cake of the day", cup="Croissant first", todo="Cafes to try", t1="Window seat", t2="Garden cafe", t3="Early bakery", pl="The ride home", pls="12 songs", memo1="Headphones on\nfor track 3, please", keys="One before bed", jeju="Jeju trip", jd="Mon, Jan 4", memo2="Room is booked.\nHyunwoo has the car!", train="Last time", bday="Twenty-three", gb="Birthday guestbook", g1="Happy birthday, Yerin!", g2="I’m bringing the cake", bass="Roll no. 4", gig="First show", gd="Sat, Jan 2", post="Picked all 24", posts="One photo is a secret.\nCome and see it.", cafe="Window seat", book="Three novels this month,\none renewed already"),
-    wid_n="There are video, GIF, mood, and photo booth widgets too.", wid_prev="Previous Platters", wid_next="More Platters",
     tour_h="How close friends\nuse Ditto", tour_p="Tap a feature to see how it works.",
     tour=[("Fill a Platter", "Set out what you love,\nlike decorating a room", "Put photo, music, and text widgets on one Platter and it becomes your profile.", ["Change the size and place of any widget", "Pick a theme or your own photo as the backdrop", "Friends who visit see it just like this"]),
           ("Ditto", "Love it too?\nHold to bring it home", "If you like Yuna’s photo, hold it for 1.5 seconds. It lands on your Platter too.", ["Their name stays on it, so you know where it came from", "Yuna hears that you Dittoed it", "Works with photos, GIFs, and videos"]),
           ("Friends’ news", "See what friends add,\none widget at a time", "New widgets show up in the Friends tab, and you can answer right there.", ["Leave a comment or a reaction", "Tap a name to visit their Platter", "Up to 15 friends, so it stays close"]),
           ("Group chat", "Send a widget\nmid-conversation", "Make a room with close friends and talk. You can send widgets from your Platter too.", ["Share photos, videos, and stickers", "Reply or react to any message", "Chats are deleted after 30 days"]),
           ("Guestbook", "Leave a note\nwhile you’re there", "Dropped by a friend’s Platter? Say hello in the guestbook.", ["Only friends can write in it", "We’ll tell you when a new note arrives", "The owner can write back"])],
-    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gb="My guestbook", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
-    fq_h="One follow doesn’t\nmake a friend", fq_p="Doyun is a friend of a friend. Tap below to get closer.",
-    fq_b=[("Comment", "1.5"), ("Chat together", "2"), ("Ditto", "3")], fq_send="Send a friend request", fq_who="Doyun", fq_add="Add friend", fq_n="In the app this builds slowly over many days. We never show a score.",
-    faq_h="Questions and answers",
-    faq=[("Is Ditto free?", "Yes. The app is free to download on the App Store."),
-         ("Do I need an invite?", "No. You can start right away without one. If a friend sent you an invite, open the app through that link."),
-         ("Who can see my Platter?", "Anyone signed in to Ditto can. You can report or block people, and once you block someone, neither of you can see the other’s Platter."),
-         ("How long are group chats kept?", "Messages, photos, and videos are kept for 30 days from when they were sent, then deleted."),
-         ("Which devices does it work on?", "iPhones with iOS 18 or later. The app is in Korean for now."),
-         ("Is there an Android app?", "We’re working on it. Leave your email and you’ll be the first to know."),
-         ("How old do I have to be?", "You can sign up if you’re 14 or older."),
-         ("What happens when a friend Dittos my widget?", "Yours stays where it is, and a copy that credits you lands on their Platter. We’ll tell you who took it. You can also turn off Ditto for any widget."),
-         ("How do I delete my account?", "Open Settings in the app and choose to delete your account.")],
+    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", gb="Who stopped by", gbs="Leave a note", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
+    fq_who="Doyun", fq_add="Add friend", wx=dict(cup="Croissant first"),
+    st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
+    st_n="Ditto Studio is still in the works. These widgets are samples we made ahead of time.", st_pick="Pick a widget to try", st_color="Pick a widget color", st_c=["Rose", "Lemon", "Ocean", "Sky", "Lilac"],
+    st_i=["Days until our Jeju trip", "A vote for the weekend", "One question a day"],
+    st=dict(d1="Jeju trip", d2="Leaving Mon, Jan 4", v0="Help me choose", v1="What should we do?", v2="See an exhibition", v3="Ramen by the river", v4="Movie at home", q0="Question of the day", q1="What song is on repeat lately?", q2="Jazz on the way home", q3="Carols, all month"),
     end_h="Thinking of a friend?\nDitto them today",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
-    and_h="Android is on its way", and_p="Leave your email and you’ll be the first to know when it’s out.", email="Email address",
-    agree="I agree to Ditto collecting my email to tell me about the Android launch. It’s deleted right after.", close="Close",
-    menu=["Ditto", "Platter", "Features", "Frequency", "Widgets", "FAQ"],
+    menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
-    js=dict(stage=["Quiet", "Clear", "Almost open", "Open"], line=["It’s quiet between you for now", "You’re starting to notice each other", "Just a little closer", "You can send a friend request now"], day="Day %d", act=["You commented on Doyun’s photo", "You talked in a group chat", "You Dittoed Doyun’s photo"], friend="You and Doyun are friends!", again="Start over", menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!", sending="Sending", join="Notify me",
-            joined="You’re on the list", already="You’re already on the list", joinedSub="We’ll write to the address below when the Android app is out, then delete it.", ok="OK",
-            badMail="Please check your email address.", fail="We couldn’t send that. Please try again in a moment.", andShort="Notify me", andLong="Tell me when Android is ready"),
+    js=dict(menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!"),
 )
 
 # 디토 아이콘 (원본: 앱 저장소 web/studio/js/heart.js, 앱 DittoHeartIcon.swift)
@@ -116,8 +82,9 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=6"
+MENU = "/assets/home/menu/%s.webp?v=7"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
+TONES = [('#FEF2F6', '#F8D6E2', '#DDBECD', '#682A47'), ('#FFFCE8', '#FFEFB0', '#FAD9A6', '#644700'), ('#E9FCF5', '#C2F0E6', '#A9D6EF', '#0B4C60'), ('#F1F9FF', '#D0E7FF', '#B2C9F1', '#25467A'), ('#F8F3FE', '#E9DFF8', '#C3BAD2', '#463A63')]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
 # 바닥 그림자와 고른 동그라미 그림자 색 (노란 쪽을 쓰면 그림자가 탁해 보인다)
@@ -149,18 +116,14 @@ def page(t):
     w = {k: e(a).replace("\n", "<br>") for k, a in t["wx"].items()}
     P = lambda k: v(f"/assets/home/ph/{k}.webp")
     HT = lambda c: f'<img class="hh1" src="{v(f"/assets/home/heart-{c}.webp")}" alt="" loading="lazy">'
-    ph = lambda k, c, cls="", em="", pic="": f'<div class="g gp {cls}">{im("", P("r-" + pic))}<b>{em} {w[k]}</b>{HT(c)}</div>'
-    memo = lambda k, c, cls="": f'<div class="g gm {cls}" style="background:{c}"><p>{w[k]}</p></div>'
-    dday = lambda k, n, d, pic, cls="": f'<div class="g gd {cls}">{im("", P(pic))}<span>{w[k]}</span><strong>D-{n}</strong><small>{w[d]}</small></div>'
-    say = lambda k, s: f'<p class="gs">{im("av", v(f"/assets/home/av/{k}.webp"))}<span>{w[s]}</span></p>'
-    stick = "".join(f'<img src="{P("s-" + k)}" alt="" loading="lazy" style="left:{l}%;top:{y}%;width:{z}%;rotate:{r}deg">' for k, l, y, z, r in (("record", 7, 10, 19, -8), ("whale", 41, 9, 17, 6), ("cd", 74, 12, 17, 10), ("ribbon", 22, 55, 17, -10), ("clover", 50, 54, 16, 12), ("shell", 79, 53, 14, 8)))
-    CASES = [("nari", None, ph("clay", "purple", "tall", "🍰", "cake") + ph("cup", "purple", "", "🥐", "croissant") + f'<div class="g gt"><i>{w["todo"]}</i><p class="ok">{w["t1"]}</p><p>{w["t2"]}</p><p>{w["t3"]}</p></div>'),
-             ("gyeol", "washed-denim", f'<div class="g gl wide">{im("", P("r-vinyl"))}{im("cv", P("r-vinyl"))}<div><b>{w["pl"]}</b><small>{w["pls"]}</small><em><svg viewBox="0 0 12 12"><path d="M3.4 1.8v8.4L10.2 6z" fill="currentColor"/></svg><u></u></em></div></div>' + ph("keys", "peach", "", "🌙", "headphones") + memo("memo1", "#FFF3B8")),
-             ("jaemin", "slow-cloud", dday("jeju", 12, "jd", "r-sunset", "wide") + memo("memo2", "#fff") + ph("train", "cyan", "", "☀️", "flowers")),
-             ("jiu", "cherry-jelly", ph("bday", "pink", "wide", "🎂", "bouquet") + f'<div class="g gg wide"><i>{w["gb"]}</i>{say("sora", "g1")}{say("bom", "g2")}</div>'),
-             ("yeoul", "lilac-paper", ph("bass", "mint", "tall", "📷", "camera") + dday("gig", 10, "gd", "r-film") + f'<div class="g gm" style="background:#fff"><b>{w["post"]}</b><p>{w["posts"]}</p></div>'),
-             ("haeun", "butter-check", f'<div class="g gk wide">{stick}</div>' + ph("cafe", "mint", "", "🌿", "window") + memo("book", "#E4EDDB"))]
-    wid = "".join(f'<li><div class="pic{"" if bg else " base"}" aria-hidden="true">{im("full", v(f"/assets/home/wid/bg-{bg}.webp")) if bg else ""}<div class="cg">{body}</div></div><div class="wt">{im("av", v(f"/assets/home/av/{k}.webp"))}<h3>{e(a)}</h3></div><p>{e(d)}</p></li>' for (k, bg, body), (a, d) in zip(CASES, t["wid"]))
+    # 디토 스튜디오 티저: 한 문장이 위젯이 되는 모습 (바탕색 = 앱 스튜디오의 그라데이션 tokens.js GRADS)
+    q = {k: e(a) for k, a in t["st"].items()}
+    who = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
+    made = (f'<div class="sw s1 on" data-tone="3"><p class="k">{q["d1"]}</p><strong>D-12</strong><p class="s">{q["d2"]}</p><span class="days">{"<i></i>" * 12}</span><img class="jl" src="/assets/cast/pack-stickers/01-jelly/ice-dolphin.webp" alt="" loading="lazy"></div>'
+            + f'<div class="sw s2" data-tone="1"><p class="k">{q["v0"]}</p><h3>{q["v1"]}</h3>' + "".join(f'<button type="button" data-n="{n}" aria-pressed="false"><u></u><span>{q[k]}</span><b>{n}</b></button>' for k, n in (("v2", 3), ("v3", 2), ("v4", 1))) + '</div>'
+            + f'<div class="sw s3" data-tone="0"><p class="k">{q["q0"]}</p><h3>{q["q1"]}</h3><p class="an">{who("bom")}<span>{q["q2"]}</span></p><p class="an">{who("gyeol")}<span>{q["q3"]}</span></p></div>')
+    ideas = "".join(f'<button type="button" aria-pressed="{str(n == 0).lower()}">{e(a)}</button>' for n, a in enumerate(t["st_i"]))
+    tones = "".join(f'<button type="button" style="--a:{a};--b:{m};--c:{c}" data-ink="{k}" aria-label="{e(n)}" aria-pressed="{str(i == 3).lower()}"></button>' for i, ((a, m, c, k), n) in enumerate(zip(TONES, t["st_c"])))
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
@@ -172,15 +135,14 @@ def page(t):
               f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption><div class="a dw">{im("", P("r-croissant"))}<b>🥐 {w["cup"]}</b>{HT("purple")}</div><span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span><div class="b dw">{im("", P("r-croissant"))}<span class="fr">{A("nari")}{e(t["yuna"])}</span>{HT("purple")}</div></figure></div>',
               f'<div class="feed"><div class="who">{A("taeyul")}<p><b>{x["taeyul"]}</b><span>{x["ago"]}</span></p></div><p class="up">{x["up"]}</p><div class="wall">{im("full", v("/assets/home/wid/bg-washed-denim.webp"))}{im("wg", TI("board"))}<span class="rc">💜 3</span></div><p class="cm c1">{A("bom")}<b>{x["bom"]}</b>{x["c1"]}</p><p class="cm c2">{A("gyeol")}<b>{x["gyeol"]}</b>{x["c2"]}</p></div>',
               f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span>{x["m1"]}</span></p><p class="mine m2"><span>{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span>{x["m3"]}</span></p></div>',
-              f'<div class="gb"><p class="rm">{x["gb"]}</p>' + "".join(f'<p class="nt n{n+1}">{A(k)}<b>{x[k]}</b><i>{x["now"]}</i><span>{x[g]}</span></p>' for n, (k, g) in enumerate((("bom", "g1"), ("taeyul", "g2"), ("yeoul", "g3")))) + '</div>']
+              # 방명록 = 앱의 방명록 위젯 그대로 (이름표, 크림색 쪽지, from. 이름, 제목)
+              f'<div class="gw"><p class="gl-k">{x["gbk"]}<svg viewBox="0 0 10 10"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></p><div class="gl-b">' + "".join(f'<div class="gn n{n+1}"><p>{x[g]}</p><span>{A(k)}from. {x[k]}</span></div>' for n, (k, g) in enumerate((("bom", "g1"), ("taeyul", "g2"), ("yeoul", "g3")))) + f'</div><p class="gl-t">{x["gb"]}</p><p class="gl-s">{x["gbs"]}</p></div>']
     CHK = f'<svg {LINE % 2.4}><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
     tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{CHK}{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
-    fqb = "".join(f'<button type="button" data-p="{x}">{e(a)}</button>' for a, x in t["fq_b"])
-    faq = "".join(f'<details{" open" if n == 0 else ""}><summary>{e(q)}{CHEV}</summary><p>{e(a)}</p></details>' for n, (q, a) in enumerate(t["faq"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
-    spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#frequency", "frequency"), ("#widgets", "widgets"), ("#faq", "faq")]
-    eng = ["Ditto!", "Platter", "Features", "Frequency", "Widgets", "FAQ"] if t["lang"] == "ko" else [""] * 6
+    spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#studio", "studio")]
+    eng = ["Ditto!", "Platter", "Features", "Studio"] if t["lang"] == "ko" else [""] * 4
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
@@ -215,7 +177,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul><p class="x-isl-more">{links}</p>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=6"><img src="/assets/home/menu/ditto.webp?v=6" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=7"><img src="/assets/home/menu/ditto.webp?v=7" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -231,18 +193,15 @@ def page(t):
   <div class="bits" aria-hidden="true"></div>
   <template id="bit">{"".join(f'<img class="bit" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" width="420" height="420">' for k in JELLY)}</template>
 </section>
-<section class="intro"><h1>{e(t["h1"])}</h1><p>{e(t["sub"])}</p><div class="act"><button type="button" class="txt" data-and>{e(t["android"])}</button></div></section>
-<section class="sec" id="platter"><h2>{e(t["core_h"])}</h2><p class="lead">{e(t["core_p"])}</p><ul class="grid" role="list">{core}</ul></section>
+<section class="intro" id="platter"><h1>{e(t["h1"])}</h1><p>{e(t["sub"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
-<section class="sec fq" id="frequency"><h2>{e(t["fq_h"])}</h2><p class="lead">{e(t["fq_p"])}</p>
-  <div class="fq-c"><div class="fq-s" aria-live="polite"><img src="{v("/assets/home/av/taeyul.webp")}" alt="" width="64" height="64" loading="lazy"><strong>{e(t["fq_who"])}</strong><b></b></div>
-  <canvas data-p=".1" aria-hidden="true"></canvas><p class="fq-l" aria-live="polite"></p><p class="fq-d"></p>
-  <div class="fq-b">{fqb}</div></div><p class="note">{e(t["fq_n"])}</p></section>
-<section class="sec" id="widgets"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="rail" role="list" tabindex="0" aria-label="{e(t["menu"][4])}">{wid}</ul>
-  <div class="ctl"><button type="button" class="ar prev" aria-label="{e(t["wid_prev"])}"><svg {LINE % 2}><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="ar next" aria-label="{e(t["wid_next"])}"><svg {LINE % 2}><path d="M9 6l6 6-6 6"/></svg></button></div><p class="note">{e(t["wid_n"])}</p></section>
-<section class="sec faq" id="faq"><h2>{e(t["faq_h"])}</h2><div class="qs">{faq}</div></section>
-<section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></section>
+<section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
+  <div class="st-c"><div class="st-s">{made}</div>
+  <div class="st-k" role="group" aria-label="{e(t["st_color"])}">{tones}</div>
+  <div class="st-b" aria-hidden="true"><span></span><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5v-11M5.5 9L10 4.5 14.5 9"/></svg></i></div>
+  <div class="st-i" role="group" aria-label="{e(t["st_pick"])}">{ideas}</div></div><p class="note">{e(t["st_n"])}</p></section>
+<section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}</div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
   <p class="foot-m">{links}</p>
@@ -250,11 +209,7 @@ def page(t):
   <p class="foot-s"><a href="/terms/">{e(t["terms"])}</a><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
 </footer>
 {row}
-<dialog class="and" aria-labelledby="andH"><form novalidate><h2 id="andH">{e(t["and_h"])}</h2><p>{e(t["and_p"])}</p>
-  <input type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="{e(t["email"])}" aria-label="{e(t["email"])}" required>
-  <label class="ok"><input type="checkbox"><span>{e(t["agree"])} <a href="/privacy/" target="_blank" rel="noopener">{e(t["privacy"])}</a></span></label>
-  <p class="msg" aria-live="polite"></p><div class="row"><button type="submit" class="go" disabled>{e(t["js"]["join"])}</button><button type="button" class="no">{e(t["close"])}</button></div></form></dialog>
-<script type="application/json" id="t">{json.dumps(dict(t["js"], send=t["fq_send"]), ensure_ascii=False)}</script>
+<script type="application/json" id="t">{json.dumps(t["js"], ensure_ascii=False)}</script>
 <script src="{v("/assets/home/heart-mesh.js")}" defer></script><script src="{v("/assets/home/heart3d.js")}" defer></script>
 <script src="{v("/assets/home/home.js")}" defer></script>
 <script src="/assets/web-count.js" data-page="home" defer></script>

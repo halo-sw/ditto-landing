@@ -53,12 +53,12 @@ ASK = dict(
         lead="궁금한 점이나 불편한 점을 메일로 보내 주세요. 디토를 만드는 사람이 직접 읽어요.", btn="메일 쓰기", copy="주소 복사", copied="복사했어요",
         s=[("이렇게 보내 주시면 더 빨리 도와드릴 수 있어요", ["어떤 화면에서 무슨 일이 있었는지", "쓰고 있는 iPhone 기종과 iOS 버전", "화면을 찍은 사진이나 영상"]),
            ("앱에서 바로 할 수 있는 일", ["사람이나 메시지 신고: 플래터의 더 보기, 또는 메시지를 길게 누르기", "차단 풀기: 설정의 차단 관리", "탈퇴: 설정의 회원 탈퇴"])],
-        pv='개인정보에 관한 문의는 <a href="mailto:privacy@ditto.place">privacy@ditto.place</a>로 보내 주세요.', faq='먼저 <a href="/#faq">자주 묻는 질문</a>을 살펴보셔도 좋아요.'),
+        pv='개인정보에 관한 문의는 <a href="mailto:privacy@ditto.place">privacy@ditto.place</a>로 보내 주세요.'),
     en=dict(title="Contact", desc="Questions or problems with Ditto? Let us know",
         lead="Send us an email with any question or problem. The people who make Ditto read every one.", btn="Write an email", copy="Copy address", copied="Copied",
         s=[("It helps if you include", ["Which screen you were on and what happened", "Your iPhone model and iOS version", "A screenshot or screen recording"]),
            ("Things you can do in the app", ["Report a person or message: the more menu on a Platter, or press and hold a message", "Unblock someone: Settings, then blocked people", "Leave Ditto: Settings, then delete account"])],
-        pv='For privacy questions, write to <a href="mailto:privacy@ditto.place">privacy@ditto.place</a>.', faq='You may also find the answer in the <a href="/en/#faq">FAQ</a>.'))
+        pv='For privacy questions, write to <a href="mailto:privacy@ditto.place">privacy@ditto.place</a>.'))
 
 STYLE = """<style>
   :root{--bg:#F3F0F7;--dk:#F3F0F7;--ink:#1C1722;--text:#443651;--subtle:#6D5F7D;--border:#E7E1EE;--brand:#862FC6;color-scheme:light}
@@ -135,7 +135,7 @@ def ask(lang):
   <div class="mail"><b>support@ditto.place</b><div><a href="mailto:support@ditto.place">{e(d["btn"])}</a><button type="button" id="cp" aria-live="polite" hidden>{e(d["copy"])}</button></div></div>
   <div class="card">
 {sec}  </div>
-  <p class="note">{d["faq"]}</p><p class="note">{d["pv"]}</p>''',
+  <p class="note">{d["pv"]}</p>''',
         f'''<script>(function(b){{if(!navigator.clipboard)return;b.hidden=false;var t=b.textContent,k;b.onclick=function(){{navigator.clipboard.writeText("support@ditto.place").then(function(){{b.textContent="{d["copied"]}";clearTimeout(k);k=setTimeout(function(){{b.textContent=t}},1800)}})}}}})(document.getElementById("cp"))</script>
 ''')
 
