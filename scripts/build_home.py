@@ -25,10 +25,10 @@ KO = dict(
           ("디토", "“나도 좋아!” 하고 가져오는 일", "친구 플래터에서 마음에 드는 사진을 꾹 누르면 내 플래터에도 놓여요. 하트만 누르고 지나치는 대신, 취향이 통한 흔적이 서로에게 남아요."),
           ("주파수", "친구의 친구와 가까워진 만큼 켜지는 신호", "댓글을 달고, 이야기하고, 디토할수록 또렷해져요. 다 켜지면 그때 친구 신청이 열려요.")],
     wid_h="플래터는\n이렇게 채워 가요", wid_p="취미, 여행, 생일까지. 여섯 사람의 플래터를 예시로 꾸며 봤어요.",
-    wid=[("유나, 도예 석 달째", "만든 것과 다음에 할 일을 나란히 놓아요. 친구들은 컵이 나아지는 걸 같이 지켜봐요."), ("민재, 퇴근길 음악", "요즘 듣는 노래를 묶어 두면 친구가 바로 눌러 들어요."),
+    wid=[("유나, 동네 카페 기록", "다녀온 곳과 가 볼 곳을 나란히 놓아요. 친구들이 다음 카페를 골라 줘요."), ("민재, 퇴근길 음악", "요즘 듣는 노래를 묶어 두면 친구가 바로 눌러 들어요."),
          ("지호, 새해 제주 여행", "출발까지 남은 날을 세고, 같이 가는 친구에게 전할 말도 옆에 적어 둬요."), ("예린, 스물셋 생일", "생일 사진 아래 방명록을 열어 두면 축하가 한자리에 모여요."),
-         ("채린, 첫 공연 준비", "합주 사진과 공연 날짜를 함께 놓아요. 보러 올 친구는 날짜부터 챙겨요."), ("하린, 요즘 꽂힌 것", "좋아하는 스티커를 붙이고 지금 읽는 책을 한 줄로 남겨요.")],
-    wx=dict(clay="유약 바르기 전", cup="내 첫 컵", todo="공방 숙제", t1="손잡이 붙이기", t2="유약 색 고르기", t3="컵 이름 짓기", pl="퇴근길 40분", pls="12곡", memo1="3번 곡은 꼭\n이어폰으로 들어 줘", keys="새벽 작업", jeju="제주 여행", jd="1월 4일 월요일", memo2="숙소는 예약했어.\n렌터카는 현우 담당!", train="지난번엔 기차", bday="스물셋", gb="생일 방명록", g1="생일 축하해! 토요일에 봐", g2="케이크는 내가 들고 갈게", bass="합주 네 번째", gig="첫 공연", gd="1월 2일 토요일", post="세트리스트 확정", posts="마지막 곡은 비밀이야.\n와서 들어 줘.", cafe="3층 창가 자리", book="이번 달은 소설 세 권,\n한 권은 반납 연장 중"),
+         ("채린, 첫 필름 사진전", "찍은 사진과 전시 날짜를 같이 올려요. 준비하는 동안의 이야기도 남아요."), ("하린, 요즘 모으는 것", "스티커와 짧은 글로 요즘 빠져 있는 걸 보여 줘요.")],
+    wx=dict(clay="그날의 케이크", cup="아침은 크루아상", todo="가 볼 카페", t1="창가 자리 카페", t2="마당 있는 카페", t3="일찍 여는 빵집", pl="퇴근길 40분", pls="12곡", memo1="3번 곡은 꼭\n이어폰으로 들어 줘", keys="자기 전 한 곡", jeju="제주 여행", jd="1월 4일 월요일", memo2="숙소는 예약했어.\n렌터카는 현우 담당!", train="지난번엔 맑음", bday="스물셋", gb="생일 방명록", g1="생일 축하해! 토요일에 봐", g2="케이크는 내가 들고 갈게", bass="필름 네 롤째", gig="첫 사진전", gd="1월 2일 토요일", post="스물네 장 골랐어", posts="한 장은 비밀이야.\n와서 봐 줘.", cafe="3층 창가 자리", book="이번 달은 소설 세 권,\n한 권은 반납 연장 중"),
     wid_n="영상, GIF, 기분, 네컷 사진 위젯도 있어요.", wid_prev="이전 플래터", wid_next="다음 플래터",
     tour_h="친한 친구와\n디토는 이렇게 써요", tour_p="궁금한 기능을 눌러 보세요.",
     tour=[("플래터 꾸미기", "내 방을 꾸미듯\n좋아하는 걸 놓아요", "사진, 음악, 글 위젯을 한 판에 올리면 그대로 내 프로필이 돼요.", ["위젯의 크기와 자리를 마음대로 바꿔요", "바탕은 테마나 내 사진으로 골라요", "친구가 놀러 오면 이 모습 그대로 보여요"]),
@@ -36,7 +36,7 @@ KO = dict(
           ("친구 소식", "친구가 올린 위젯을\n하나씩 봐요", "친구가 새 위젯을 올리면 친구 탭에 떠요. 마음에 들면 그 자리에서 답해요.", ["댓글과 리액션을 바로 남겨요", "이름을 누르면 친구 플래터로 놀러 가요", "친구는 15명까지, 가까운 사람만 모여요"]),
           ("그룹 대화", "이야기하다가\n위젯도 보내요", "친한 친구끼리 방을 만들어 이야기해요. 내 플래터의 위젯도 바로 보낼 수 있어요.", ["사진, 영상, 스티커를 함께 보내요", "메시지마다 답장과 리액션을 남겨요", "대화는 30일이 지나면 지워져요"]),
           ("방명록", "놀러 간 김에\n한마디 남겨요", "친구 플래터에 들렀다면 방명록에 인사를 남겨 보세요. 안부를 묻기 딱 좋은 자리예요.", ["친구끼리만 글을 남길 수 있어요", "새 글이 오면 바로 알려 드려요", "주인이 답글을 달 수 있어요"])],
-    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 연습 모임", m1="합주 끝나고 찍은 거 있어?", m2="기차에서 찍은 거 보낼게", m3="이거 느낌 좋다! 디토할래", gb="내 방명록", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
+    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gb="내 방명록", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
     fq_h="팔로우 한 번으로는\n친해질 수 없으니까", fq_p="도윤은 친구의 친구예요. 아래 버튼을 눌러 도윤과 가까워져 보세요.",
     fq_b=[("댓글 달기", "1.5"), ("같이 이야기하기", "2"), ("디토하기", "3")], fq_send="친구 신청 보내기", fq_who="도윤", fq_add="친구 신청", fq_n="실제로는 여러 날에 걸쳐 천천히 켜져요. 점수는 보여 주지 않아요.",
     faq_h="자주 묻는 질문",
@@ -70,10 +70,10 @@ EN = dict(
           ("Ditto", "Saying “me too!” and bringing it home", "Press and hold a photo you love on a friend’s Platter and it lands on yours. More than a passing like, it leaves a mark for both of you."),
           ("Frequency", "A signal that lights up as you get closer", "Comment, chat, and Ditto with a friend of a friend and it gets clearer. Once it’s fully lit, a friend request opens.")],
     wid_h="How a Platter\ncomes together", wid_p="Hobbies, trips, birthdays. Here are six sample Platters we put together.",
-    wid=[("Yuna, learning pottery", "Finished pieces sit next to what’s left to do, so friends can watch the cups get better."), ("Minjae, the ride home", "Songs on repeat stay in one place. Friends tap to listen."),
-         ("Jiho, New Year in Jeju", "A countdown to the flight, with a note for the friend who’s coming along."), ("Yerin, turning 23", "With a guestbook under the birthday photo, all the wishes end up in one place."),
-         ("Chaerin, first show", "Practice photos sit next to the date, so friends know when to show up."), ("Harin, into this lately", "Favorite stickers, plus one line about the book of the moment.")],
-    wx=dict(clay="Pre-glaze", cup="My first cup", todo="Studio to-dos", t1="Attach handle", t2="Pick a glaze", t3="Name the cup", pl="The ride home", pls="12 songs", memo1="Headphones on\nfor track 3, please", keys="Late nights", jeju="Jeju trip", jd="Mon, Jan 4", memo2="Room is booked.\nHyunwoo has the car!", train="Last trip", bday="Twenty-three", gb="Birthday guestbook", g1="Happy birthday, Yerin!", g2="I’m bringing the cake", bass="Practice 4", gig="First show", gd="Sat, Jan 2", post="The setlist is set", posts="The last song is a secret.\nCome and hear it.", cafe="Window seat", book="Three novels this month,\none renewed already"),
+    wid=[("Yuna, neighborhood cafes", "Favorite spots sit next to places to try. Friends pick the next one."), ("Minjae, the ride home", "Songs on repeat stay in one place. Friends tap to listen."),
+         ("Jiho, New Year in Jeju", "Count down to the trip, with a note for the friends coming along."), ("Yerin, turning twenty-three", "A guestbook under the birthday photo keeps every wish together."),
+         ("Chaerin, first film show", "Photos and the opening date side by side, with notes from along the way."), ("Harin, small collections", "Stickers and short notes show the latest obsession.")],
+    wx=dict(clay="Cake of the day", cup="Croissant first", todo="Cafes to try", t1="Window seat", t2="Garden cafe", t3="Early bakery", pl="The ride home", pls="12 songs", memo1="Headphones on\nfor track 3, please", keys="One before bed", jeju="Jeju trip", jd="Mon, Jan 4", memo2="Room is booked.\nHyunwoo has the car!", train="Last time", bday="Twenty-three", gb="Birthday guestbook", g1="Happy birthday, Yerin!", g2="I’m bringing the cake", bass="Roll no. 4", gig="First show", gd="Sat, Jan 2", post="Picked all 24", posts="One photo is a secret.\nCome and see it.", cafe="Window seat", book="Three novels this month,\none renewed already"),
     wid_n="There are video, GIF, mood, and photo booth widgets too.", wid_prev="Previous Platters", wid_next="More Platters",
     tour_h="How close friends\nuse Ditto", tour_p="Tap a feature to see how it works.",
     tour=[("Fill a Platter", "Set out what you love,\nlike decorating a room", "Put photo, music, and text widgets on one Platter and it becomes your profile.", ["Change the size and place of any widget", "Pick a theme or your own photo as the backdrop", "Friends who visit see it just like this"]),
@@ -81,7 +81,7 @@ EN = dict(
           ("Friends’ news", "See what friends add,\none widget at a time", "New widgets show up in the Friends tab, and you can answer right there.", ["Leave a comment or a reaction", "Tap a name to visit their Platter", "Up to 15 friends, so it stays close"]),
           ("Group chat", "Send a widget\nmid-conversation", "Make a room with close friends and talk. You can send widgets from your Platter too.", ["Share photos, videos, and stickers", "Reply or react to any message", "Chats are deleted after 30 days"]),
           ("Guestbook", "Leave a note\nwhile you’re there", "Dropped by a friend’s Platter? Say hello in the guestbook.", ["Only friends can write in it", "We’ll tell you when a new note arrives", "The owner can write back"])],
-    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Practice crew", m1="Any photos from after practice?", m2="Sending one from the train", m3="Love this! I’m Dittoing it", gb="My guestbook", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
+    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gb="My guestbook", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
     fq_h="One follow doesn’t\nmake a friend", fq_p="Doyun is a friend of a friend. Tap below to get closer.",
     fq_b=[("Comment", "1.5"), ("Chat together", "2"), ("Ditto", "3")], fq_send="Send a friend request", fq_who="Doyun", fq_add="Add friend", fq_n="In the app this builds slowly over many days. We never show a score.",
     faq_h="Questions and answers",
@@ -115,7 +115,7 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=5"
+MENU = "/assets/home/menu/%s.webp?v=6"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
@@ -142,33 +142,33 @@ def page(t):
     # 플래터 = 앱의 실제 플래터를 테마 바탕째로
     im = lambda c, s: f'<img class="{c}" src="{s}" alt="" loading="lazy">'
     pics = [f'<div class="pic"><span class="ph">{im("", v("/assets/home/tour/room-nari.webp"))}</span></div>',
-            f'<div class="pic w3"><button type="button" class="hop" aria-label="{e(t["hop"])}"><i></i>{HEART}<canvas aria-hidden="true"></canvas></button></div>', f'<div class="pic w2"><div class="live" aria-hidden="true"><img src="/assets/home/av/taeyul.webp" alt="" width="48" height="48" loading="lazy"><b>{e(t["fq_who"])}</b><canvas class="freq" data-p=".1167"></canvas><i>{e(t["fq_add"])}</i></div></div>']
+            f'<div class="pic w3"><button type="button" class="hop" aria-label="{e(t["hop"])}"><i></i>{HEART}<canvas aria-hidden="true"></canvas></button></div>', f'<div class="pic w2"><div class="live" aria-hidden="true"><img src="{v("/assets/home/av/taeyul.webp")}" alt="" width="48" height="48" loading="lazy"><b>{e(t["fq_who"])}</b><canvas class="freq" data-p=".1167"></canvas><i>{e(t["fq_add"])}</i></div></div>']
     core = "".join(f'<li>{p}<h3>{e(k)}</h3><p class="def">{e(a)}</p><p>{e(b)}</p></li>' for p, (k, a, b) in zip(pics, t["core"]))
     # 위젯 = 사람마다 상황이 있는 플래터 한 조각 (예시 인물). 글자는 화면 글자라 영어판도 번역된다
     w = {k: e(a).replace("\n", "<br>") for k, a in t["wx"].items()}
     P = lambda k: v(f"/assets/home/ph/{k}.webp")
     HT = lambda c: f'<img class="hh1" src="{v(f"/assets/home/heart-{c}.webp")}" alt="" loading="lazy">'
-    ph = lambda k, c, cls="", em="": f'<div class="g gp {cls}">{im("", P(k))}<b>{em} {w[k]}</b>{HT(c)}</div>'
+    ph = lambda k, c, cls="", em="", pic="": f'<div class="g gp {cls}">{im("", P("r-" + pic))}<b>{em} {w[k]}</b>{HT(c)}</div>'
     memo = lambda k, c, cls="": f'<div class="g gm {cls}" style="background:{c}"><p>{w[k]}</p></div>'
     dday = lambda k, n, d, pic, cls="": f'<div class="g gd {cls}">{im("", P(pic))}<span>{w[k]}</span><strong>D-{n}</strong><small>{w[d]}</small></div>'
     say = lambda k, s: f'<p class="gs">{im("av", v(f"/assets/home/av/{k}.webp"))}<span>{w[s]}</span></p>'
     stick = "".join(f'<img src="{P("s-" + k)}" alt="" loading="lazy" style="left:{l}%;top:{y}%;width:{z}%;rotate:{r}deg">' for k, l, y, z, r in (("record", 7, 10, 19, -8), ("whale", 41, 9, 17, 6), ("cd", 74, 12, 17, 10), ("ribbon", 22, 55, 17, -10), ("clover", 50, 54, 16, 12), ("shell", 79, 53, 14, 8)))
-    CASES = [("nari", None, ph("clay", "purple", "tall", "🤎") + ph("cup", "purple", "", "🫖") + f'<div class="g gt"><i>{w["todo"]}</i><p class="ok">{w["t1"]}</p><p>{w["t2"]}</p><p>{w["t3"]}</p></div>'),
-             ("gyeol", "washed-denim", f'<div class="g gl wide">{im("", P("pocket"))}{im("cv", P("pocket"))}<div><b>{w["pl"]}</b><small>{w["pls"]}</small><em><svg viewBox="0 0 12 12"><path d="M3.4 1.8v8.4L10.2 6z" fill="currentColor"/></svg><u></u></em></div></div>' + ph("keys", "peach", "", "🎹") + memo("memo1", "#FFF3B8")),
-             ("jaemin", "slow-cloud", dday("jeju", 12, "jd", "coast", "wide") + memo("memo2", "#fff") + ph("train", "cyan", "", "🚃")),
-             ("jiu", "cherry-jelly", ph("bday", "pink", "wide", "🎂") + f'<div class="g gg wide"><i>{w["gb"]}</i>{say("sora", "g1")}{say("bom", "g2")}</div>'),
-             ("yeoul", "lilac-paper", ph("bass", "mint", "tall", "🎸") + dday("gig", 10, "gd", "keys") + f'<div class="g gm" style="background:#fff"><b>{w["post"]}</b><p>{w["posts"]}</p></div>'),
-             ("haeun", "butter-check", f'<div class="g gk wide">{stick}</div>' + ph("cafe", "mint", "", "🌿") + memo("book", "#E4EDDB"))]
+    CASES = [("nari", None, ph("clay", "purple", "tall", "🍰", "cake") + ph("cup", "purple", "", "🥐", "croissant") + f'<div class="g gt"><i>{w["todo"]}</i><p class="ok">{w["t1"]}</p><p>{w["t2"]}</p><p>{w["t3"]}</p></div>'),
+             ("gyeol", "washed-denim", f'<div class="g gl wide">{im("", P("r-vinyl"))}{im("cv", P("r-vinyl"))}<div><b>{w["pl"]}</b><small>{w["pls"]}</small><em><svg viewBox="0 0 12 12"><path d="M3.4 1.8v8.4L10.2 6z" fill="currentColor"/></svg><u></u></em></div></div>' + ph("keys", "peach", "", "🌙", "headphones") + memo("memo1", "#FFF3B8")),
+             ("jaemin", "slow-cloud", dday("jeju", 12, "jd", "r-sunset", "wide") + memo("memo2", "#fff") + ph("train", "cyan", "", "☀️", "flowers")),
+             ("jiu", "cherry-jelly", ph("bday", "pink", "wide", "🎂", "bouquet") + f'<div class="g gg wide"><i>{w["gb"]}</i>{say("sora", "g1")}{say("bom", "g2")}</div>'),
+             ("yeoul", "lilac-paper", ph("bass", "mint", "tall", "📷", "camera") + dday("gig", 10, "gd", "r-film") + f'<div class="g gm" style="background:#fff"><b>{w["post"]}</b><p>{w["posts"]}</p></div>'),
+             ("haeun", "butter-check", f'<div class="g gk wide">{stick}</div>' + ph("cafe", "mint", "", "🌿", "window") + memo("book", "#E4EDDB"))]
     wid = "".join(f'<li><div class="pic{"" if bg else " base"}" aria-hidden="true">{im("full", v(f"/assets/home/wid/bg-{bg}.webp")) if bg else ""}<div class="cg">{body}</div></div><div class="wt">{im("av", v(f"/assets/home/av/{k}.webp"))}<h3>{e(a)}</h3></div><p>{e(d)}</p></li>' for (k, bg, body), (a, d) in zip(CASES, t["wid"]))
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
-    T1 = lambda k: f'<img class="tp1" src="{P("t-" + k)}" alt="">'
-    trail = "".join([T1("picnic"), J1("bubble-duck"), T1("room"), J1("ice-dolphin"), T1("friends"), J1("jelly-saturn"), T1("green"), J1("jelly-egg"), T1("bakery"), J1("butterfly-bonbon"), T1("mirror"), J1("cola-dino")])
+    T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
+    trail = "".join([T1("cat"), J1("bubble-duck"), T1("cherry"), J1("ice-dolphin"), T1("leaves"), J1("jelly-saturn"), T1("cake"), J1("jelly-egg"), T1("flowers"), J1("butterfly-bonbon"), T1("camera"), J1("cola-dino")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
     scenes = ["".join(f'<span class="ph room r{n+1}">{im("", TI("room-" + k))}</span>' for n, k in enumerate(("sora", "nari", "jaemin"))),
-              f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption><div class="a dw">{im("", P("cup"))}<b>🫖 {w["cup"]}</b>{HT("purple")}</div><span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span><div class="b dw">{im("", P("cup"))}<span class="fr">{A("nari")}{e(t["yuna"])}</span>{HT("purple")}</div></figure></div>',
+              f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption><div class="a dw">{im("", P("r-croissant"))}<b>🥐 {w["cup"]}</b>{HT("purple")}</div><span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span><div class="b dw">{im("", P("r-croissant"))}<span class="fr">{A("nari")}{e(t["yuna"])}</span>{HT("purple")}</div></figure></div>',
               f'<div class="feed"><div class="who">{A("taeyul")}<p><b>{x["taeyul"]}</b><span>{x["ago"]}</span></p></div><p class="up">{x["up"]}</p><div class="wall">{im("full", v("/assets/home/wid/bg-washed-denim.webp"))}{im("wg", TI("board"))}<span class="rc">💜 3</span></div><p class="cm c1">{A("bom")}<b>{x["bom"]}</b>{x["c1"]}</p><p class="cm c2">{A("gyeol")}<b>{x["gyeol"]}</b>{x["c2"]}</p></div>',
               f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span>{x["m1"]}</span></p><p class="mine m2"><span>{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span>{x["m3"]}</span></p></div>',
               f'<div class="gb"><p class="rm">{x["gb"]}</p>' + "".join(f'<p class="nt n{n+1}">{A(k)}<b>{x[k]}</b><i>{x["now"]}</i><span>{x[g]}</span></p>' for n, (k, g) in enumerate((("bom", "g1"), ("taeyul", "g2"), ("yeoul", "g3")))) + '</div>']
@@ -183,7 +183,7 @@ def page(t):
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
-                     "url": t["url"], "image": "https://ditto.place/assets/og/home-front.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
+                     "url": t["url"], "image": "https://ditto.place/assets/og/home-simple.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{t["lang"]}" class="at-top">
 <head>
@@ -198,7 +198,7 @@ def page(t):
 <link rel="alternate" hreflang="ko" href="https://ditto.place/"><link rel="alternate" hreflang="en" href="https://ditto.place/en/"><link rel="alternate" hreflang="x-default" href="https://ditto.place/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ditto!"><meta property="og:locale" content="{t["locale"]}">
 <meta property="og:url" content="{t["url"]}"><meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="https://ditto.place/assets/og/home-front.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta property="og:image" content="https://ditto.place/assets/og/home-simple.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4ECFD">
 <link rel="icon" href="/favicon.ico?v=17ac6ecb5f" sizes="16x16 24x24 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-17ac6ecb5f.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17ac6ecb5f">
@@ -213,7 +213,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=5"><img src="/assets/home/menu/ditto.webp?v=5" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=6"><img src="/assets/home/menu/ditto.webp?v=6" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -234,7 +234,7 @@ def page(t):
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
 <section class="sec fq" id="frequency"><h2>{e(t["fq_h"])}</h2><p class="lead">{e(t["fq_p"])}</p>
-  <div class="fq-c"><div class="fq-s" aria-live="polite"><img src="/assets/home/av/taeyul.webp" alt="" width="64" height="64" loading="lazy"><strong>{e(t["fq_who"])}</strong><b></b></div>
+  <div class="fq-c"><div class="fq-s" aria-live="polite"><img src="{v("/assets/home/av/taeyul.webp")}" alt="" width="64" height="64" loading="lazy"><strong>{e(t["fq_who"])}</strong><b></b></div>
   <canvas data-p=".1" aria-hidden="true"></canvas><p class="fq-l" aria-live="polite"></p><p class="fq-d"></p>
   <div class="fq-b">{fqb}</div></div><p class="note">{e(t["fq_n"])}</p></section>
 <section class="sec" id="widgets"><h2>{e(t["wid_h"])}</h2><p class="lead">{e(t["wid_p"])}</p><ul class="rail" role="list" tabindex="0" aria-label="{e(t["menu"][4])}">{wid}</ul>
