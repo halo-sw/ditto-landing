@@ -152,30 +152,66 @@
     b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });
   })();
 
+  /* 주파수 파형: 앱의 DotMatrixWave(DittoTab.swift)를 그대로 옮김. 17열 9행, 봉우리 위로 파동이 흐르고 끝 점은 반달처럼 차오른다.
+     단계 0 고요함, 1 선명함, 2 곧 열림(빛이 1.6초로 숨 쉰다), 3 열림(모든 열이 한 박자) */
+  var WAVE = (function () {
+    var HALF = [-1, -1, 0, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 0, -1, -1], NX = 17, NY = 9, MID = 4, PI2 = Math.PI * 2;
+    var rgb = function (h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    var mix = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }, css = function (c, a) { return 'rgba(' + c.map(Math.round).join() + ',' + (a === undefined ? 1 : a) + ')'; };
+    var PAL = [['#8E919E', '#7A7E8C', '#A3A6B2', '#6E7280'], ['#2BC4A8', '#1FB59A', '#4FD6BE', '#23A894', '#3CCFB5'], ['#5A5BF2', '#4B4FD8', '#6366F1', '#4446D0', '#6E70F5'], ['#D3B0FF', '#C79BFF', '#AA4AF4', '#E2BDFF', '#B98CFF']].map(function (p) { return p.map(rgb); });
+    var PINK = rgb('#FA97E2'), LILAC = rgb('#C79BFF'), WHITE = [255, 255, 255], BLACK = [0, 0, 0];
+    function tint(st, x, r, breath, t) {
+      var seed = (x * 7 + r * 13) % 11, drift = .5 + .5 * Math.sin(t * PI2 / (5 + seed % 4) + seed * 1.3), P = PAL[st], i = seed % P.length, c = mix(P[i], P[(i + 1) % P.length], drift * .85), u = x / (NX - 1);
+      return st === 3 ? mix(c, PINK, Math.max(0, u - .6) * .9) : st === 2 ? mix(c, LILAC, u * .5 * breath) : c;
+    }
+    function tall(st, x, t, sig, grow) {
+      if (HALF[x] < 0) return -1; var h = HALF[x] * grow; if (calm) return h;
+      var m = [[.6, .9, 3.4], [.8 + .4 * sig, 1.1, 3 - 1.2 * sig], [1.25, 1.3, 1.6], [.9, 0, 2.2]][st], u = x / (NX - 1), ph = t / m[2] - u * m[1];
+      return Math.max(0, h + m[0] * (.68 * Math.sin(PI2 * ph) + .32 * Math.sin(PI2 * (ph * 2.3 + u * .7))));
+    }
+    // o: a, b 단계를 k만큼 섞는다. sig 세기(0~1), grow 봉우리 크기, kick 누른 순간의 튐
+    return function (cv, t, o) {
+      var c = cv.getContext('2d'), W = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!W) return;
+      if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
+      var gx = W / NX, gy = H / NY, R = Math.min(gx, gy) * .42, breath = calm ? .5 : .5 + .5 * Math.sin(t * PI2 / 1.6), near = (o.a === 2 ? 1 - o.k : 0) + (o.b === 2 ? o.k : 0), hs = [], x, r;
+      for (x = 0; x < NX; x++) { var A = tall(o.a, x, t, o.sig, o.grow), B = tall(o.b, x, t, o.sig, o.grow); hs.push(A < 0 ? -1 : A + (B - A) * o.k + (o.kick || 0) * (.6 + .6 * Math.sin(x * 1.7 + t * 9))); }
+      function each(f) { for (x = 0; x < NX; x++) for (r = 0; r < NY; r++) f(x, r, gx * (x + .5), gy * (r + .5), R * (.34 + .66 * (1 - Math.abs(r - MID) / MID)), hs[x] < 0 ? 0 : Math.max(0, Math.min(1, hs[x] - Math.abs(r - MID) + 1))); }
+      function col() { return mix(tint(o.a, x, r, breath, t), tint(o.b, x, r, breath, t), o.k); }
+      if (near > .01) each(function (_, __, X, Y, q, l) { if (!l) return; var g = R * 2.6, G = c.createRadialGradient(X, Y, 0, X, Y, g), k = col(); G.addColorStop(0, css(k, (.18 + .42 * breath) * l * near * .6)); G.addColorStop(1, css(k, 0)); c.fillStyle = G; c.beginPath(); c.arc(X, Y, g, 0, 7); c.fill(); });
+      c.fillStyle = 'rgba(40,20,80,.08)'; c.beginPath(); each(function (_, __, X, Y, q, l) { if (l < .98) { c.moveTo(X + q, Y); c.arc(X, Y, q, 0, 7); } }); c.fill();
+      each(function (_, y, X, Y, q, l) {
+        if (l <= .02) return; var k = col(), G = c.createLinearGradient(X - q, Y - q, X + q, Y + q); G.addColorStop(0, css(mix(k, WHITE, .42))); G.addColorStop(.5, css(k)); G.addColorStop(1, css(mix(k, BLACK, .12)));
+        c.fillStyle = G; if (l >= .98) { c.beginPath(); c.arc(X, Y, q, 0, 7); c.fill(); return; }
+        c.save(); c.beginPath(); c.arc(X, Y, q, 0, 7); c.clip(); c.beginPath(); c.arc(X, Y + (1 - l) * q * 2 * (y < MID ? 1 : -1), q, 0, 7); c.fill(); c.restore();      // 가운데 쪽부터 반달처럼 차오른다
+      });
+    };
+  })();
+
+  /* 소개 카드의 주파수: 고요함에서 열림까지 네 단계를 천천히 오간다 */
+  (function () {
+    var cv = $('canvas.freq'), HOLD = [1.4, 2.6, 3.2, 4.6], FADE = .9, st = 0, at = 0, seen = false, raf = 0, last = 0; if (!cv) return;
+    function draw(n) {
+      raf = 0; if (n - last > 30 || calm) { last = n; var t = n / 1000; if (!at) at = t; var k = Math.max(0, Math.min(1, (t - at - HOLD[st]) / FADE)); if (k >= 1) { st = (st + 1) % 4; at = t; k = 0; }
+        WAVE(cv, t, calm ? { a: 3, b: 3, k: 0, sig: 1, grow: 1 } : { a: st, b: (st + 1) % 4, k: k * k * (3 - 2 * k), sig: .7, grow: 1 }); }
+      if (seen && !calm) raf = requestAnimationFrame(draw);
+    }
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { at = 0; raf = requestAnimationFrame(draw); } }).observe(cv);
+  })();
+
   /* 주파수: 교류를 누를수록 점이 켜지고 색이 바뀐다. 기준은 앱과 같다 (10점, 서로 다른 4일) */
   (function () {
-    var w = $('.fq'), cv = $('canvas', w), c = cv.getContext('2d'), nm = $('.fq-s b', w), ln = $('.fq-s span', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
-    var PAL = [['#8E919E', '#A5A3B4'], ['#2BC4A8', '#7BE5CF'], ['#5A5BF2', '#A79BFF'], ['#AA4AF4', '#FA97E2']], NX = 21, NY = 9, PK = [2, 6, 10, 14, 18], HT = [.45, .75, 1, .8, .5];
+    var w = $('.fq'), cv = $('canvas', w), nm = $('.fq-s b', w), ln = $('.fq-s span', w), dl = $('.fq-d', w), box = $('.fq-b', w), bs = $$('button', box);
+    var pa = 0, pk = 1, lt = 0;
     var pts = 0, n = 0, day = 1, st = 0, lv = .16, to = .16, hit = 0, seen = false, raf = 0, done = false, one = document.createElement('button');
     one.type = 'button'; one.className = 'one';
-    function mix(a, b, t) { var p = function (h, i) { return parseInt(h.substr(i, 2), 16); }; return 'rgb(' + [1, 3, 5].map(function (i) { return Math.round(p(a, i) + (p(b, i) - p(a, i)) * t); }).join() + ')'; }
     function draw(now) {
-      var W = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1), g = W / NX, H = g * NY, t = now / 1000, P = PAL[st];
-      if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); lv += (to - lv) * (calm ? 1 : .06); hit *= .94;
-      for (var x = 0; x < NX; x++) {
-        var h = .12; PK.forEach(function (k, i) { h = Math.max(h, HT[i] * Math.max(0, 1 - Math.abs(x - k) / 2.4)); });
-        h = Math.min(1, h * lv * (st === 3 ? 1.05 + .12 * Math.sin(t * 3) : 1 + .3 * Math.sin(t * 2 + x * .7)) + hit * .3 * Math.max(0, Math.sin(x * .9 + t * 9)));
-        for (var y = 0; y < NY; y++) {
-          var on = Math.max(0, Math.min(1, h * 5 - Math.abs(y - 4) + .5)), X = (x + .5) * g, Y = (y + .5) * g;
-          c.globalAlpha = 1; c.fillStyle = '#E9E2F1'; c.beginPath(); c.arc(X, Y, g * .3, 0, 7); c.fill();
-          if (on > .02) { c.globalAlpha = on; c.fillStyle = mix(P[0], P[1], .5 + .5 * Math.sin(x * .5 + y * .4 + t * .9)); c.beginPath(); c.arc(X, Y, g * (.3 + .06 * on), 0, 7); c.fill(); c.globalAlpha = on * .5; c.fillStyle = '#fff'; c.beginPath(); c.arc(X - g * .1, Y - g * .12, g * .07, 0, 7); c.fill(); }
-        }
-      }
+      var dt = Math.min(.05, (now - (lt || now)) / 1000); lt = now; lv += (to - lv) * (calm ? 1 : .06); hit *= .94; pk = calm ? 1 : Math.min(1, pk + dt / .7);
+      WAVE(cv, now / 1000, { a: pa, b: st, k: pk * pk * (3 - 2 * pk), sig: lv, grow: .3 + .7 * lv, kick: calm ? 0 : hit * .8 });
       raf = seen && !calm ? requestAnimationFrame(draw) : 0;
     }
     function put(m) {
-      st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', ['#6B6D7C', '#138A76', '#5A5BF2', '#9A36F0'][st]);
+      var was = st; st = pts >= 10 && n >= 4 ? 3 : pts >= 7 ? 2 : pts >= 4 ? 1 : 0; if (was !== st) { pa = was; pk = 0; } to = Math.max(.16, Math.min(1, pts / 10)); w.style.setProperty('--fc', ['#6B6D7C', '#138A76', '#5A5BF2', '#9A36F0'][st]);
       nm.textContent = done ? T.friend : T.stage[st]; ln.textContent = done ? '' : T.line[st]; dl.textContent = m ? T.day.replace('%d', day) + ', ' + m : T.day.replace('%d', day);
       if (st === 3 || done) { one.textContent = done ? T.again : T.send; if (!one.parentNode) { var had = box.contains(document.activeElement); box.replaceChildren(one); if (had) one.focus({ preventScroll: true }); } }
       else if (one.parentNode) box.replaceChildren.apply(box, bs);

@@ -132,11 +132,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .grid h3{margin-top:24px;font-size:22px;line-height:1.4;font-weight:700;letter-spacing:0}
 .grid p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--body)}
 .pic{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--soft)}
-.duo{display:flex;justify-content:center;gap:3%;width:82%}
-.duo img{width:46%;height:auto;align-self:flex-start;border-radius:14px;box-shadow:0 14px 26px -16px rgba(60,20,90,.5)}
-.duo img:nth-child(2){margin-top:12%}
 .pic .mini{width:54%;height:auto}
-.pic .freq{width:62%}
+.pic .freq{width:74%;height:auto;aspect-ratio:17/9.6}
+.plat{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px;width:80%;aspect-ratio:3/2}
+.plat img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 10px 20px -12px rgba(60,20,90,.35)}.plat .tall{grid-row:span 2}.plat .wide{grid-column:span 2}
 .w1{background:linear-gradient(150deg,#ECE8FD,#F9E6F6)}.w2{background:linear-gradient(150deg,#E3E9FD,#EDE4FC)}.w3{background:linear-gradient(150deg,#FBE8F3,#F0E4FC)}
 .w4{background:linear-gradient(150deg,#F1E3FD,#E2E5FC)}.w5{background:linear-gradient(150deg,#FCEAE8,#F7E4F5)}.w6{background:linear-gradient(150deg,#E4EEFC,#E9E2FB)}
 .pic .wd{width:47%;border-radius:22px;box-shadow:0 22px 36px -22px rgba(60,20,90,.45)}
@@ -221,7 +220,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .grid .def{margin-top:4px;font-size:16px;font-weight:500;color:var(--ink)}
 /* 주파수: 눌러서 켜 보기 */
 .fq-c{max-width:860px;margin:44px auto 0;padding:40px 32px 36px;border-radius:32px;background:#F7F3FC;text-align:center}
-.fq-c canvas{display:block;width:min(640px,100%);aspect-ratio:21/9;margin:0 auto}
+.fq-c canvas{display:block;width:min(640px,100%);aspect-ratio:17/8;margin:0 auto}
 .fq-s{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:8px 22px 8px 8px;border-radius:999px;background:#fff;text-align:left}
 .fq-s img{width:48px;height:48px;border-radius:50%}.fq-s p{margin:0;font-size:14px;line-height:1.45}.fq-s b{display:block;font-size:16px;color:var(--fc);transition:color .4s}.fq-s span{display:block}
 .fq-c .fq-d{min-height:1.5em;margin-top:12px;font-size:14px;color:var(--body)}

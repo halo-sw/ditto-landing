@@ -117,17 +117,6 @@ INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#F
 GLOW = ["#6655D2", "#FF2CBF", "#FF925D", "#39B9CC", "#398FE8"]
 
 
-def freq():
-    """주파수: 앱과 같은 점 매트릭스 (가운데 줄을 기준으로 위아래 대칭)"""
-    h = [1, 1, 2, 1, 3, 2, 5, 3, 6, 4, 7, 4, 6, 3, 5, 2, 3, 1, 2, 1, 1]; o = ""
-    for x, n in enumerate(h):
-        t = x / (len(h) - 1); a, b = (0x66, 0x55, 0xD2), (0xAA, 0x4A, 0xF4)
-        col = "#%02X%02X%02X" % tuple(round(p + (q - p) * t) for p, q in zip(a, b))
-        for y in range(-n + 1, n):
-            o += f'<circle cx="{6+x*10}" cy="{70+y*10}" r="3.4" fill="{col}" opacity="{1-abs(y)/(n+2):.2f}"/>'
-    return f'<svg class="freq" viewBox="0 0 212 140" aria-hidden="true">{o}</svg>'
-
-
 LINE = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
 APPLE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.050 20.280c-.980.950-2.050.800-3.080.350-1.090-.460-2.090-.480-3.240 0-1.440.620-2.200.440-3.060-.350C2.790 15.250 3.510 7.590 9.050 7.310c1.350.070 2.290.740 3.080.800 1.180-.240 2.310-.930 3.570-.840 1.510.120 2.650.720 3.400 1.800-3.120 1.870-2.380 5.980.480 7.130-.570 1.500-1.310 2.990-2.540 4.090l.010-.010zM12.030 7.250c-.150-2.230 1.660-4.070 3.740-4.250.290 2.580-2.340 4.500-3.740 4.250z"/></svg>'
 CHEV = f'<svg {LINE % 2}><path d="M6 9l6 6 6-6"/></svg>'
@@ -145,8 +134,10 @@ def page(t):
     e = html.escape
     pill = lambda ct, small=False: f'<a class="pill{" s" if small else ""}" href="{e(STORE % ct)}">{"" if small else APPLE}{e(t["cta"] if small else t["store"])}</a>'
     W = "/assets/cast/widgets/"
-    pics = [f'<div class="pic w1"><div class="duo"><img src="{W}image.webp" alt="" width="350" height="350" loading="lazy"><img src="{W}playlist.webp" alt="" width="350" height="350" loading="lazy"></div></div>',
-            f'<div class="pic w3">{HEART}</div>', f'<div class="pic w2">{freq()}</div>']
+    # 플래터 = 크기가 다른 위젯을 한 판에 (사진 1×2, 사진 2×1, 스티커와 디데이 1×1)
+    im = lambda c, s: f'<img class="{c}" src="{s}" alt="" loading="lazy">'
+    pics = [f'<div class="pic w1"><div class="plat">{im("tall", v("/assets/home/pl-photo.webp"))}{im("wide", v("/assets/home/pl-sky.webp"))}{im("", W + "sticker.webp")}{im("", W + "dday.webp")}</div></div>',
+            f'<div class="pic w3">{HEART}</div>', '<div class="pic w2"><canvas class="freq" aria-hidden="true"></canvas></div>']
     core = "".join(f'<li>{p}<h3>{e(k)}</h3><p class="def">{e(a)}</p><p>{e(b)}</p></li>' for p, (k, a, b) in zip(pics, t["core"]))
     names = ["image", "playlist", "block", "dday", "guestbook", "sticker"]
     wid = "".join(f'<li><div class="pic w{n+1}"><img class="wd" src="{W}{k}.webp" alt="" width="350" height="350" loading="lazy"></div><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (k, (a, b)) in enumerate(zip(names, t["wid"])))
