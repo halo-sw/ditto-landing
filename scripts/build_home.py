@@ -192,7 +192,7 @@ def page(t):
 <footer class="foot" aria-label="{e(t["foot"])}">
   <p class="foot-m">{links}</p>
   <small>© 2026 Halo Studio</small>
-  <p class="foot-s"><a href="/terms/">{e(t["terms"])}</a><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
+  <p class="foot-s"><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
 </footer>
 {row}
 <script type="application/json" id="t">{json.dumps(t["js"], ensure_ascii=False)}</script>

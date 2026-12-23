@@ -204,14 +204,14 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 자주 묻는 질문 */
 
 /* 마무리 */
-.end{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(calc(100svh - 54px),900px);margin-top:160px;padding:96px 24px;background:linear-gradient(#fff,#F6EDFC 22%,#E9DEFA);text-align:center}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(calc(100svh - 98px),900px);margin-top:160px;padding:96px 24px;background:linear-gradient(#fff,#F6EDFC 22%,#E9DEFA);text-align:center}
 .end .mini{width:132px;height:auto;margin:0 auto 28px}
-.foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 24px calc(10px + env(safe-area-inset-bottom,0px));background:#E9DEFA;font-size:13px;color:#6A6078}
+.foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#E9DEFA;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
 .foot small{font-size:13px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot a:hover{color:var(--deep)}.foot-s{display:flex;gap:20px}.foot-m,.x-isl-more{display:none}
-@media (min-width:761px) and (max-width:1080px){.foot{padding-bottom:58px}}
-@media (max-width:760px){.foot{flex-direction:column;gap:4px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.foot-m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:14px;font-weight:500;color:var(--body)}.foot-s{order:2}.foot small{order:3;margin-top:4px}
-  .x-isl-box{--ph:322px}.x-isl-p{padding-bottom:62px}.x-isl-more{position:absolute;left:22px;right:20px;bottom:8px;display:flex;flex-wrap:wrap;gap:0 16px;border-top:1px solid var(--line)}
+@media (max-width:760px){.foot{flex-wrap:wrap;gap:0 14px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.foot-s{gap:14px}.foot-m{display:flex;flex:1 0 100%;padding:0 calc(50% - 136px);flex-wrap:wrap;justify-content:center;gap:0 14px;font-size:14px;font-weight:500;color:var(--body)}
+  .x-isl-box{--ph:322px}.x-isl-p{padding-bottom:62px}.x-isl-more{position:absolute;left:22px;right:20px;bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-top:1px solid var(--line)}
   .x-isl-p .x-isl-more a{min-height:44px;align-items:center;padding:0;font-size:13px;font-weight:500;color:var(--mute);--i:6}}
+@media (max-width:389px){.x-isl-box{--ph:366px}.x-isl-p{padding-bottom:106px}.x-isl-more{justify-content:flex-start;gap:0 20px}}
 
 /* 안드로이드 알림 신청 */
 
@@ -252,7 +252,6 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 @media (max-width:760px){.inks button::after{inset:-5px calc(var(--g)/-2)}}
 @media (max-height:760px){.hero-t{top:82%}.hero .pill{min-height:52px}.inks{--w:34px;top:75%}}
-@media (max-width:374px){.x-isl-box{--ph:366px}.x-isl-p{padding-bottom:106px}}
 /* 방명록 v3 6x6 규격(264pt), 노랑 핸들 색. 지난 안부가 먼저 쌓이고 최근 글이 도착한다 */
 .gw{--u:calc(62cqw/264);position:absolute;left:50%;top:50%;width:calc(264*var(--u));height:calc(264*var(--u));transform:translate(-50%,-50%);padding:calc(24*var(--u));border-radius:calc(24*var(--u));background:#F5D95D;color:#171719;--t:#171719;--b:rgba(255,255,255,.42);--m:rgba(23,23,25,.68);box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4)}
 .gw .sg-p{margin-top:calc(8*var(--u))!important}.gw .sg-b{margin-top:calc(8*var(--u))!important;white-space:pre-line}
