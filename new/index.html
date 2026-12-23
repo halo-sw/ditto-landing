@@ -150,7 +150,7 @@
   <footer class="foot">
     <p class="legal"><a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a><br>© 2026 Ditto! · Halo Studio</p>
     <nav aria-label="더 보기"><a href="https://apps.apple.com/kr/app/id6824991758?ct=new_footer&mt=8">App Store에서 받기</a><a href="/">자세히 보기</a><a href="mailto:support@ditto.place">문의</a></nav>
-    <a class="btn" href="/#tm"><span><small id="left">iPhone · 선착순 1,000명</small>출시 초대장 받기</span></a>
+    <a class="btn" href="/archive/#tm"><span><small id="left">iPhone · 선착순 1,000명</small>출시 초대장 받기</span></a>
   </footer>
 <script>
   (function(){
@@ -194,7 +194,7 @@
       b.addEventListener('click', () => { hn.textContent = '위젯으로 꾸민 친구의 하루예요'; bounce(b); if (j !== k) show(j); });
       li.innerHTML = `<span class="tip">${f.n}</span>`; li.prepend(b); dock.appendChild(li); return li;
     });
-    dock.insertAdjacentHTML('beforeend', '<li class="sep" aria-hidden="true"></li><li class="app"><a href="/#tm" aria-label="앱 다운받기 · 출시 초대장 받기"><img src="/apple-touch-icon.png" alt="" width="46" height="46"></a><span class="tip">앱 다운받기</span></li>');
+    dock.insertAdjacentHTML('beforeend', '<li class="sep" aria-hidden="true"></li><li class="app"><a href="/archive/#tm" aria-label="앱 다운받기 · 출시 초대장 받기"><img src="/apple-touch-icon.png" alt="" width="46" height="46"></a><span class="tip">앱 다운받기</span></li>');
     F.forEach(f => { const i = new Image(); i.src = src(f); });
     const bounce = el => { if (reduce) return; el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); };
 

@@ -1583,3 +1583,5 @@ No.${pad(rows[rows.length - 1].no)} 발급	No.${pad(rows[rows.length - 1].no)} i
 사진 스티커	Photo sticker
 ${NAMES[k] || '스티커'}	${NAMES[k] || 'Sticker'}
 한국어	한국어
+Ditto! 졸업전시 아카이브	Ditto! Graduation show archive
+디토 홈	Ditto home
