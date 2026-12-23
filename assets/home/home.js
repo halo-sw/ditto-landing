@@ -278,25 +278,6 @@
     new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; s.classList.toggle('auto', auto); left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } if (!seen) s.classList.remove('auto'); }, { threshold: .25 }).observe($('.tps', s));
   })();
 
-  /* 디토 스튜디오 티저: 한 문장이 써지면 위젯이 튀어나온다. 만지기 전까지는 저절로 다음 예시로 넘어간다 */
-  (function () {
-    var s = $('#studio'), bar = $('.st-b span', s), w = $$('.sw', s), idea = $$('.st-i button', s), tone = $$('.st-k button', s), i = 0, seen = false, auto = !calm, tm = 0;
-    function paint(k) { tone.forEach(function (b, m) { b.setAttribute('aria-pressed', m === k); }); var b = tone[k], c = getComputedStyle(b); ['--a', '--b', '--c'].forEach(function (v) { w[i].style.setProperty(v, c.getPropertyValue(v)); }); w[i].style.setProperty('--k', b.dataset.ink); w[i].dataset.tone = k; }
-    function show() { w.forEach(function (x, m) { x.classList.toggle('on', m === i); x.inert = m !== i; }); paint(+w[i].dataset.tone); s.classList.remove('typing'); }
-    function go(k, fast) {
-      clearTimeout(tm); i = (k + w.length) % w.length; idea.forEach(function (b, m) { b.setAttribute('aria-pressed', m === i); });
-      var t = idea[i].textContent, n = 0; if (calm || fast) { bar.textContent = t; return show(); }
-      s.classList.add('typing'); w.forEach(function (x) { x.classList.remove('on'); }); bar.textContent = '';
-      (function type() { bar.textContent = t.slice(0, ++n); if (n < t.length) tm = setTimeout(type, 48); else tm = setTimeout(function () { show(); next(); }, 380); })();
-    }
-    function next() { clearTimeout(tm); if (auto && seen) tm = setTimeout(function () { go(i + 1); }, 3800); }
-    function touch() { auto = false; if (!s.classList.contains('typing')) clearTimeout(tm); }
-    idea.forEach(function (b, m) { b.addEventListener('click', function () { auto = false; go(m); ga('studio_teaser', { idea: m }); }); });
-    tone.forEach(function (b, m) { b.addEventListener('click', function () { if (s.classList.contains('typing')) { clearTimeout(tm); bar.textContent = idea[i].textContent; show(); } touch(); paint(m); }); });
-    var votes = $$('.s2 button', s);
-    function tally() { var all = votes.map(function (b) { return +b.dataset.n + (b.getAttribute('aria-pressed') === 'true' ? 1 : 0); }), sum = all.reduce(function (a, c) { return a + c; }, 0); votes.forEach(function (b, m) { $('b', b).textContent = all[m]; b.style.setProperty('--v', all[m] / sum); }); }
-    votes.forEach(function (b) { b.addEventListener('click', function () { touch(); var on = b.getAttribute('aria-pressed') === 'true'; votes.forEach(function (x) { x.setAttribute('aria-pressed', x === b && !on); }); tally(); }); }); tally(); go(0, true);
-    s.addEventListener('focusin', touch);
-    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was && auto) go(i); else if (!seen && auto) { clearTimeout(tm); bar.textContent = idea[i].textContent; show(); } }, { threshold: .35 }).observe($('.st-c', s));
-  })();
+  /* 디토 스튜디오 티저: 화면에 들어오면 위젯이 흐린 편집 화면 위로 떠오른다 */
+  (function () { var c = $('.st-c'); new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { c.classList.add('on'); o.disconnect(); } }, { threshold: .4 }).observe(c); })();
 })();

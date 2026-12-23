@@ -34,9 +34,7 @@ KO = dict(
     tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gbk="방명록", gb="다녀간 마음", gbs="안부 남기기", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!", now="방금"),
     fq_who="도윤", fq_add="친구 신청", wx=dict(cup="아침은 크루아상"),
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
-    st_n="디토 스튜디오는 지금 준비하고 있어요. 위 위젯은 미리 만들어 둔 예시예요.", st_pick="만들어 볼 위젯 고르기", st_color="위젯 색 고르기", st_c=["장미", "레몬", "바다", "하늘", "라일락"],
-    st_i=["제주 여행까지 남은 날", "주말에 뭐 할지 투표", "친구에게 하루 한 질문"],
-    st=dict(d1="제주 여행", d2="1월 4일 월요일에 출발", v0="같이 골라 줘", v1="주말에 뭐 할까?", v2="전시 보러 가기", v3="한강에서 라면", v4="집에서 영화", q0="오늘의 질문", q1="요즘 가장 많이 듣는 노래는?", q2="퇴근길엔 무조건 재즈", q3="캐럴 벌써 한 달째"),
+    st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 흐린 편집 화면 위에 크리스마스와 제주 여행 디데이 위젯이 놓여 있어요",
     end_h="생각나는 친구가 있다면\n오늘 디토해요",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
@@ -62,9 +60,7 @@ EN = dict(
     tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", gb="Who stopped by", gbs="Leave a note", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!", now="Just now"),
     fq_who="Doyun", fq_add="Add friend", wx=dict(cup="Croissant first"),
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
-    st_n="Ditto Studio is still in the works. These widgets are samples we made ahead of time.", st_pick="Pick a widget to try", st_color="Pick a widget color", st_c=["Rose", "Lemon", "Ocean", "Sky", "Lilac"],
-    st_i=["Days until our Jeju trip", "A vote for the weekend", "One question a day"],
-    st=dict(d1="Jeju trip", d2="Leaving Mon, Jan 4", v0="Help me choose", v1="What should we do?", v2="See an exhibition", v3="Ramen by the river", v4="Movie at home", q0="Question of the day", q1="What song is on repeat lately?", q2="Jazz on the way home", q3="Carols, all month"),
+    st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: a countdown widget for Christmas and a Jeju trip on top of the blurred editor",
     end_h="Thinking of a friend?\nDitto them today",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
@@ -82,9 +78,8 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=7"
+MENU = "/assets/home/menu/%s.webp?v=9"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
-TONES = [('#FEF2F6', '#F8D6E2', '#DDBECD', '#682A47'), ('#FFFCE8', '#FFEFB0', '#FAD9A6', '#644700'), ('#E9FCF5', '#C2F0E6', '#A9D6EF', '#0B4C60'), ('#F1F9FF', '#D0E7FF', '#B2C9F1', '#25467A'), ('#F8F3FE', '#E9DFF8', '#C3BAD2', '#463A63')]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
 # 바닥 그림자와 고른 동그라미 그림자 색 (노란 쪽을 쓰면 그림자가 탁해 보인다)
@@ -116,14 +111,6 @@ def page(t):
     w = {k: e(a).replace("\n", "<br>") for k, a in t["wx"].items()}
     P = lambda k: v(f"/assets/home/ph/{k}.webp")
     HT = lambda c: f'<img class="hh1" src="{v(f"/assets/home/heart-{c}.webp")}" alt="" loading="lazy">'
-    # 디토 스튜디오 티저: 한 문장이 위젯이 되는 모습 (바탕색 = 앱 스튜디오의 그라데이션 tokens.js GRADS)
-    q = {k: e(a) for k, a in t["st"].items()}
-    who = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
-    made = (f'<div class="sw s1 on" data-tone="3"><p class="k">{q["d1"]}</p><strong>D-12</strong><p class="s">{q["d2"]}</p><span class="days">{"<i></i>" * 12}</span><img class="jl" src="/assets/cast/pack-stickers/01-jelly/ice-dolphin.webp" alt="" loading="lazy"></div>'
-            + f'<div class="sw s2" data-tone="1"><p class="k">{q["v0"]}</p><h3>{q["v1"]}</h3>' + "".join(f'<button type="button" data-n="{n}" aria-pressed="false"><u></u><span>{q[k]}</span><b>{n}</b></button>' for k, n in (("v2", 3), ("v3", 2), ("v4", 1))) + '</div>'
-            + f'<div class="sw s3" data-tone="0"><p class="k">{q["q0"]}</p><h3>{q["q1"]}</h3><p class="an">{who("bom")}<span>{q["q2"]}</span></p><p class="an">{who("gyeol")}<span>{q["q3"]}</span></p></div>')
-    ideas = "".join(f'<button type="button" aria-pressed="{str(n == 0).lower()}">{e(a)}</button>' for n, a in enumerate(t["st_i"]))
-    tones = "".join(f'<button type="button" style="--a:{a};--b:{m};--c:{c}" data-ink="{k}" aria-label="{e(n)}" aria-pressed="{str(i == 3).lower()}"></button>' for i, ((a, m, c, k), n) in enumerate(zip(TONES, t["st_c"])))
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
@@ -177,7 +164,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul><p class="x-isl-more">{links}</p>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=7"><img src="/assets/home/menu/ditto.webp?v=7" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=9"><img src="/assets/home/menu/ditto.webp?v=9" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -197,10 +184,7 @@ def page(t):
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
-  <div class="st-c"><div class="st-s">{made}</div>
-  <div class="st-k" role="group" aria-label="{e(t["st_color"])}">{tones}</div>
-  <div class="st-b" aria-hidden="true"><span></span><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5v-11M5.5 9L10 4.5 14.5 9"/></svg></i></div>
-  <div class="st-i" role="group" aria-label="{e(t["st_pick"])}">{ideas}</div></div><p class="note">{e(t["st_n"])}</p></section>
+  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><img class="st-w" src="{v("/assets/home/studio/dday%s.webp" % ("" if t["lang"] == "ko" else "-en"))}" alt="" width="870" height="416" loading="lazy"></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}</div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
