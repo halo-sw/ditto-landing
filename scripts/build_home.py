@@ -115,7 +115,7 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=1"
+MENU = "/assets/home/menu/%s.webp?v=2"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
@@ -141,7 +141,7 @@ def page(t):
     pill = lambda ct, small=False: f'<a class="pill{" s" if small else ""}" href="{e(STORE % ct)}">{"" if small else APPLE}{e(t["cta"] if small else t["store"])}</a>'
     # 플래터 = 앱의 실제 플래터를 테마 바탕째로
     im = lambda c, s: f'<img class="{c}" src="{s}" alt="" loading="lazy">'
-    pics = [f'<div class="pic">{im("full", v("/assets/home/plat.webp"))}</div>',
+    pics = [f'<div class="pic"><span class="ph">{im("", v("/assets/home/tour/room-sora.webp"))}</span></div>',
             f'<div class="pic w3">{HEART}</div>', f'<div class="pic w2"><div class="live" aria-hidden="true"><img src="/assets/cast/taeyul/avatar.webp" alt="" width="48" height="48" loading="lazy"><b>{e(t["fq_who"])}</b><canvas class="freq" data-p=".1167"></canvas><i>{e(t["fq_add"])}</i></div></div>']
     core = "".join(f'<li>{p}<h3>{e(k)}</h3><p class="def">{e(a)}</p><p>{e(b)}</p></li>' for p, (k, a, b) in zip(pics, t["core"]))
     # 위젯 = 앱의 실제 위젯을 테마 바탕에 (그림: 웹앱에서 찍음)
@@ -150,7 +150,7 @@ def page(t):
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", f"/assets/cast/{k}/avatar.webp")
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
-    scenes = ["".join(im(f"room r{n+1}", TI("room-" + k)) for n, k in enumerate(("sora", "nari", "jaemin"))),
+    scenes = ["".join(f'<span class="ph room r{n+1}">{im("", TI("room-" + k))}</span>' for n, k in enumerate(("sora", "nari", "jaemin"))),
               f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption>{im("a", TI("cup"))}<span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span>{im("b", TI("cup-ditto"))}</figure></div>',
               f'<div class="feed"><div class="who">{A("taeyul")}<p><b>{x["taeyul"]}</b><span>{x["ago"]}</span></p></div><p class="up">{x["up"]}</p><div class="wall">{im("full", v("/assets/home/wid/bg-washed-denim.webp"))}{im("wg", TI("board"))}<span class="rc">💜 3</span></div><p class="cm c1">{A("bom")}<b>{x["bom"]}</b>{x["c1"]}</p><p class="cm c2">{A("gyeol")}<b>{x["gyeol"]}</b>{x["c2"]}</p></div>',
               f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span>{x["m1"]}</span></p><p class="mine m2"><span>{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span>{x["m3"]}</span></p></div>',
@@ -196,7 +196,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=1"><img src="/assets/home/menu/ditto.webp?v=1" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=2"><img src="/assets/home/menu/ditto.webp?v=2" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
