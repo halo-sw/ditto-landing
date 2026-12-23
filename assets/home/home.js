@@ -57,6 +57,37 @@
     panel.inert = true; glyph.setAttribute('d', gpath(0, 0));
   })();
 
+  /* 첫 화면: 마우스가 지나간 자리에 위젯과 스티커가 떠올랐다 사라진다. 손을 대지 않으면 양옆에서 천천히 저절로. 글과 로고 위로는 나오지 않는다 */
+  (function () {
+    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, side = 0, lit = 0, root = document.documentElement;
+    new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
+    function free(x, y, r) {
+      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), half = Math.min(300, t.width / 2) + r;
+      x += H.left; y += H.top; if (x > m.left - r && x < m.right + r && y > m.top - r && y < m.bottom + r * .8) return false;
+      return !(y > h.bottom - r * .4 && Math.abs(x - H.left - H.width / 2) < half);
+    }
+    function put(x, y, dx, dy, ms) {
+      var s = innerWidth < 760 ? 6.4 : 9 + Math.random() * 2.4; if (lay.childElementCount > 13 || !free(x, y, s * 6)) return false;
+      var w = document.createElement('div'), r = Math.random() * 24 - 12; w.className = 'tw'; w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;font-size:' + s + 'px'; w.appendChild(kinds[i++ % kinds.length].cloneNode(true)); lay.appendChild(w);
+      if (calm) { w.style.transform = 'rotate(' + r + 'deg)'; return true; }
+      w.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(.45) rotate(' + (r - 16) + 'deg)', easing: 'cubic-bezier(.2,.9,.3,1.2)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1) rotate(' + r + 'deg)', offset: 420 / ms }, { opacity: 1, filter: 'blur(0)', transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) rotate(' + (r + 3) + 'deg)', offset: 1 - 700 / ms, easing: 'ease-in' }, { opacity: 0, filter: 'blur(12px)', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.86) rotate(' + (r + 5) + 'deg)' }], ms).onfinish = function () { w.remove(); };
+      b.style.setProperty('--lit', 1); clearTimeout(lit); lit = setTimeout(function () { b.style.setProperty('--lit', 0); }, 500); b.dispatchEvent(new Event('nudge')); return true;
+    }
+    if (calm) { [[.12, .28], [.2, .66], [.86, .26], [.8, .68]].forEach(function (q) { put(hero.clientWidth * q[0], hero.clientHeight * q[1], 0, 0, 0); }); return; }
+    hero.addEventListener('pointermove', function (e) {
+      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), x = e.clientX - H.left, y = e.clientY - H.top;
+      mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); moved = performance.now();
+      if (lx === null) { lx = x; ly = y; return; }
+      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 105 || e.buttons) return; lx = x; ly = y; put(x, y, dx / d * 34, dy / d * 34 + 14, 2300);
+    });
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
+    function idle() {
+      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = sm ? 62 : 128; side = i >> 1 & 1;
+      for (var n = 0; n < 12; n++) { var u = sm ? .05 + Math.random() * .11 : .07 + Math.random() * .2, y = sm ? h.top - t - 10 + Math.random() * (h.height + 10) : H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 5200)) break; }
+    }
+    [500, 900, 1300, 1700].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1150);
+  })();
+
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */
   (function () {
     var b = $('.heart'), h = $('.hint'), ht = $('span', h), cv = $('canvas', b), H = window.HEART3D && HEART3D(cv), HOLD = 1500, t0 = 0, hold = false, timer = 0, ox = 0, oy = 0;
@@ -171,6 +202,7 @@
     b.addEventListener('pointerdown', function (e) { if (e.button) return; ox = e.clientX; oy = e.clientY; try { b.setPointerCapture(e.pointerId); } catch (x) {} down(); });
     b.addEventListener('pointermove', function (e) { if (hold && Math.hypot(e.clientX - ox, e.clientY - oy) > 24) up(); });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, up); });
+    b.addEventListener('nudge', function () { if (!hold && !spin) sqv -= .7; });
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) down(); } });
     b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(); });

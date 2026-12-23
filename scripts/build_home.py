@@ -160,6 +160,10 @@ def page(t):
              ("yeoul", "lilac-paper", ph("bass", "mint", "tall", "🎸") + dday("gig", 10, "gd", "keys") + f'<div class="g gm" style="background:#fff"><b>{w["post"]}</b><p>{w["posts"]}</p></div>'),
              ("haeun", "butter-check", f'<div class="g gk wide">{stick}</div>' + ph("cafe", "mint", "", "🌿") + memo("book", "#E4EDDB"))]
     wid = "".join(f'<li><div class="pic{"" if bg else " base"}" aria-hidden="true">{im("full", v(f"/assets/home/wid/bg-{bg}.webp")) if bg else ""}<div class="cg">{body}</div></div><div class="wt">{im("av", v(f"/assets/home/av/{k}.webp"))}<h3>{e(a)}</h3></div><p>{e(d)}</p></li>' for (k, bg, body), (a, d) in zip(CASES, t["wid"]))
+    # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
+    J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
+    trail = "".join([ph("clay", "purple", "", "🤎"), J1("bubble-duck"), dday("jeju", 12, "jd", "coast"), J1("ice-dolphin"), ph("bday", "pink", "", "🎂"), J1("cola-dino"), memo("memo1", "#FFF3B8"), HT("mint").replace("hh1", "ts"),
+                     ph("bass", "mint", "", "🎸"), J1("jelly-saturn"), ph("train", "cyan", "", "🚃"), J1("jelly-egg"), dday("gig", 10, "gd", "keys"), HT("peach").replace("hh1", "ts"), ph("cafe", "mint", "", "🌿"), J1("butterfly-bonbon")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
@@ -213,13 +217,16 @@ def page(t):
 </div></header>
 <main id="main">
 <section class="hero">
-  <div class="hero-t"><h1>{e(t["h1"])}</h1><p class="sub br">{e(t["sub"])}</p>
-    <div class="act">{pill("home_hero")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></div>
+  <div class="trail" aria-hidden="true"></div>
+  <div class="mark" role="img" aria-label="Ditto!"></div>
   <div class="heart" role="button" tabindex="0" aria-label="{e(t["heart"])}">
     <canvas aria-hidden="true"></canvas>{HEART}
     <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
   <div class="inks" role="group" aria-label="{e(t["inks_label"])}" hidden>{inks}</div>
+  <div class="hero-t"><h1>{e(t["h1"])}</h1><p class="sub br">{e(t["sub"])}</p>
+    <div class="act">{pill("home_hero")}<button type="button" class="txt" data-and>{e(t["android"])}</button></div></div>
+  <template id="tr">{trail}</template>
   <div class="bits" aria-hidden="true"></div>
   <template id="bit">{"".join(f'<img class="bit" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" width="420" height="420">' for k in JELLY)}</template>
 </section>
