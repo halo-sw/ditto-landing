@@ -73,8 +73,12 @@
     });
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
     function idle() {
-      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = sm ? 70 : 170; side = i >> 1 & 1;
-      for (var n = 0; n < 12; n++) { var u = sm ? .05 + Math.random() * .11 : .07 + Math.random() * .2, y = sm ? h.top - t - 10 + Math.random() * (h.height + 10) : H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 4600)) break; }
+      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = 170; side = i >> 1 & 1;
+      if (sm) {   // 휴대폰: 로고와 하트 사이 양옆, 하트 아래 양옆 네 자리에만. 하트나 화면 끝에 잘리지 않는다
+        var M = mark.getBoundingClientRect(), up = (M.bottom + h.top) / 2 - t + 6, dn = h.bottom - t - h.height * .02, q = [[.13, up], [.88, dn], [.87, up], [.12, dn]];
+        for (var k = 0; k < 4; k++) { var a = q[(i + k) % 4], ax = W * a[0]; if (![].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - ax, parseFloat(o.style.top) - a[1]) < 60; }) && put(ax, a[1], 0, -12, 4600)) return; } return;
+      }
+      for (var n = 0; n < 12; n++) { var u = .07 + Math.random() * .2, y = H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 4600)) break; }
     }
     [500, 1000, 1500].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1300);
   })();
