@@ -67,7 +67,7 @@
       return !(y > h.bottom - r * .4 && Math.abs(x - H.left - H.width / 2) < half);
     }
     function put(x, y, dx, dy, ms) {
-      var s = innerWidth < 760 ? 6.4 : 9 + Math.random() * 2.4; if (lay.childElementCount > 13 || !free(x, y, s * 6)) return false;
+      var s = innerWidth < 760 ? 5.6 + Math.random() : 7.6 + Math.random() * 3; if (lay.childElementCount > 9 || !free(x, y, s * 6)) return false;
       var w = document.createElement('div'), r = Math.random() * 24 - 12; w.className = 'tw'; w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;font-size:' + s + 'px'; w.appendChild(kinds[i++ % kinds.length].cloneNode(true)); lay.appendChild(w);
       if (calm) { w.style.transform = 'rotate(' + r + 'deg)'; return true; }
       w.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(.45) rotate(' + (r - 16) + 'deg)', easing: 'cubic-bezier(.2,.9,.3,1.2)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1) rotate(' + r + 'deg)', offset: 420 / ms }, { opacity: 1, filter: 'blur(0)', transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) rotate(' + (r + 3) + 'deg)', offset: 1 - 700 / ms, easing: 'ease-in' }, { opacity: 0, filter: 'blur(12px)', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.86) rotate(' + (r + 5) + 'deg)' }], ms).onfinish = function () { w.remove(); };
@@ -78,14 +78,14 @@
       var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), x = e.clientX - H.left, y = e.clientY - H.top;
       mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); moved = performance.now();
       if (lx === null) { lx = x; ly = y; return; }
-      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 105 || e.buttons) return; lx = x; ly = y; put(x, y, dx / d * 34, dy / d * 34 + 14, 2300);
+      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 130 || e.buttons) return; lx = x; ly = y; put(x, y, dx / d * 34, dy / d * 34 + 14, 1900);
     });
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
     function idle() {
-      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = sm ? 62 : 128; side = i >> 1 & 1;
-      for (var n = 0; n < 12; n++) { var u = sm ? .05 + Math.random() * .11 : .07 + Math.random() * .2, y = sm ? h.top - t - 10 + Math.random() * (h.height + 10) : H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 5200)) break; }
+      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = sm ? 70 : 170; side = i >> 1 & 1;
+      for (var n = 0; n < 12; n++) { var u = sm ? .05 + Math.random() * .11 : .07 + Math.random() * .2, y = sm ? h.top - t - 10 + Math.random() * (h.height + 10) : H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 4600)) break; }
     }
-    [500, 900, 1300, 1700].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1150);
+    [500, 1000, 1500].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1300);
   })();
 
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */

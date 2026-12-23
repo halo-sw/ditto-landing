@@ -18,7 +18,7 @@ KO = dict(
     lang="ko", url="https://ditto.place/", other="/en/", other_lang="en", other_name="English", locale="ko_KR",
     title="Ditto! 통하면 디토해", desc="좋아하는 것을 놓고, 친구의 위젯을 꾹 눌러 가져와요. 친한 친구와 만드는 우리만의 공간, 디토.",
     skip="본문으로 바로 가기", home="디토 홈", cta="앱 받기", store="App Store에서 받기", android="안드로이드 출시 알림 받기",
-    h1="통하면 디토해!", sub="친한 친구끼리 쓰는 소셜 앱이에요. 음악, 사진, 글로 내 공간을 꾸미고\n친구 사진이 마음에 들면 꾹 눌러 가져와요.",
+    h1="통하면 디토해!", sub="친한 친구끼리 쓰는 소셜 앱이에요.\n친구 사진이 마음에 들면 꾹 눌러 가져와요.",
     heart="디토 아이콘. 1.5초 동안 누르면 하트가 돌면서 디토돼요",
     core_h="이 세 가지만 알면 돼요", core_p="보여 주기 위한 피드 대신,\n친한 친구와 오래 머무는 공간을 만들어요.",
     core=[("플래터", "좋아하는 것만 골라 담은 내 프로필", "똑같은 칸에 사진을 줄 세우는 대신, 사진, 음악, 글을 원하는 크기로 골라 한 판에 담아요. 친구는 여기 놀러 와서 요즘 내가 뭘 좋아하는지 알게 돼요."),
@@ -63,7 +63,7 @@ EN = dict(
     lang="en", url="https://ditto.place/en/", other="/", other_lang="ko", other_name="한국어", locale="en_US",
     title="Ditto! When it clicks, Ditto", desc="Set out the things you love, and press and hold a friend’s widget to bring it home. Ditto is a place you make with close friends.",
     skip="Skip to content", home="Ditto home", cta="Get the app", store="Get it on the App Store", android="Tell me when Android is ready",
-    h1="When it clicks, Ditto!", sub="A social app for close friends.\nFill your space, and keep the photos you love.",
+    h1="When it clicks, Ditto!", sub="A social app for close friends.\nLove a friend’s photo? Hold it to bring it home.",
     heart="Ditto icon. Hold for 1.5 seconds and the heart spins into a Ditto",
     core_h="Just three things to know", core_p="Not a feed for showing off. A place to stay a while with the people you know best.",
     core=[("Platter", "Your profile, filled only with what you love", "Instead of lining up photos in identical squares, pick photos, music, and notes in any size and serve them on one platter. Friends drop by to see what you’re into."),
@@ -162,8 +162,8 @@ def page(t):
     wid = "".join(f'<li><div class="pic{"" if bg else " base"}" aria-hidden="true">{im("full", v(f"/assets/home/wid/bg-{bg}.webp")) if bg else ""}<div class="cg">{body}</div></div><div class="wt">{im("av", v(f"/assets/home/av/{k}.webp"))}<h3>{e(a)}</h3></div><p>{e(d)}</p></li>' for (k, bg, body), (a, d) in zip(CASES, t["wid"]))
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
-    trail = "".join([ph("clay", "purple", "", "🤎"), J1("bubble-duck"), dday("jeju", 12, "jd", "coast"), J1("ice-dolphin"), ph("bday", "pink", "", "🎂"), J1("cola-dino"), memo("memo1", "#FFF3B8"), HT("mint").replace("hh1", "ts"),
-                     ph("bass", "mint", "", "🎸"), J1("jelly-saturn"), ph("train", "cyan", "", "🚃"), J1("jelly-egg"), dday("gig", 10, "gd", "keys"), HT("peach").replace("hh1", "ts"), ph("cafe", "mint", "", "🌿"), J1("butterfly-bonbon")])
+    T1 = lambda k: f'<img class="tp1" src="{P("t-" + k)}" alt="">'
+    trail = "".join([T1("picnic"), J1("bubble-duck"), T1("room"), J1("ice-dolphin"), T1("friends"), J1("jelly-saturn"), T1("green"), J1("jelly-egg"), T1("bakery"), J1("butterfly-bonbon"), T1("mirror"), J1("cola-dino")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
