@@ -82,19 +82,16 @@
     var b = $('.heart'), h = $('.hint'), ht = $('span', h), cv = $('canvas', b), H = window.HEART3D && HEART3D(cv), HOLD = 1500, t0 = 0, hold = false, timer = 0, ox = 0, oy = 0;
     var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null, box = $('.inks'), dots = $$('button', box), names = null, ink = null, from = null, lv = 1;
     if (H) b.classList.add('on3d');
-    /* 글 대신 보여 주는 안내: 동그란 고리가 하트를 꾹 누르고, 다 차면 한 바퀴 돈다. 몇 번 보여 주거나 직접 눌러 보면 멈춘다 */
+    /* 글 대신 보여 주는 안내: 하트가 저절로 꾹 눌리며 빛나고, 다 차면 한 바퀴 돈다. 몇 번 보여 주거나 직접 눌러 보면 멈춘다 */
     var demo = 0, shown = 0, near = false, next = performance.now() + 3200;
     function teach(n) {
-      if (demo) { var d = (n - demo) / HOLD; if (d < 0) return 0; if (d < 1) { b.style.setProperty('--p', d); b.classList.add('down'); return .25 + d * .75; } stop(); next = n + 5200; go(1, 1300, false); sqv -= 1.4; return 0; }
-      if (n > next && shown < 4 && !near && !spin) { shown++; demo = n + 420; b.classList.add('show'); }
+      if (demo) { var d = (n - demo) / HOLD; if (d < 0) return 0; if (d < 1) { b.style.setProperty('--p', d); return .25 + d * .75; } stop(); next = n + 5200; go(1, 1300, false); sqv -= 1.4; return 0; }
+      if (n > next && shown < 4 && !near && !spin) { shown++; demo = n; }
       return 0;
     }
-    function stop() { demo = 0; b.style.setProperty('--p', 0); b.classList.remove('show', 'down'); }
-    function at(e) { var r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left).toFixed(1) + 'px'); b.style.setProperty('--y', (e.clientY - r.top).toFixed(1) + 'px'); }
-    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; near = true; if (demo) stop(); at(e); b.classList.add('near'); });
-    b.addEventListener('pointerleave', function () { near = false; b.classList.remove('near'); if (!hold) { b.style.removeProperty('--x'); b.style.removeProperty('--y'); } next = Math.max(next, performance.now() + 2500); });
-    b.addEventListener('pointermove', function (e) { if (near || hold) at(e); });
-    if (!H || calm) b.classList.add('still');
+    function stop() { demo = 0; b.style.setProperty('--p', 0); }
+    b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; near = true; if (demo) stop(); });
+    b.addEventListener('pointerleave', function () { near = false; next = Math.max(next, performance.now() + 2500); });
     function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); h.classList.toggle('on', s === T.holding); }
     function back(ms) { clearTimeout(timer); timer = setTimeout(function () { say(T.hold); }, ms); }
     function go(turns, ms, grow) { spin = { a: turns * Math.PI * 2, ms: ms, t: performance.now(), grow: grow }; }
@@ -102,13 +99,13 @@
       raf = 0; var dt = Math.min(.04, (n - (last || n)) / 1000), s = n / 1000; last = n;
       if (hold) { p = Math.min(1, (n - t0) / HOLD); b.style.setProperty('--p', p); if (p >= 1) { hold = false; p = 0; b.style.setProperty('--p', 0); pop(); } }
       var tch = hold ? 0 : teach(n); press += ((hold ? .25 + p * .75 : tch) - press) * Math.min(1, dt * 9); mx += (tx - mx) * Math.min(1, dt * 6); my += (ty - my) * Math.min(1, dt * 6);
-      var ry = -.05 + .20 * Math.sin(s * .9) + mx * .5 - press * .42, rx = .20 + .06 * Math.sin(s * .7) + my * .28 + press * .10, z = 1 - press * .08;
+      var ry = -.05 + .20 * Math.sin(s * .9) + mx * .5 - press * .42, rx = .20 + .06 * Math.sin(s * .7) + my * .28 + press * .10, z = 1 - press * .12, sh = Math.max(0, press - .55) * .05;
       if (spin) { var q = Math.min(1, (n - spin.t) / spin.ms), e = 1 - Math.pow(1 - q, 3.4); ry += spin.a * (e - 1); z *= spin.grow ? .4 + .6 * Math.min(1, e * 1.05) : 1 + .1 * Math.sin(q * Math.PI); if (q >= 1) { spin = null; pry = null; } }
       // 젤리: 도는 속도만큼 뒤틀렸다가 출렁이며 돌아온다
       var v = pry === null || !dt ? 0 : (ry - pry) / dt; pry = ry;
       twv += ((Math.max(-.5, Math.min(.5, v * .045)) - tw) * 170 - twv * 11) * dt; tw += twv * dt; sqv += (-sq * 260 - sqv * 9) * dt; sq += sqv * dt;
       lv = Math.min(1, lv + dt / .85);
-      H.draw({ ink: ink, from: from, lv: lv * lv * (3 - 2 * lv), ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
+      H.draw({ ink: ink, from: from, lv: lv * lv * (3 - 2 * lv), ry: ry, rx: rx, rz: .02 * Math.sin(s * .8) + sh * Math.sin(s * 46), sx: z * (1 + sq + press * .07), sy: z * (1 - sq - press * .07), tw: tw, t: s });
       if (seen) raf = requestAnimationFrame(frame);
     }
     function still() { if (H) H.draw({ ink: ink, ry: -.04, rx: .22, t: 1 }); }
@@ -162,10 +159,10 @@
     } else { still(); addEventListener('resize', still); }
     /* 3D를 그리지 않을 때(움직임 줄이기, WebGL 없는 기기)는 시간만 잰다 */
     function plain(n) { if (!hold) return; p = Math.min(1, (n - t0) / HOLD); b.style.setProperty('--p', p); if (p < 1) return requestAnimationFrame(plain); hold = false; b.style.setProperty('--p', 0); pop(); }
-    function down() { if (hold) return; stop(); shown = 9; hold = true; b.classList.add('down'); load(); p = 0; clearTimeout(timer); say(T.holding); t0 = performance.now(); if (!H || calm) requestAnimationFrame(plain); }
-    function up() { if (!hold) return; hold = false; b.classList.remove('down'); p = 0; b.style.setProperty('--p', 0); sqv += .9; say(T.early); back(2200); }
+    function down() { if (hold) return; stop(); shown = 9; hold = true; load(); p = 0; clearTimeout(timer); say(T.holding); t0 = performance.now(); if (!H || calm) requestAnimationFrame(plain); }
+    function up() { if (!hold) return; hold = false; p = 0; b.style.setProperty('--p', 0); sqv += .9; say(T.early); back(2200); }
     function pop() {
-      b.classList.remove('down');      say(T.done); back(3200); ga('hero_ditto');
+            say(T.done); back(3200); ga('hero_ditto');
       try { if (navigator.vibrate) navigator.vibrate([18, 40, 26]); } catch (e) {}
       if (calm) return;
       if (H) { go(2, 2100, false); sqv -= 2.4; }
@@ -201,7 +198,7 @@
       jf = J.length ? requestAnimationFrame(fall) : 0;
     }
     addEventListener('load', function () { setTimeout(load, 1500); });
-    b.addEventListener('pointerdown', function (e) { if (e.button) return; ox = e.clientX; oy = e.clientY; at(e); b.classList.toggle('finger', e.pointerType === 'touch'); try { b.setPointerCapture(e.pointerId); } catch (x) {} down(); });
+    b.addEventListener('pointerdown', function (e) { if (e.button) return; ox = e.clientX; oy = e.clientY; try { b.setPointerCapture(e.pointerId); } catch (x) {} down(); });
     b.addEventListener('pointermove', function (e) { if (hold && Math.hypot(e.clientX - ox, e.clientY - oy) > 24) up(); });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { b.addEventListener(n, up); });
     b.addEventListener('nudge', function () { if (!hold && !spin) sqv -= .7; });

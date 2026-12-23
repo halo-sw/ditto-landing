@@ -221,7 +221,6 @@ def page(t):
   <div class="mark" role="img" aria-label="Ditto!"></div>
   <div class="heart" role="button" tabindex="0" aria-label="{e(t["heart"])}">
     <canvas aria-hidden="true"></canvas>{HEART}
-    <svg class="touch" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle class="go" cx="40" cy="40" r="35" pathLength="100"/></svg>
     <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
   <div class="inks" role="group" aria-label="{e(t["inks_label"])}" hidden>{inks}</div>
