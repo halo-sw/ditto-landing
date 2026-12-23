@@ -186,13 +186,13 @@ def page(t):
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
-  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div><p class="note">{e(t["st_n"])}</p></section>
+  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}</div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
   <p class="foot-m">{links}</p>
   <small>© 2026 Halo Studio</small>
-  <p class="foot-s"><a href="/terms/">{e(t["terms"])}</a><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
+  <p class="foot-s"><a href="/archive/{"en/" if t["lang"] == "en" else ""}">{e(t["archive"])}</a><a href="{t["other"]}" lang="{t["other_lang"]}" hreflang="{t["other_lang"]}">{t["other_name"]}</a></p>
 </footer>
 {row}
 <script type="application/json" id="t">{json.dumps(t["js"], ensure_ascii=False)}</script>

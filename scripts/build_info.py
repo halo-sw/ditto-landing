@@ -9,12 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 e = html.escape
 DATE = {"ko": "마지막 수정 2026년 12월 23일", "en": "Last updated December 23, 2026"}
-NAMES = {"ko": ("커뮤니티 가이드라인", "개인정보 처리방침", "문의하기"), "en": ("Community guidelines", "Privacy policy", "Contact")}
+NAMES = {"ko": ("커뮤니티 가이드라인", "개인정보 처리방침", "이용약관", "문의하기"), "en": ("Community guidelines", "Privacy policy", "Terms", "Contact")}
 
 
 def dock(lang, here=""):
     p = "/en" if lang == "en" else ""
-    items = zip(NAMES[lang], (p + "/guidelines/", "/privacy/", p + "/contact/"))
+    items = zip(NAMES[lang], (p + "/guidelines/", "/privacy/", "/terms/", p + "/contact/"))
     return f'<nav class="dock" aria-label="{"안내" if lang == "ko" else "Help and policies"}">' + "".join(
         f'<a href="{u}"{" aria-current=" + chr(34) + "page" + chr(34) if u == here else ""}>{e(n)}</a>' for n, u in items) + "</nav>"
 
