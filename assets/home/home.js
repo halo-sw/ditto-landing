@@ -61,9 +61,9 @@
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */
   (function () {
     var b = $('.heart'), h = $('.hint'), ht = $('span', h), cv = $('canvas', b), H = window.HEART3D && HEART3D(cv), HOLD = 1500, t0 = 0, hold = false, timer = 0, ox = 0, oy = 0;
-    var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null, box = $('.inks'), dots = $$('button', box), names = null, ink = null, inkTo = null;
+    var seen = true, raf = 0, last = 0, p = 0, press = 0, spin = null, mx = 0, my = 0, tx = 0, ty = 0, tw = 0, twv = 0, sq = 0, sqv = 0, pry = null, box = $('.inks'), dots = $$('button', box), names = null, ink = null, from = null, lv = 1;
     if (H) b.classList.add('on3d');
-    function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); }
+    function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); h.classList.toggle('on', s === T.holding); }
     function back(ms) { clearTimeout(timer); timer = setTimeout(function () { say(T.hold); }, ms); }
     function go(turns, ms, grow) { spin = { a: turns * Math.PI * 2, ms: ms, t: performance.now(), grow: grow }; }
     function frame(n) {
@@ -75,26 +75,29 @@
       // 젤리: 도는 속도만큼 뒤틀렸다가 출렁이며 돌아온다
       var v = pry === null || !dt ? 0 : (ry - pry) / dt; pry = ry;
       twv += ((Math.max(-.5, Math.min(.5, v * .045)) - tw) * 170 - twv * 11) * dt; tw += twv * dt; sqv += (-sq * 260 - sqv * 9) * dt; sq += sqv * dt;
-      if (inkTo) ink = ink.map(function (c, i) { return c.map(function (x, m) { return x + (inkTo[i][m] - x) * Math.min(1, dt * 6); }); });
-      H.draw({ ink: ink, ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
+      lv = Math.min(1, lv + dt / .85);
+      H.draw({ ink: ink, from: from, lv: lv * lv * (3 - 2 * lv), ry: ry, rx: rx, rz: .02 * Math.sin(s * .8), sx: z * (1 + sq + press * .03), sy: z * (1 - sq - press * .03), tw: tw, t: s });
       if (seen) raf = requestAnimationFrame(frame);
     }
     function still() { if (H) H.draw({ ink: ink, ry: -.04, rx: .22, t: 1 }); }
-    /* 속 액체 색 고르기: 고르면 한 바퀴 돌며 새 색이 번지고, 아래쪽 작은 하트들도 같은 색이 된다. 이 기기에만 기억한다 */
+    /* 속 액체 색 고르기: 고르면 한 바퀴 돌며 새 색이 아래에서 차오르고, 아래쪽 작은 하트들도 같은 색이 된다. 이 기기에만 기억한다 */
     var small = $$('img.mini').filter(function (m) { return !b.contains(m); }), old = small.map(function (m) { return m.getAttribute('src'); }), pen = null;
     function paint(k, w, h) {      // 같은 3D 모델로 작은 그림을 찍는다
       if (!pen) { pen = document.createElement('canvas'); pen.h3 = HEART3D(pen); }
       if (!pen.h3) return ''; pen.h3.draw({ w: w, h: h, pad: 1.06, ink: k, ry: -.04, rx: .22, t: 1 }); return pen.toDataURL();
     }
     function pick(d, first) {
-      names = d.dataset.ink.split(','); inkTo = HEART3D_INK(names); if (first || calm || !ink) ink = inkTo;
-      dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); box.style.setProperty('--i', dots.indexOf(d)); b.style.setProperty('--glow', names[1]);
+      if (!first && d.getAttribute('aria-pressed') === 'true') { if (!calm) { sqv -= 1.6; } return; }
+      names = d.dataset.ink.split(','); if (lv > .4) from = ink; ink = HEART3D_INK(names); lv = first || calm ? 1 : 0;
+      dots.forEach(function (x) { x.setAttribute('aria-pressed', x === d); }); box.style.setProperty('--i', dots.indexOf(d)); [b, box].forEach(function (x) { x.style.setProperty('--glow', d.dataset.glow); });
+      if (!first && !calm && box.animate) box.animate([{ scale: '1' }, { scale: '1.12 .92', offset: .4 }, { scale: '1' }], { duration: 380, easing: 'ease-out', pseudoElement: '::before' });
       if (d === dots[0]) small.forEach(function (m, i) { m.src = old[i]; });
-      else { var u = paint(inkTo, 720, 460); if (u) small.forEach(function (m) { m.src = u; }); }
+      else { var u = paint(ink, 720, 460); if (u) small.forEach(function (m) { m.src = u; }); }
       if (first) return; try { localStorage.setItem('ditto-heart', dots.indexOf(d)); } catch (e) {} ga('heart_color', { color: d.getAttribute('aria-label') });
       if (calm) still(); else { go(1, 1200, false); sqv -= 1.6; }
     }
-    if (H) { box.hidden = false; dots.forEach(function (d) { $('img', d).src = paint(HEART3D_INK(d.dataset.ink.split(',')), 165, 106); }); var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); }); }
+    if (H) { box.hidden = false; dots.forEach(function (d) { $('img', d).src = paint(HEART3D_INK(d.dataset.ink.split(',')), 176, 113); }); var sv = 0; try { sv = +localStorage.getItem('ditto-heart') || 0; } catch (e) {} pick(dots[sv] || dots[0], true); dots.forEach(function (d) { d.addEventListener('click', function () { pick(d); }); });
+      box.addEventListener('keydown', function (e) { var m = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = dots.indexOf(document.activeElement); if (!m || i < 0) return; e.preventDefault(); var d = dots[(i + m + dots.length) % dots.length]; d.focus(); pick(d); }); }
     if (H && !calm) {
       go(1.5, 1900, true); raf = requestAnimationFrame(frame);
       new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; pry = null; raf = requestAnimationFrame(frame); } }).observe(b);

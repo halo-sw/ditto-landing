@@ -115,7 +115,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .heart canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none}
 .heart .mini{position:absolute;inset:0;width:100%;height:auto;margin:0}.heart.on3d .mini{display:none}
 .heart:focus-visible{outline:0}.heart:focus-visible .hint{outline:3px solid var(--violet);outline-offset:3px}
-.hint{position:absolute;z-index:4;left:50%;top:calc(100% + 28px);transform:translateX(-50%);padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.9);font-size:16px;font-weight:700;white-space:nowrap;color:var(--deep);pointer-events:none;overflow:hidden;transition:background .25s,color .25s}
+.hint{position:absolute;z-index:4;left:50%;top:calc(100% + 28px);transform:translateX(-50%);padding:10px 20px;border-radius:999px;font-size:16px;line-height:1.4;font-weight:500;white-space:nowrap;color:var(--body);pointer-events:none;overflow:hidden;transition:background .25s,color .25s}
+.hint.on{background:rgba(255,255,255,.9);color:var(--deep)}
 .hint.ok{background:var(--deep);color:#fff}
 .hint::before{content:"";position:absolute;inset:0;background:#E3CCFB;transform:scaleX(var(--p,0));transform-origin:0 50%}
 .hint span{position:relative}
@@ -230,12 +231,14 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:760px){.fq-c{padding:28px 16px 24px;border-radius:26px}.fq-b{display:grid;max-width:320px;margin-inline:auto}}
 .fq .note{margin-top:20px;text-wrap:balance}
 /* 하트 속 액체 색 고르기 */
-.inks{--w:60px;position:relative;z-index:4;display:flex;margin:-16px auto 24px;padding:6px;border-radius:999px;background:rgba(255,255,255,.5)}.inks[hidden]{display:none}
-.inks::before{content:"";position:absolute;left:6px;top:6px;width:var(--w);height:var(--w);border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(70,30,120,.12);transform:translateX(calc(var(--i,0)*var(--w)));transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.inks{--w:56px;--g:8px;--m:8px;position:relative;z-index:4;display:flex;gap:var(--g);margin:-24px auto 28px;padding:var(--m);border-radius:999px;background:rgba(102,74,168,.10)}.inks[hidden]{display:none}
+.inks::before{content:"";position:absolute;left:var(--m);top:var(--m);width:var(--w);height:var(--w);border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(60,30,110,.10),0 6px 14px -4px color-mix(in srgb,var(--glow,#6655D2) 45%,transparent);translate:calc(var(--i,0)*(var(--w) + var(--g))) 0;transition:translate .38s cubic-bezier(.32,.72,0,1),box-shadow .38s}
 .inks button{position:relative;display:grid;place-items:center;width:var(--w);height:var(--w);padding:0;border-radius:50%}
-.inks img{width:42px;height:auto;pointer-events:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.inks button:hover img{transform:scale(1.08)}.inks button[aria-pressed=true] img{transform:scale(1.22)}
-.inks button:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
-@media (max-width:760px){.inks{--w:52px;margin-top:-12px}.inks img{width:36px}}
+.inks button::after{content:"";position:absolute;inset:0 calc(var(--g)/-2)}
+.inks img{width:72%;height:auto;margin-top:2px;pointer-events:none;transform:scale(.84);transition:transform .38s cubic-bezier(.32,.72,0,1)}
+.inks button[aria-pressed=true] img{transform:none}.inks button:active img{transform:scale(.76);transition-duration:.12s}
+@media (hover:hover){.inks button[aria-pressed=false]:hover:not(:active) img{transform:scale(.94)}}
+.inks button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+@media (max-width:760px){.inks{--w:48px;--m:6px;margin-top:-22px}}
 @media (prefers-reduced-motion:reduce){.inks::before,.inks img{transition:none}}
-@media (min-width:761px) and (max-height:780px){.hero-t{padding-top:88px}.hero .sub{margin-top:10px}.act{margin-top:18px}.heart{width:256px;margin-bottom:98px}.inks{--w:48px;margin-bottom:12px}.inks img{width:34px}}
+@media (min-width:761px) and (max-height:780px){.hero-t{padding-top:88px}.hero .sub{margin-top:10px}.act{margin-top:18px}.heart{width:256px;margin-bottom:98px}.inks{--w:48px;--m:6px;margin-bottom:16px}}

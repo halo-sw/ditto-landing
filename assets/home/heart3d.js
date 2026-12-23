@@ -6,11 +6,11 @@
   var VS = 'attribute vec3 p,n;uniform mat3 R;uniform vec2 S;uniform vec2 V;uniform float D,tw,sd;varying vec3 N,E,O;'
     + 'void main(){vec3 q=vec3(p.xy,p.z*sd),m=vec3(n.xy,n.z*sd);float a=tw*q.y,c=cos(a),s=sin(a);mat3 T=mat3(c,0.,-s,0.,1.,0.,s,0.,c);'
     + 'q=R*(T*q)*vec3(S,S.x);N=R*(T*m)/vec3(S,S.x);E=vec3(q.xy,q.z-D);O=vec3(p.xy,p.z*sd);gl_Position=vec4(q.x*D/V.x,q.y*D/V.y,(-q.z*.3)*(D-q.z),D-q.z);}';
-  var FS = 'precision highp float;varying vec3 N,E,O;uniform float t;uniform mat3 R;uniform vec3 cA,cB,cC,cG;'
+  var FS = 'precision highp float;varying vec3 N,E,O;uniform float t;uniform mat3 R;uniform vec3 cA,cB,cC,cG,eA,eB,eC,eG;uniform float lv;'
     // 속 액체: 바탕 위에서 세 색이 천천히 흐르며 섞인다 (자리는 앱 아이콘의 fluid 그대로)
-    + 'vec3 ink(vec3 o){vec2 q=o.xy+o.z*vec2(.10,-.08);q+=.10*vec2(sin(q.y*3.1+t*.55),cos(q.x*2.7+t*.47));q+=.05*vec2(cos(q.y*5.3-t*.4+o.z*2.),sin(q.x*4.9+t*.5));'
+    + 'vec3 ink(vec3 o){float k=smoothstep(-.05,.05,lv*1.6-.8-o.y-.07*sin(o.x*3.2+t*2.4));vec3 A=mix(eA,cA,k),B=mix(eB,cB,k),C=mix(eC,cC,k),G=mix(eG,cG,k);vec2 q=o.xy+o.z*vec2(.10,-.08);q+=.10*vec2(sin(q.y*3.1+t*.55),cos(q.x*2.7+t*.47));q+=.05*vec2(cos(q.y*5.3-t*.4+o.z*2.),sin(q.x*4.9+t*.5));'
     + 'float a=length((q-vec2(-.20+.08*sin(t*.5),.34))/vec2(1.05,.80)),b=length((q-vec2(-.84,-.28+.06*cos(t*.4)))/vec2(1.05,.84)),d=length((q-vec2(.84,-.26+.06*sin(t*.45)))/vec2(1.08,.90));'
-    + 'vec3 c=cG;c=mix(c,cA,exp(-a*a*2.1)*.96);c=mix(c,cB,exp(-b*b*2.3)*.92);c=mix(c,cC,exp(-d*d*2.3)*.94);return c;}'
+    + 'vec3 c=G;c=mix(c,A,exp(-a*a*2.1)*.96);c=mix(c,B,exp(-b*b*2.3)*.92);c=mix(c,C,exp(-d*d*2.3)*.94);return c;}'
     + 'float lobe(vec3 r,vec3 z,float k){return exp((dot(r,normalize(z))-1.)*k);}'
     + 'void main(){vec3 n=normalize(N),v=normalize(-E);float nv=clamp(dot(n,v),0.,1.),f=pow(1.-nv,5.);'
     // 눈길이 겉면에서 꺾여 속을 지난다: 앞쪽과 깊은 쪽 액체를 함께 본다
@@ -35,7 +35,7 @@
       ['p', 'n'].forEach(function (k, j) { var a = g.getAttribLocation(P, k); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 3, g.SHORT, true, 12, j * 6); });
       var x = []; for (var r = 0; r < Q - 1; r++) for (var c = 0; c < A; c++) { var d = (c + 1) % A, p = r * A; x.push(p + c, p + A + c, p + d, p + d, p + A + c, p + A + d); }
       cnt = x.length; g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(x), g.STATIC_DRAW);
-      ['R', 'S', 'V', 'D', 'tw', 'sd', 't', 'cA', 'cB', 'cC', 'cG'].forEach(function (k) { U[k] = g.getUniformLocation(P, k); }); g.enable(g.DEPTH_TEST); return true;
+      ['R', 'S', 'V', 'D', 'tw', 'sd', 't', 'cA', 'cB', 'cC', 'cG', 'eA', 'eB', 'eC', 'eG', 'lv'].forEach(function (k) { U[k] = g.getUniformLocation(P, k); }); g.enable(g.DEPTH_TEST); return true;
     }
     if (!make()) return null;
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); cv.addEventListener('webglcontextrestored', make);
@@ -47,6 +47,7 @@
       // Rz * Rx * Ry (열 우선)
       g.uniformMatrix3fv(U.R, false, [e * a - f * s * b, f * a + e * s * b, -c * b, -f * c, e * c, s, e * b + f * s * a, f * b - e * s * a, c * a]);
       var pad = o.pad || 1.5; g.uniform2f(U.S, o.sx || 1, o.sy || 1); g.uniform2f(U.V, pad, pad * h / w); g.uniform1f(U.D, 4.6); g.uniform1f(U.tw, o.tw || 0); g.uniform1f(U.t, o.t || 0); g.uniform3fv(U.cA, k[0]); g.uniform3fv(U.cB, k[1]); g.uniform3fv(U.cC, k[2]); g.uniform3fv(U.cG, k[3]);
+      var f = o.from || k; g.uniform3fv(U.eA, f[0]); g.uniform3fv(U.eB, f[1]); g.uniform3fv(U.eC, f[2]); g.uniform3fv(U.eG, f[3]); g.uniform1f(U.lv, o.lv === undefined ? 1 : o.lv);      // 새 색이 아래에서 차오른다
       [1, -1].forEach(function (z) { g.uniform1f(U.sd, z); g.drawElements(g.TRIANGLES, cnt, g.UNSIGNED_SHORT, 0); });
     } };
   };
