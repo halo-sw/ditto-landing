@@ -213,7 +213,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 마무리 */
 /* 보라 판 위에 큰 로고, 글자마다 젤리가 떨어져 앉는다 */
-/* 끝맺음: 오브제는 design/objects 지침대로. 레트로 1개(영수증 프린터=방명록, 86px 이상)에 젤리 2개(놀러 온 고양이와 토끼, 40px 이상) */
+/* 끝맺음: 앱 스티커와 카메라 그림만. 레트로 1개(86px 이상)에 젤리 2개(40px 이상) */
 .end{margin-top:120px}
 .end-c{display:flex;flex-direction:column;align-items:center;padding:120px 24px 32px;text-align:center}
 .end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}

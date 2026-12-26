@@ -79,12 +79,12 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
-# Blender로 만든 디토 오브제 (design/objects 지침 v1): 젤리 J01~J16, 레트로는 이름-a 평소, 이름-b 움직인 뒤
-JELLY = ['cat', 'cherry', 'octopus', 'moon', 'rabbit', 'clover', 'medusa', 'bow', 'goldfish', 'bubble']
-# 하단 문장이 돌아가며 보여 주는 조합: 젤리 둘, 말풍선(한국어, 영어), 레트로 하나. 이미 나온 위젯만
-ENDS = [("cat", "rabbit", "또 놀러 올게", "On my way", "printer"), ("octopus", "medusa", "이 노래 들어 봐", "Hear this", "cdplayer"), ("goldfish", "clover", "여행 언제 가?", "Trip soon!", "tape"),
-        ("cherry", "bow", "이 영상 봤어?", "Watch this", "tv"), ("moon", "bubble", "오늘 기분 어때?", "You okay?", "candy"), ("cat", "medusa", "노래 같이 채우자", "Add a song", "cassette")]
-PALS = ["laptop", "copier", "tv", "pager", "printer"]   # 기능 탭마다 장면 모서리에서 작동하는 레트로
+# 오브제는 앱의 스티커 팩 원본(stickers50)과 앱 카메라 그림(design-assets/ditto-camera)만 쓴다. 빛과 각도가 같아 섞어도 한 벌로 보인다
+JELLY = ['duck', 'dolphin', 'dino', 'cactus', 'egg', 'butterfly', 'bolt', 'knot', 'saturn', 'cursor']
+# 하단 문장이 돌아가며 보여 주는 조합: 젤리 둘, 말풍선(한국어, 영어), 레트로 하나
+ENDS = [("duck", "dino", "또 놀러 올게", "On my way", "key"), ("butterfly", "knot", "이 노래 들어 봐", "Hear this", "sampler"), ("dolphin", "cactus", "여행 언제 가?", "Trip soon!", "flash"),
+        ("saturn", "bolt", "이 영상 봤어?", "Watch this", "camcorder"), ("egg", "duck", "오늘 기분 어때?", "You okay?", "flip"), ("dolphin", "butterfly", "노래 같이 채우자", "Add a song", "synth")]
+PALS = ["amp", "selfie", "folder", "flip", "ink"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 레트로
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
@@ -133,8 +133,8 @@ def page(t):
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="{v(f"/assets/home/obj/{k}.webp")}" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
-    RT = lambda k: f'<span class="ob" data-b><img src="{v(f"/assets/home/obj/{k}-a.webp")}" alt=""><img src="{v(f"/assets/home/obj/{k}-b.webp")}" alt=""></span>'
-    trail = "".join([J1("octopus"), RT("cdplayer"), J1("cherry"), J1("cat"), RT("printer"), J1("medusa"), J1("moon"), RT("tv"), J1("goldfish"), J1("rabbit"), RT("copier"), J1("clover"), J1("bow"), RT("cassette")])
+    RT = lambda k: f'<span class="ob" data-b><img src="{v(f"/assets/home/obj/{k}.webp")}" alt=""><img src="{v(f"/assets/home/obj/{k}.webp")}" alt=""></span>'
+    trail = "".join([J1("duck"), RT("flash"), J1("saturn"), J1("dino"), RT("cartridge"), J1("dolphin"), J1("bolt"), RT("flip"), J1("egg"), J1("butterfly"), RT("selfie"), J1("cactus"), J1("knot"), RT("amp")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
@@ -147,7 +147,7 @@ def page(t):
     EN_ = "-en" if t["lang"] == "en" else ""
     # 마지막 로고 글자 위에 앉는 젤리들: 이름, 가로, 바닥 높이, 크기, 기울기
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
-    PAL = lambda k: "".join(f'<img src="{v(f"/assets/home/obj/{k}-{q}.webp")}" alt="" width="480" height="480" loading="lazy">' for q in "ab")
+    PAL = lambda k: "".join(f'<img src="{v(f"/assets/home/obj/{k}.webp")}" alt="" width="480" height="480" loading="lazy">' for q in "ab")
     tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div><span class="pal p{n+1}" aria-hidden="true"><span class="ob">{PAL(PALS[n])}</span></span></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
     spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#studio", "studio")]
@@ -157,11 +157,11 @@ def page(t):
     AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
     EI = lambda k: f'<img src="{v("/assets/home/obj/" + k + ".webp")}" alt="" width="300" height="300" loading="lazy">'
     ko = t["lang"] == "ko"
-    ends = e(json.dumps([[v(f"/assets/home/obj/{a}.webp"), v(f"/assets/home/obj/{b}.webp"), m if ko else q, v(f"/assets/home/obj/{r}-a.webp"), v(f"/assets/home/obj/{r}-b.webp")] for a, b, m, q, r in ENDS], ensure_ascii=False))
+    ends = e(json.dumps([[v(f"/assets/home/obj/{a}.webp"), v(f"/assets/home/obj/{b}.webp"), m if ko else q, v(f"/assets/home/obj/{r}.webp"), v(f"/assets/home/obj/{r}.webp")] for a, b, m, q, r in ENDS], ensure_ascii=False))
     end = "<br>".join(e(x) for x in t["end_h"]).format(
-        av=f'<span class="c c-av" aria-hidden="true"><span class="jl">{EI("cat")}</span><span class="jl">{EI("rabbit")}</span></span>',
+        av=f'<span class="c c-av" aria-hidden="true"><span class="jl">{EI("duck")}</span><span class="jl">{EI("dino")}</span></span>',
         say=f'<span class="c c-say" aria-hidden="true"><span>{e(t["end_say"])}</span></span>',
-        ph=f'<span class="c c-ph" aria-hidden="true"><span class="ob">{EI("printer-a")}{EI("printer-b")}</span></span>')
+        ph=f'<span class="c c-ph" aria-hidden="true"><span class="ob">{EI("key")}{EI("key")}</span></span>')
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
