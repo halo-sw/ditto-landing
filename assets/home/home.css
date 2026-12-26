@@ -255,7 +255,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .x-isl-bar .logo{max-width:90px}.gnb.x-isl .cta.store{max-width:160px}
 .x-isl-box{translate:0 0;transition:width .36s cubic-bezier(.4,0,.2,1) .2s,height .36s cubic-bezier(.4,0,.2,1) .45s,border-radius .36s cubic-bezier(.4,0,.2,1) .45s,translate .45s cubic-bezier(.32,.72,0,1),opacity .3s,visibility 0s}
 .x-isl-box.open{transition-delay:.25s,0s,0s,0s,0s,0s}
-.at-top .x-isl-box:not(.open){translate:0 -90px;opacity:0;visibility:hidden;transition-delay:0s,0s,0s,0s,0s,.4s}
+.at-top .x-isl-box:not(.open),.in-end .x-isl-box:not(.open){translate:0 -90px;opacity:0;visibility:hidden;transition-delay:0s,0s,0s,0s,0s,.4s}
 @media (prefers-reduced-motion:reduce){.x-isl-bar .logo,.gnb.x-isl .cta.store,.mi path,.x-isl-box{transition:none}}
 
 @media (max-width:760px){.inks button::after{inset:-5px calc(var(--g)/-2)}}
@@ -274,7 +274,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 /* 디토 스튜디오 티저 */
 .tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:0 14px;border-radius:999px;background:#F2E8FF;font-size:14px;line-height:32px;font-weight:500;color:var(--deep)}.tag b{font-weight:700}
 /* 실제 스튜디오 화면(가로 1360 기준)을 흐리게 깔고, 고치는 중인 위젯만 제자리에 또렷하게 띄운다 */
-.st-c{position:relative;max-width:1040px;margin:56px auto 0;border-radius:28px;overflow:hidden;background:#F3F3F3;box-shadow:0 0 0 1px rgba(60,20,110,.08),0 40px 70px -44px rgba(60,20,110,.5);aspect-ratio:1360/850;container-type:inline-size}
+.st-c{position:relative;max-width:clamp(720px,calc((100svh - 400px)*1.6),1040px);margin:40px auto 0;border-radius:28px;overflow:hidden;background:#F3F3F3;box-shadow:0 0 0 1px rgba(60,20,110,.08),0 40px 70px -44px rgba(60,20,110,.5);aspect-ratio:1360/850;container-type:inline-size}
 .st-f{position:absolute;inset:0;container-type:inline-size}
 .st-bg{display:block;width:100%;height:100%;object-fit:cover}
 /* 방명록 v3 4x4 규격(172pt): --u = 1pt. 색은 프로필 핸들 색 */
