@@ -45,8 +45,6 @@
     var tick = false; addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; if (!open) { var n = name(); if (label.textContent !== n) label.textContent = n; } }); }, { passive: true });
     panel.inert = true;
     $$('.x-isl-more a').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
-    /* 마지막 로고가 보이면 젤리들이 떨어져 앉는다 */
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) $('.end').classList.add('on'); }, { threshold: .6 }).observe($('.end h2'));
     /* 마지막 판이 화면 위까지 올라오면 메뉴바를 숨긴다: 제목과 붙고, 받기 버튼도 이미 있다 */
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('in-end', e[0].isIntersecting); }, { rootMargin: '0px 0px -80% 0px' }).observe($('.end'));
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));
@@ -295,5 +293,42 @@
       var on = e[e.length - 1].isIntersecting; clearInterval(id); id = 0;
       if (on) { c.classList.add('on'); if (!calm.matches) id = setInterval(function () { w.dataset.c = n = (n + 1) % 5; }, 2400); }
     }, { threshold: .4 }).observe(c);
+  })();
+
+  /* 하단 문장: 젤리 둘, 말풍선, 레트로 하나가 한 조합. 차례로 바뀌고, 오브제가 저마다 작동하고, 누르면 젤리가 튄다 */
+  (function () {
+    var end = $('.end'), h = $('h2', end), S = JSON.parse(h.dataset.set), J = $$('.jl', h), say = $('.c-say', h), tx = $('span', say), ob = $('.ob', h), i = 0, id = [], seen = false, first = true;
+    var SP = 'cubic-bezier(.3,1.5,.5,1)', later = function (f, t) { id.push(setTimeout(f, t)); };
+    function squash(el, d) { el.animate([{ transform: 'none' }, { transform: 'scale(1.1,.86)' }, { transform: 'translateY(-9%) scale(.94,1.09) rotate(-3deg)' }, { transform: 'scale(1.03,.97)' }, { transform: 'none' }], { duration: d || 520, easing: 'ease-out' }); }
+    function swap(el, f, spin) {
+      el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.16,.7)', opacity: 1, offset: .45 }, { transform: 'scale(.2) rotate(' + spin + 'deg)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).onfinish = function () {
+        f(); el.animate([{ transform: 'scale(.2) rotate(' + -spin + 'deg)', opacity: 0 }, { transform: 'scale(.88,1.2)', opacity: 1, offset: .5 }, { transform: 'scale(1.1,.9)', offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'ease-out' });
+      };
+    }
+    function work() { for (var k = 0; k < 4; k++) later(function (n) { ob.classList.toggle('go', n % 2 === 0); squash(ob); }.bind(null, k), 900 + k * 800); }     // 작동, 제자리, 작동, 제자리
+    function fit(w0) { var w = say.offsetWidth; if (w0 !== w) say.animate([{ width: w0 + 'px' }, { width: w + 'px' }], { duration: 420, easing: SP }); }
+    function show(k) {
+      var s = S[i = (k + S.length) % S.length];
+      J.forEach(function (el, n) { later(function () { swap(el, function () { el.firstElementChild.src = s[n]; }, n ? 40 : -40); }, n * 110); });
+      later(function () { var w0 = say.offsetWidth; tx.textContent = s[2]; fit(w0); tx.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: SP }); }, 260);
+      later(function () { swap(ob, function () { ob.classList.remove('go'); ob.children[0].src = s[3]; ob.children[1].src = s[4]; }, 14); }, 380);
+      run(700);
+    }
+    function run(d) { later(work, d); later(function () { clear(); show(i + 1); }, d + 4600); }
+    function clear() { id.forEach(clearTimeout); id = []; }
+    function pop(e) {                                                       // 누른 자리에서 젤리가 튀어나온다
+      var R = e.currentTarget.getBoundingClientRect(), x = R.left + R.width / 2 + scrollX, y = R.top + R.height / 2 + scrollY;
+      for (var k = 0; k < 7; k++) (function (k) {
+        var im = new Image(), a = -Math.PI * (.12 + .76 * (k + Math.random() * .6) / 7), v = 110 + Math.random() * 110, z = 38 + Math.random() * 26, q = S[(i + k) % S.length][k % 2]; im.src = q; im.alt = ''; im.className = 'pj'; im.style.cssText = 'left:' + (x - z / 2) + 'px;top:' + (y - z / 2) + 'px;width:' + z + 'px'; document.body.appendChild(im);
+        var X = Math.cos(a) * v, Y = Math.sin(a) * v, r = Math.random() * 240 - 120;
+        im.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'translate(' + X * .7 + 'px,' + Y + 'px) scale(1.1) rotate(' + r * .6 + 'deg)', opacity: 1, offset: .4, easing: 'ease-in' }, { transform: 'translate(' + X * 1.3 + 'px,' + (Y + 190) + 'px) scale(.7) rotate(' + r + 'deg)', opacity: 0 }], { duration: 950 + Math.random() * 250, easing: 'cubic-bezier(.1,.7,.4,1)' }).onfinish = function () { im.remove(); };
+      })(k);
+    }
+    function play(on) { clear(); if (!on || calm) return; if (first) { first = false; run(1500); } else run(300); }
+    new IntersectionObserver(function (e) { var on = e[e.length - 1].isIntersecting; if (on) end.classList.add('on'); if (on !== seen) { seen = on; play(on && !document.hidden); } }, { threshold: .5 }).observe(h);
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); if (!calm) S.forEach(function (s) { [0, 1, 3, 4].forEach(function (n) { new Image().src = s[n]; }); }); } }, { rootMargin: '1200px 0px' }).observe(end);
+    document.addEventListener('visibilitychange', function () { play(seen && !document.hidden); });
+    J.forEach(function (el) { el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !calm) squash(el, 460); }); });
+    $$('.c', h).forEach(function (c) { c.addEventListener('click', function (e) { if (calm) return; pop(e); clear(); show(i + 1); }); });
   })();
 })();

@@ -79,7 +79,12 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
-JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
+# Blender로 만든 디토 오브제 (design/objects 지침 v1): 젤리 J01~J16, 레트로는 이름-a 평소, 이름-b 움직인 뒤
+JELLY = ['cat', 'donut', 'frog', 'clover', 'rabbit', 'cherry', 'octopus', 'moon', 'bang', 'goldfish', 'bow', 'medusa', 'dog', 'cloud', 'pin', 'bubble']
+# 하단 문장이 돌아가며 보여 주는 조합: 젤리 둘, 말풍선(한국어, 영어), 레트로 하나. 이미 나온 위젯만
+ENDS = [("cat", "rabbit", "또 놀러 올게", "On my way", "printer"), ("octopus", "medusa", "이 노래 들어 봐", "Hear this", "cdplayer"), ("frog", "goldfish", "여행 언제 가?", "Trip soon!", "tape"),
+        ("dog", "cherry", "이 영상 봤어?", "Watch this", "tv"), ("moon", "cloud", "오늘 기분 어때?", "You okay?", "candy"), ("clover", "donut", "노래 같이 채우자", "Add a song", "cassette")]
+PALS = ["laptop", "copier", "tv", "pager", "printer"]   # 기능 탭마다 장면 모서리에서 작동하는 레트로
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
@@ -126,9 +131,9 @@ def page(t):
     P = lambda k: v(f"/assets/home/ph/{k}.webp")
     HT = lambda c: f'<img class="hh1" src="{v(f"/assets/home/heart-{c}.webp")}" alt="" loading="lazy">'
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
-    J1 = lambda k: f'<img class="ts" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="">'
+    J1 = lambda k: f'<img class="ts" src="{v(f"/assets/home/obj/{k}.webp")}" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
-    trail = "".join([T1("cat"), J1("bubble-duck"), T1("cherry"), J1("ice-dolphin"), T1("leaves"), J1("jelly-saturn"), T1("cake"), J1("jelly-egg"), T1("flowers"), J1("butterfly-bonbon"), T1("camera"), J1("cola-dino")])
+    trail = "".join([T1("cat"), J1("rabbit"), T1("cherry"), J1("octopus"), T1("leaves"), J1("donut"), T1("cake"), J1("frog"), T1("flowers"), J1("clover"), T1("camera"), J1("goldfish")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
@@ -141,18 +146,21 @@ def page(t):
     EN_ = "-en" if t["lang"] == "en" else ""
     # 마지막 로고 글자 위에 앉는 젤리들: 이름, 가로, 바닥 높이, 크기, 기울기
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
-    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
+    PAL = lambda k: "".join(f'<img src="{v(f"/assets/home/obj/{k}-{q}.webp")}" alt="" width="480" height="480" loading="lazy">' for q in "ab")
+    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div><span class="pal p{n+1}" aria-hidden="true"><span class="ob">{PAL(PALS[n])}</span></span></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
     spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#studio", "studio")]
     eng = ["Ditto!", "Platter", "Features", "Studio"] if t["lang"] == "ko" else [""] * 4
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
-    EI = lambda k: f'<img src="{v("/assets/home/end/" + k + ".webp")}" alt="" loading="lazy">'   # Blender로 만든 디토 오브제
+    EI = lambda k: f'<img src="{v("/assets/home/obj/" + k + ".webp")}" alt="" width="300" height="300" loading="lazy">'
+    ko = t["lang"] == "ko"
+    ends = e(json.dumps([[v(f"/assets/home/obj/{a}.webp"), v(f"/assets/home/obj/{b}.webp"), m if ko else q, v(f"/assets/home/obj/{r}-a.webp"), v(f"/assets/home/obj/{r}-b.webp")] for a, b, m, q, r in ENDS], ensure_ascii=False))
     end = "<br>".join(e(x) for x in t["end_h"]).format(
-        av=f'<span class="c c-av" aria-hidden="true">{EI("cat")}{EI("rabbit")}</span>',
-        say=f'<span class="c c-say" aria-hidden="true">{e(t["end_say"])}</span>',
-        ph=f'<span class="c c-ph" aria-hidden="true">{EI("printer-a")}{EI("printer-b")}</span>')
+        av=f'<span class="c c-av" aria-hidden="true"><span class="jl">{EI("cat")}</span><span class="jl">{EI("rabbit")}</span></span>',
+        say=f'<span class="c c-say" aria-hidden="true"><span>{e(t["end_say"])}</span></span>',
+        ph=f'<span class="c c-ph" aria-hidden="true"><span class="ob">{EI("printer-a")}{EI("printer-b")}</span></span>')
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
@@ -200,7 +208,7 @@ def page(t):
   <div class="hero-t">{pill("home_hero")}</div>
   <template id="tr">{trail}</template>
   <div class="bits" aria-hidden="true"></div>
-  <template id="bit">{"".join(f'<img class="bit" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" width="420" height="420">' for k in JELLY)}</template>
+  <template id="bit">{"".join(f'<img class="bit" src="{v(f"/assets/home/obj/{k}.webp")}" alt="" width="300" height="300">' for k in JELLY)}</template>
 </section>
 <section class="intro" id="platter"><h1>{e(t["h1"])}</h1><p>{e(t["sub"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
@@ -208,7 +216,7 @@ def page(t):
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
   <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow%s.webp" % EN_)}"><img class="st-bg" src="{v("/assets/home/studio/screen%s.webp" % EN_)}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end"><div class="end-c">
-  <h2>{end}</h2><div class="act">{pill("home_footer")}</div><p class="end-n">{e(t["end_p"])}</p>
+  <h2 data-set="{ends}">{end}</h2><div class="act">{pill("home_footer")}</div><p class="end-n">{e(t["end_p"])}</p>
 </div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">

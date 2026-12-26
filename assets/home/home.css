@@ -158,7 +158,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes jig{0%{transform:scale(1)}25%{transform:scale(1.08,.88)}50%{transform:scale(.96,1.07)}75%{transform:scale(1.02,.98)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tb button,.tb [aria-selected=true]{animation:none;transition:none;transform:none!important}}
 .tps{display:grid;max-width:1040px;margin:48px auto 0;text-align:left}
-.tp{grid-area:1/1;display:grid;grid-template-columns:1fr 580px;gap:56px;align-items:center;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}.tp.on{visibility:visible;opacity:1;transition:opacity .35s}
+.tp{grid-area:1/1;position:relative;display:grid;grid-template-columns:1fr 580px;gap:56px;align-items:center;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}.tp.on{visibility:visible;opacity:1;transition:opacity .35s}
 .say-t h3{font-size:30px;line-height:1.35;font-weight:700;letter-spacing:-.02em;white-space:pre-line}.say-t>p{margin-top:16px;font-size:16px;line-height:1.6;color:var(--body)}
 .say-t ul{margin-top:28px;display:grid}.say-t li{padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--ink)}
 .tv{position:relative;aspect-ratio:58/47.6;border-radius:32px;overflow:hidden;container-type:inline-size;background:linear-gradient(150deg,#ECE8FD,#F9E6F6)}
@@ -198,6 +198,13 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .on .slot{animation:off .3s 2.6s both}@keyframes off{to{opacity:0}}.say-t p,.say-t li{text-wrap:pretty}
 .wall .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:1100px) and (min-width:761px){.tp{grid-template-columns:1fr 54%;gap:32px}.say-t h3{font-size:26px}}
+/* 장면 모서리에서 작동하는 레트로 오브제 */
+.say-t{grid-column:1;grid-row:1}.tv{grid-column:2;grid-row:1}.pal{grid-column:2;grid-row:1;align-self:end;justify-self:start;z-index:2;width:168px;height:168px;margin:0 0 -34px -76px;pointer-events:none}.tp.on .pal{animation:cin .7s .35s both}
+.tp.on .pal .ob{animation:jolt 2.2s 1.2s infinite}.tp.on .pal img{animation:flA 2.2s 1.2s step-end infinite}.tp.on .pal img+img{animation-name:flB}
+@keyframes flA{0%{opacity:0}50%,100%{opacity:1}}@keyframes flB{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes jolt{0%,50%,100%{transform:none}5%,55%{transform:scale(1.07,.91)}12%,62%{transform:translateY(-5%) scale(.96,1.06) rotate(-2deg)}21%,71%{transform:scale(1.02,.98)}28%,78%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pal,.pal .ob,.pal img,.jl img{animation:none!important}}
+@media (max-width:760px){.tv{grid-column:1}.say-t{grid-row:2}.pal{grid-column:1;justify-self:end;width:104px;height:104px;margin:0 -12px -22px 0}}
 @media (max-width:760px){.tb{flex-wrap:nowrap;justify-content:flex-start;margin:16px -24px -20px;padding:12px 24px 20px;overflow-x:auto;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tb button{flex:none;padding:0 16px}
   .tps{margin-top:24px}.room{--w:56cqw}.tp{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;align-content:start}.tv{order:-1;border-radius:24px}.say-t h3{font-size:24px}.say-t>p{margin-top:10px}.say-t ul{margin-top:20px}.say-t li{padding:12px 0}
   .feed,.chat{width:82cqw}.chat{padding:3cqw 3.4cqw}.chat .wg{width:19cqw;height:19cqw}.chat .rm{padding-bottom:0}.chat .you,.chat .mine{margin-top:1cqw}.gw{--u:calc(64cqw/177)}}
@@ -214,13 +221,18 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
 .c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
-.c-av{align-items:flex-end;height:1em}.c-av img{height:max(40px,1.16em);width:auto;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}.c-av img:nth-child(2){margin:0 0 0 .04em}
+.c-av{align-items:flex-end;height:1em}.jl{display:block;width:max(44px,1.24em);height:max(44px,1.24em);transform-origin:50% 100%}.jl+.jl{margin-left:-.1em}.jl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}
 /* 앱 ChatRow.swift의 내 말풍선: 꼬리 없음, 사방 둥근 20, 여백 16/10, 글자 16, #D96BEB에서 #8F5BF0 */
-.c-say{height:2.8em;padding:0 1em;border-radius:1.4em;background:linear-gradient(90deg,#D96BEB,#8F5BF0);font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%}
-.c-ph{position:relative;height:max(86px,1.62em);vertical-align:middle;margin:0 .12em 0 0}.c-ph img{height:100%;width:auto;filter:drop-shadow(0 .07em .1em rgba(70,40,90,.22))}.c-ph img+img{position:absolute;inset:0;opacity:0}
-.end.on .c-ph img{animation:prA .01s 1.7s both}.end.on .c-ph img+img{animation:prB .01s 1.7s both}@keyframes prA{to{opacity:0}}@keyframes prB{to{opacity:1}}
-.end:not(.on) .c-av img,.end:not(.on) .c-say,.end:not(.on) .c-ph{opacity:0}
-.end.on .c-av img{animation:cin .6s calc(.1s + var(--d,0s)) both}.c-av img:nth-child(2){--d:.09s}.c-av img:nth-child(3){--d:.18s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}
+.c-say{justify-content:center;white-space:nowrap;overflow:hidden;height:2.8em;padding:0 1em;border-radius:1.4em;background:linear-gradient(90deg,#D96BEB,#8F5BF0);font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%}
+.c-ph{height:max(88px,1.7em);width:max(88px,1.7em);vertical-align:middle;margin:0 .06em 0 0}
+/* 레트로 오브제: 평소(a)와 움직인 뒤(b) 두 장을 겹쳐 바꾼다. 바뀔 때마다 말랑하게 눌렸다 펴진다 */
+.ob{position:relative;display:block;width:100%;height:100%;transform-origin:50% 100%}.ob img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .07em .1em rgba(70,40,90,.22))}.ob img+img{opacity:0}.ob.go img{opacity:0}.ob.go img+img{opacity:1}
+.on .jl:nth-child(1) img{animation:bob 1.5s ease-in-out infinite}.on .jl:nth-child(2) img{animation:bob 1.5s -.75s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:scale(1.05,.94)}45%{transform:translateY(-9%) scale(.97,1.05)}60%{transform:translateY(-9%) scale(.98,1.03)}}
+.pj{position:absolute;z-index:60;height:auto;pointer-events:none;will-change:transform}
+.end.on .c{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.end:not(.on) .jl,.end:not(.on) .c-say,.end:not(.on) .c-ph{opacity:0}
+.end.on .jl{animation:cin .6s calc(.1s + var(--d,0s)) both}.jl+.jl{--d:.09s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}
 @keyframes cin{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{opacity:1;transform:none}}
 .foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#fff;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
 .foot small{font-size:13px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot a:hover{color:var(--deep)}.foot-s{display:flex;gap:20px}.foot-m,.x-isl-more{display:none}
