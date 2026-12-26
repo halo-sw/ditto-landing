@@ -82,13 +82,13 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 # 오브제는 앱의 스티커 팩 원본(stickers50)과 앱 카메라 그림(design-assets/ditto-camera)만 쓴다. 빛과 각도가 같아 섞어도 한 벌로 보인다
 # 오브제: Midjourney로 하나씩 새로 만든다. assets/home/obj/<이름>.webp 파일이 생긴 것만 페이지에 나온다 (없으면 그 자리는 비운다)
 HAVE = lambda names: [k for k in names if (ROOT / f"assets/home/obj/{k}.webp").exists()]
-JELLY = ["note", "bubble", "cat", "star", "cherry", "clover", "ribbon", "bolt"]
-RETRO = ["cdplayer", "camera", "cassette", "tv", "printer", "copier", "camcorder", "key"]
+JELLY = ["capsule", "mic", "game", "boombox", "phone", "clock"]   # 하트에서도 튀어나온다
+RETRO = ["cdp", "tv", "typewriter", "mailbox", "lamp", "booth"]
 # 하단 문장: 바뀌는 줄의 글자 셋이 뜻에 맞는 오브제로 튀어 올랐다가 다시 글자가 된다 (wabi.ai 맺음 방식)
 # 하단 문장: 앞말은 그대로, 짝이 맞는 동사와 명사만 같이 바뀐다 (듣는 노래 → 찍은 사진). 낱말 수는 언어 안에서 모두 같게
-ENDS = [("요즘 듣는 노래를", "songs you play", ("cdplayer", "cassette", "note")), ("요즘 찍은 사진을", "photos you take", ("camera", "cat", "star")), ("요즘 가는 곳을", "places you go", ("key", "clover", "cherry")),
-        ("요즘 모은 스티커를", "stickers you save", ("ribbon", "bolt", "copier")), ("요즘 보는 영상을", "videos you watch", ("tv", "camcorder", "bubble"))]
-PALS = ["cassette", "copier", "tv", "bubble", "printer"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 것
+ENDS = [("요즘 듣는 노래를", "songs you play", ("cdp", "boombox", "mic")), ("요즘 찍은 사진을", "photos you take", ("booth", "phone", "lamp")), ("요즘 가는 곳을", "places you go", ("clock", "mailbox", "typewriter")),
+        ("요즘 모은 스티커를", "stickers you save", ("capsule", "game", "lamp")), ("요즘 보는 영상을", "videos you watch", ("tv", "phone", "booth"))]
+PALS = ["boombox", "capsule", "tv", "phone", "typewriter"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 것
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
