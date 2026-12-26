@@ -80,12 +80,15 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 # 오브제는 앱의 스티커 팩 원본(stickers50)과 앱 카메라 그림(design-assets/ditto-camera)만 쓴다. 빛과 각도가 같아 섞어도 한 벌로 보인다
-JELLY = ['duck', 'dolphin', 'dino', 'cactus', 'egg', 'butterfly', 'bolt', 'knot', 'saturn', 'cursor']
+# 오브제: Midjourney로 하나씩 새로 만든다. assets/home/obj/<이름>.webp 파일이 생긴 것만 페이지에 나온다 (없으면 그 자리는 비운다)
+HAVE = lambda names: [k for k in names if (ROOT / f"assets/home/obj/{k}.webp").exists()]
+JELLY = ["heart", "bubble", "cat", "star", "cherry", "clover", "ribbon", "bolt"]
+RETRO = ["cdplayer", "camera", "cassette", "tv", "printer", "copier", "camcorder"]
 # 하단 문장: 바뀌는 줄의 글자 셋이 뜻에 맞는 오브제로 튀어 올랐다가 다시 글자가 된다 (wabi.ai 맺음 방식)
 # 하단 문장: 앞말은 그대로, 짝이 맞는 동사와 명사만 같이 바뀐다 (듣는 노래 → 찍은 사진). 낱말 수는 언어 안에서 모두 같게
-ENDS = [("요즘 듣는 노래를", "songs you play", ("amp", "sampler", "synth")), ("요즘 찍은 사진을", "photos you take", ("flash", "selfie", "folder")), ("요즘 가는 곳을", "places you go", ("key", "dolphin", "cactus")),
-        ("요즘 모은 스티커를", "stickers you save", ("egg", "duck", "butterfly")), ("요즘 보는 영상을", "videos you watch", ("camcorder", "cartridge", "saturn"))]
-PALS = ["amp", "selfie", "folder", "flip", "ink"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 레트로
+ENDS = [("요즘 듣는 노래를", "songs you play", ("cdplayer", "cassette", "heart")), ("요즘 찍은 사진을", "photos you take", ("camera", "cat", "star")), ("요즘 가는 곳을", "places you go", ("key", "clover", "cherry")),
+        ("요즘 모은 스티커를", "stickers you save", ("ribbon", "bolt", "copier")), ("요즘 보는 영상을", "videos you watch", ("tv", "camcorder", "bubble"))]
+PALS = ["cassette", "copier", "tv", "bubble", "printer"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 것
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
@@ -137,7 +140,8 @@ def page(t):
     J1 = lambda k: f'<img class="ts" src="{v(f"/assets/home/obj/{k}.webp")}" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
     RT = lambda k: f'<span class="ob" data-b><img src="{v(f"/assets/home/obj/{k}.webp")}" alt=""><img src="{v(f"/assets/home/obj/{k}.webp")}" alt=""></span>'
-    trail = "".join([J1("duck"), RT("flash"), J1("saturn"), J1("dino"), RT("cartridge"), J1("dolphin"), J1("bolt"), RT("flip"), J1("egg"), J1("butterfly"), RT("selfie"), J1("cactus"), J1("knot"), RT("amp")])
+    a, b = HAVE(JELLY), HAVE(RETRO)   # 젤리 둘에 레트로 하나씩 섞는다
+    trail = "".join("".join(J1(q) for q in a[n * 2:n * 2 + 2]) + "".join(RT(q) for q in b[n:n + 1]) for n in range(max(len(b), (len(a) + 1) // 2)))
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
@@ -155,7 +159,8 @@ def page(t):
     # 마지막 로고 글자 위에 앉는 젤리들: 이름, 가로, 바닥 높이, 크기, 기울기
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
     PAL = lambda k: "".join(f'<img src="{v(f"/assets/home/obj/{k}.webp")}" alt="" width="480" height="480" loading="lazy">' for q in "ab")
-    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div><span class="pal p{n+1}" aria-hidden="true"><span class="ob">{PAL(PALS[n])}</span></span></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
+    PL = lambda n: f'<span class="pal p{n+1}" aria-hidden="true"><span class="ob">{PAL(PALS[n])}</span></span>' if HAVE([PALS[n]]) else ""
+    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div>{PL(n)}</div>' for n, (_, h, d, li) in enumerate(t["tour"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
     spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#studio", "studio")]
     eng = ["Ditto!", "Platter", "Features", "Studio"] if t["lang"] == "ko" else [""] * 4
@@ -163,7 +168,7 @@ def page(t):
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
     ko = t["lang"] == "ko"
-    ends = e(json.dumps([[a if ko else b, [v(f"/assets/home/obj/{k}.webp") for k in o]] for a, b, o in ENDS], ensure_ascii=False))
+    ends = e(json.dumps([[a if ko else b, [v(f"/assets/home/obj/{k}.webp") for k in HAVE(o)]] for a, b, o in ENDS], ensure_ascii=False))
     xl = f'<span class="ln x" aria-hidden="true">{e(ENDS[0][0 if ko else 1])}</span>'; fx = f'<span class="ln" aria-hidden="true">{e(t["end_h"])}</span>'
     end = xl + fx if ko else fx + xl
     end_l = e(f'{", ".join(a for a, *_ in ENDS)} {t["end_h"]}' if ko else f'{t["end_h"]} {", ".join(b for _, b, _ in ENDS)}')
@@ -214,7 +219,7 @@ def page(t):
   <div class="hero-t">{pill("home_hero")}<p>{e(t["tag"])}</p></div>
   <template id="tr">{trail}</template>
   <div class="bits" aria-hidden="true"></div>
-  <template id="bit">{"".join(f'<img class="bit" src="{v(f"/assets/home/obj/{k}.webp")}" alt="" width="300" height="300">' for k in JELLY)}</template>
+  <template id="bit">{"".join(f'<img class="bit" src="{v(f"/assets/home/obj/{k}.webp")}" alt="" width="300" height="300">' for k in HAVE(JELLY))}</template>
 </section>
 <section class="intro" id="platter"><h1>{e(t["h1"])}</h1><p>{e(t["sub"])}</p><ul class="grid" role="list">{core}</ul></section>
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
