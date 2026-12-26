@@ -31,7 +31,7 @@ KO = dict(
           ("친구 소식", "친구가 올린 위젯을\n하나씩 봐요", "친구가 새 위젯을 올리면 친구 탭에 떠요. 마음에 들면 그 자리에서 답해요.", ["댓글과 리액션을 바로 남겨요", "이름을 누르면 친구 플래터로 놀러 가요", "친구는 15명까지, 가까운 사람만 모여요"]),
           ("그룹 대화", "이야기하다가\n위젯도 보내요", "친한 친구끼리 방을 만들어 이야기해요. 내 플래터의 위젯도 바로 보낼 수 있어요.", ["사진, 영상, 스티커를 함께 보내요", "메시지마다 답장과 리액션을 남겨요", "대화는 30일이 지나면 지워져요"]),
           ("방명록", "놀러 간 김에\n한마디 남겨요", "친구 플래터에 들렀다면 방명록에 한마디 남겨 보세요.", ["친구끼리만 글을 남길 수 있어요", "새 글이 오면 바로 알려 드려요", "주인이 답글을 달 수 있어요"])],
-    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="떡볶이 원정대", m1="어제 그 고양이 찍었어?", m2="응 이거 봐", m3="헐 귀여워 디토할래", gbk="방명록", g4="다음엔 나도 데려가 줘", gbn="새 글 3", gbo="지난 안부", g1="너 사진 진짜 잘 찍는다", g2="토요일에 필름 찾으러 갈래?", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!\n주말에 또 놀러 올게", now="방금"),
+    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="주말 필름 모임", m1="어제 그 고양이 찍었어?", m2="응 이거 봐", m3="좋다, 이거 디토할게", gbk="방명록", g4="다음엔 나도 데려가 줘", gbn="새 글 3", gbo="지난 안부", g1="너 사진 진짜 잘 찍는다", g2="토요일에 필름 찾으러 갈래?", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!\n주말에 또 놀러 올게", now="방금"),
     fq_who="도윤", fq_add="친구 신청", wx=dict(cup="아침은 크루아상"),
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
     st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 편집 화면에서 하린이 글을 남긴 방명록 위젯의 색을 바꾸고 있어요",
@@ -58,7 +58,7 @@ EN = dict(
           ("Friends’ news", "See what friends add,\none widget at a time", "New widgets show up in the Friends tab, and you can answer right there.", ["Leave a comment or a reaction", "Tap a name to visit their Platter", "Up to 15 friends, so it stays close"]),
           ("Group chat", "Send a widget\nmid-conversation", "Make a room with close friends and talk. You can send widgets from your Platter too.", ["Share photos, videos, and stickers", "Reply or react to any message", "Chats are deleted after 30 days"]),
           ("Guestbook", "Leave a note\nwhile you’re there", "Dropped by a friend’s Platter? Say hello in the guestbook.", ["Only friends can write in it", "We’ll tell you when a new note arrives", "The owner can write back"])],
-    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Snack squad", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", g4="Take me along next time", gbn="3 new", gbo="Earlier", g1="Your photos are so good", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!\nBack again this weekend", now="Just now"),
+    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Weekend film club", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", g4="Take me along next time", gbn="3 new", gbo="Earlier", g1="Your photos are so good", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!\nBack again this weekend", now="Just now"),
     fq_who="Doyun", fq_add="Add friend", wx=dict(cup="Croissant first"),
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
     st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: trying colors on a guestbook widget with a note from Harin",
@@ -80,10 +80,10 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 # Blender로 만든 디토 오브제 (design/objects 지침 v1): 젤리 J01~J16, 레트로는 이름-a 평소, 이름-b 움직인 뒤
-JELLY = ['cat', 'donut', 'frog', 'clover', 'rabbit', 'cherry', 'octopus', 'moon', 'bang', 'goldfish', 'bow', 'medusa', 'dog', 'cloud', 'pin', 'bubble']
+JELLY = ['cat', 'cherry', 'octopus', 'moon', 'rabbit', 'clover', 'medusa', 'bow', 'goldfish', 'bubble']
 # 하단 문장이 돌아가며 보여 주는 조합: 젤리 둘, 말풍선(한국어, 영어), 레트로 하나. 이미 나온 위젯만
-ENDS = [("cat", "rabbit", "또 놀러 올게", "On my way", "printer"), ("octopus", "medusa", "이 노래 들어 봐", "Hear this", "cdplayer"), ("frog", "goldfish", "여행 언제 가?", "Trip soon!", "tape"),
-        ("dog", "cherry", "이 영상 봤어?", "Watch this", "tv"), ("moon", "cloud", "오늘 기분 어때?", "You okay?", "candy"), ("clover", "donut", "노래 같이 채우자", "Add a song", "cassette")]
+ENDS = [("cat", "rabbit", "또 놀러 올게", "On my way", "printer"), ("octopus", "medusa", "이 노래 들어 봐", "Hear this", "cdplayer"), ("goldfish", "clover", "여행 언제 가?", "Trip soon!", "tape"),
+        ("cherry", "bow", "이 영상 봤어?", "Watch this", "tv"), ("moon", "bubble", "오늘 기분 어때?", "You okay?", "candy"), ("cat", "medusa", "노래 같이 채우자", "Add a song", "cassette")]
 PALS = ["laptop", "copier", "tv", "pager", "printer"]   # 기능 탭마다 장면 모서리에서 작동하는 레트로
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
@@ -134,7 +134,7 @@ def page(t):
     J1 = lambda k: f'<img class="ts" src="{v(f"/assets/home/obj/{k}.webp")}" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
     RT = lambda k: f'<span class="ob" data-b><img src="{v(f"/assets/home/obj/{k}-a.webp")}" alt=""><img src="{v(f"/assets/home/obj/{k}-b.webp")}" alt=""></span>'
-    trail = "".join([J1("rabbit"), RT("cdplayer"), J1("frog"), J1("octopus"), RT("printer"), J1("goldfish"), J1("cat"), RT("tv"), J1("clover"), J1("donut"), RT("copier"), J1("medusa"), J1("cherry"), RT("candy"), J1("dog")])
+    trail = "".join([J1("octopus"), RT("cdplayer"), J1("cherry"), J1("cat"), RT("printer"), J1("medusa"), J1("moon"), RT("tv"), J1("goldfish"), J1("rabbit"), RT("copier"), J1("clover"), J1("bow"), RT("cassette")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
