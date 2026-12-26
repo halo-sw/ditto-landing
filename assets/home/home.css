@@ -183,15 +183,28 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes prs{0%,100%{transform:none}15%,80%{transform:scale(.95)}}@keyframes rg{0%{opacity:0;transform:scale(.5)}20%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 @keyframes hh{0%{opacity:0;transform:translateY(8cqw) scale(.4)}35%{opacity:1}72%{opacity:1;transform:translateY(-2cqw)}84%{opacity:1;transform:translateY(-2cqw) scale(1.18)}100%{opacity:0;transform:translate(22cqw,-2cqw) scale(.5)}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
-.feed,.chat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66cqw;padding:3.4cqw;border-radius:5cqw;background:#fff;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:max(11px,2.6cqw);line-height:1.45}
+.feed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66cqw;padding:3.4cqw;border-radius:5cqw;background:#fff;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:max(11px,2.6cqw);line-height:1.45}
 .feed .who{display:flex;align-items:center;gap:2cqw;line-height:1.3}.who b,.who span{display:block}.who span{font-size:.86em;color:var(--mute)}.feed .up{margin:1.6cqw 0}
 .wall{position:relative;height:34cqw;border-radius:4cqw;overflow:hidden;display:grid;place-items:center}.wall .wg{position:relative;width:27cqw;height:27cqw}.rc{position:absolute;right:2cqw;bottom:2cqw;padding:.8cqw 2cqw;border-radius:99px;background:#fff;font-weight:700}
 .cm{display:flex;align-items:center;gap:1.6cqw;padding-top:1.8cqw;white-space:nowrap}.cm .av{width:5cqw;height:5cqw}
 .on .rc{animation:pop .45s 1.1s cubic-bezier(.3,1.6,.5,1) both}.on .c1{animation:up .45s 2s both}.on .c2{animation:up .45s 3.3s both}
-.rm{font-weight:700;padding-bottom:2cqw}.chat p{display:flex}.chat .you{align-items:flex-end;gap:1.6cqw;margin-top:1.6cqw}.chat .mine{justify-content:flex-end;margin-top:1.6cqw}
-/* 말풍선은 앱 ChatRow.swift 값: 글자 16, 여백 16/10, 둥근 20, 묶음 간격 안쪽 8, 이름 11 */
-.chat .bb{padding:.625em 1em;border-radius:1.25em;line-height:1.55;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.chat .mine .bb{background:linear-gradient(90deg,#D96BEB,#8F5BF0);color:#fff;box-shadow:none}.chat .you>span{display:grid;justify-items:start;gap:.3em}.chat .you small{padding-left:.25em;font-size:max(9px,.6875em);line-height:1.3;font-weight:500;color:#77717E}.chat .wg{width:27cqw;height:27cqw}
-.on .m1{animation:up .4s .4s both}.on .m2{animation:up .4s 1.5s both}.on .m3{animation:pop .5s 2.3s cubic-bezier(.3,1.4,.5,1) both}.on .m4{animation:up .4s 3.8s both}
+/* 그룹 대화: 앱 채팅방 그대로. --c = 앱 화면 1pt (폭 390). 말풍선은 ChatRow.swift 값: 글자 16, 여백 16/10, 둥근 20, 이름 11. 새 말은 아래에서 올라오며 앞 대화를 민다 */
+.chat{--c:calc(54cqw/390);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(390*var(--c));height:76cqw;display:flex;flex-direction:column;border-radius:calc(32*var(--c));overflow:hidden;background:#F2F2F3;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:calc(16*var(--c));line-height:1.4;color:#241C2B}
+.chat svg{flex:none;width:calc(24*var(--c));height:calc(24*var(--c))}.chat p{display:flex;margin:0}
+.ch-t{display:flex;align-items:center;gap:calc(10*var(--c));padding:calc(16*var(--c)) calc(16*var(--c)) calc(12*var(--c)) calc(12*var(--c));line-height:1.25}.ch-t b,.ch-t small{display:block}.ch-t b{font-size:calc(16*var(--c))}.ch-t small{font-size:calc(12*var(--c));color:#77717E}
+.ch-r{display:grid;place-items:center;width:calc(36*var(--c));height:calc(36*var(--c));border-radius:calc(10*var(--c));background:#E2D9FB;font-size:calc(19*var(--c))}.ch-t em{margin-left:auto;padding:calc(8*var(--c)) calc(12*var(--c));border-radius:99px;background:#EFE3FD;color:var(--deep);font-size:calc(13*var(--c));font-style:normal;font-weight:600;white-space:nowrap}
+.ch-m{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 calc(16*var(--c)) calc(10*var(--c));overflow:hidden}
+.day{justify-content:center;flex:none}.day span{padding:calc(4*var(--c)) calc(12*var(--c));border-radius:99px;background:#E4E3E7;color:#77717E;font-size:calc(12*var(--c))}
+.chat .you,.chat .mine{flex:none;align-items:flex-end;gap:calc(8*var(--c));padding-top:calc(12*var(--c))}.chat .mine{justify-content:flex-end;gap:calc(6*var(--c))}.chat .you>span{display:grid;justify-items:start;gap:calc(4*var(--c))}.chat .you small{padding-left:calc(4*var(--c));font-size:calc(12*var(--c));font-weight:500;color:#77717E}
+.chat .av{width:calc(34*var(--c));height:calc(34*var(--c));border-radius:50%;object-fit:cover;flex:none}.chat time{font-size:calc(11*var(--c));color:#8E8895;white-space:nowrap;padding-bottom:calc(2*var(--c))}.chat .you time{margin-left:calc(-2*var(--c))}
+.chat .bb{padding:calc(10*var(--c)) calc(16*var(--c));border-radius:calc(20*var(--c));background:#fff;white-space:nowrap}.chat .mine .bb{background:linear-gradient(90deg,#D96BEB,#8F5BF0);color:#fff}
+.ch-w{position:relative;display:block;margin-bottom:calc(16*var(--c))}.chat .wg{display:block;width:calc(158*var(--c));height:calc(158*var(--c))}.chat .mine:has(.ch-w){padding-top:calc(6*var(--c))}
+.ch-e{position:absolute;right:0;bottom:calc(-18*var(--c));padding:calc(4*var(--c)) calc(10*var(--c));border-radius:99px;background:#fff;box-shadow:0 1px 4px rgba(40,20,60,.12);font-size:calc(13*var(--c));font-weight:600;line-height:1.3}
+.ch-c{display:flex;align-items:center;gap:calc(12*var(--c));margin:0 calc(12*var(--c)) calc(14*var(--c));padding:calc(6*var(--c)) calc(14*var(--c)) calc(6*var(--c)) calc(6*var(--c));border-radius:99px;background:#E4E1EA;color:#4A4352}.ch-c .pl{flex:1;color:#8E8895;font-size:calc(15*var(--c))}
+.cam{display:grid;place-items:center;width:calc(38*var(--c));height:calc(38*var(--c));border-radius:50%;background:linear-gradient(180deg,#B566F6,#8F3FE6);color:#fff}.cam svg{width:calc(21*var(--c));height:calc(21*var(--c))}
+.gr{display:grid;flex:none;grid-template-rows:1fr}.gr>*{min-height:0;overflow:hidden}.gr.m3>*{overflow:clip;overflow-clip-margin:4px}
+.on .gr{animation:grow .42s var(--at) cubic-bezier(.25,.9,.3,1) both}.on .m2{--at:.9s}.on .m3{--at:1.7s}.on .m4{--at:4s}.on .ch-e{animation:pop .45s 3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{0%{grid-template-rows:0fr;opacity:0;transform:translateY(calc(14*var(--c)))}60%{opacity:1}100%{grid-template-rows:1fr;opacity:1;transform:none}}
 .t3{background:linear-gradient(150deg,#E3E9FD,#EDE4FC)}.t4{background:linear-gradient(150deg,#FBE8F3,#F0E4FC)}.t5{background:linear-gradient(150deg,#E4EEFC,#E9E2FB)}
 .on .slot{animation:off .3s 2.6s both}@keyframes off{to{opacity:0}}.say-t p,.say-t li{text-wrap:pretty}
 .wall .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -205,7 +218,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:760px){.tv{grid-column:1}.say-t{grid-row:2}.pal{grid-column:1;justify-self:end;width:104px;height:104px;margin:0 -12px -22px 0}}
 @media (max-width:760px){.tb{flex-wrap:nowrap;justify-content:flex-start;margin:16px -24px -20px;padding:12px 24px 20px;overflow-x:auto;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tb button{flex:none;padding:0 16px}
   .tps{margin-top:24px}.room{--w:56cqw}.tp{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;align-content:start}.tv{order:-1;border-radius:24px}.say-t h3{font-size:24px}.say-t>p{margin-top:10px}.say-t ul{margin-top:20px}.say-t li{padding:12px 0}
-  .feed,.chat{width:82cqw}.chat{padding:3cqw 3.4cqw}.chat .wg{width:19cqw;height:19cqw}.chat .rm{padding-bottom:0}.chat .you,.chat .mine{margin-top:1cqw}.gw{--u:calc(64cqw/177)}}
+  .feed{width:82cqw}.chat{--c:calc(80cqw/390)}.chat .wg{width:calc(128*var(--c));height:calc(128*var(--c))}.tp:has(.chat) .pal{display:none}.gw{--u:calc(64cqw/177)}}
 
 /* 안심 */
 
