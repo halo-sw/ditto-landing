@@ -45,6 +45,8 @@
     var tick = false; addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; if (!open) { var n = name(); if (label.textContent !== n) label.textContent = n; } }); }, { passive: true });
     panel.inert = true;
     $$('.x-isl-more a').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
+    /* 마지막 로고가 보이면 젤리들이 떨어져 앉는다 */
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) $('.end').classList.add('on'); }, { threshold: .35 }).observe($('.end-m'));
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));
   })();
 

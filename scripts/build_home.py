@@ -31,12 +31,12 @@ KO = dict(
           ("친구 소식", "친구가 올린 위젯을\n하나씩 봐요", "친구가 새 위젯을 올리면 친구 탭에 떠요. 마음에 들면 그 자리에서 답해요.", ["댓글과 리액션을 바로 남겨요", "이름을 누르면 친구 플래터로 놀러 가요", "친구는 15명까지, 가까운 사람만 모여요"]),
           ("그룹 대화", "이야기하다가\n위젯도 보내요", "친한 친구끼리 방을 만들어 이야기해요. 내 플래터의 위젯도 바로 보낼 수 있어요.", ["사진, 영상, 스티커를 함께 보내요", "메시지마다 답장과 리액션을 남겨요", "대화는 30일이 지나면 지워져요"]),
           ("방명록", "놀러 간 김에\n한마디 남겨요", "친구 플래터에 들렀다면 방명록에 인사를 남겨 보세요. 안부를 묻기 딱 좋은 자리예요.", ["친구끼리만 글을 남길 수 있어요", "새 글이 오면 바로 알려 드려요", "주인이 답글을 달 수 있어요"])],
-    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gbk="방명록", gbn="새 글 3", gbo="지난 안부", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!\n주말에 또 놀러 올게", now="방금"),
+    tx=dict(nari="유나의 플래터", me="내 플래터", taeyul="도윤", ago="18분 전", up="스티커 보드 위젯을 올렸어요", bom="서아", c1="고래 스티커 너무 귀엽다", gyeol="민재", c2="나도 필름 붙일래", room="동네 산책 모임", m1="어제 만난 고양이 찍었어?", m2="창가에 있던 거 보낼게", m3="이거 느낌 좋다! 디토할래", gbk="방명록", g4="다음엔 나도 데려가 줘", gbn="새 글 3", gbo="지난 안부", g1="사진 고르는 눈이 점점 좋아져", g2="토요일에 필름 같이 찾으러 가자", yeoul="채린", g3="새 스티커 뭐야, 나도 줘!\n주말에 또 놀러 올게", now="방금"),
     fq_who="도윤", fq_add="친구 신청", wx=dict(cup="아침은 크루아상"),
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
-    st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 흐린 편집 화면 위에 하린이 글을 남긴 방명록 위젯이 놓여 있어요",
+    st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 편집 화면에서 하린이 글을 남긴 방명록 위젯의 색을 바꾸고 있어요",
     st_w=("방명록", "새 글 3", "하린", "방금", "플래터 너무 귀여워\n이번 주에 꼭 보자🥰"),
-    end_h="생각나는 친구가 있다면\n오늘 디토해요",
+    end_h="생각나는 친구가 있다면\n오늘 디토해요", end_p="무료로 받아요. iOS 18 이상 iPhone에서 쓸 수 있어요.", qr="휴대폰 카메라로 찍으면\n바로 받을 수 있어요",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
     yuna="유나", hop="하트 색 바꾸기", inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
@@ -58,12 +58,12 @@ EN = dict(
           ("Friends’ news", "See what friends add,\none widget at a time", "New widgets show up in the Friends tab, and you can answer right there.", ["Leave a comment or a reaction", "Tap a name to visit their Platter", "Up to 15 friends, so it stays close"]),
           ("Group chat", "Send a widget\nmid-conversation", "Make a room with close friends and talk. You can send widgets from your Platter too.", ["Share photos, videos, and stickers", "Reply or react to any message", "Chats are deleted after 30 days"]),
           ("Guestbook", "Leave a note\nwhile you’re there", "Dropped by a friend’s Platter? Say hello in the guestbook.", ["Only friends can write in it", "We’ll tell you when a new note arrives", "The owner can write back"])],
-    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", gbn="3 new", gbo="Earlier", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!\nBack again this weekend", now="Just now"),
+    tx=dict(nari="Yuna’s Platter", me="My Platter", taeyul="Doyun", ago="18 min ago", up="Added a sticker board", bom="Seoa", c1="That whale sticker is so cute", gyeol="Minjae", c2="I want the film one too", room="Walking crew", m1="Did you get that cat yesterday?", m2="Sending the window one", m3="Love this! I’m Dittoing it", gbk="Guestbook", g4="Take me along next time", gbn="3 new", gbo="Earlier", g1="Your photos keep getting better", g2="Let’s pick up the film on Saturday", yeoul="Chaerin", g3="New stickers? I want some!\nBack again this weekend", now="Just now"),
     fq_who="Doyun", fq_add="Add friend", wx=dict(cup="Croissant first"),
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
-    st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: a guestbook widget with a note from Harin on top of the blurred editor",
+    st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: trying colors on a guestbook widget with a note from Harin",
     st_w=("Guestbook", "3 new", "Harin", "now", "Love your Platter!\nSee you soon 🥰"),
-    end_h="Thinking of a friend?\nDitto them today",
+    end_h="Thinking of a friend?\nDitto them today", end_p="Free to download. For iPhone with iOS 18 or later. The app is in Korean.", qr="Scan with your phone\nto get the app",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
@@ -80,7 +80,7 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 
 # 디토되면 튀어나오는 앱의 젤리 스티커 팩
 JELLY = ['bubble-duck', 'cola-dino', 'ice-dolphin', 'jelly-egg', 'butterfly-bonbon', 'jelly-cactus', 'citrus-bolt', 'jelly-saturn', 'grape-knot', 'ice-cursor']
-MENU = "/assets/home/menu/%s.webp?v=10"
+MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]
 INKS = [("#AA4AF4", "#6655D2", "#FA97E2", "#EBD5FC"), ("#FA97E2", "#FF2CBF", "#FF5488", "#FEE8F9"), ("#FF925D", "#F9F871", "#FA97E2", "#FFE7DB"),
         ("#07E7B4", "#F9F871", "#39B9CC", "#C8FAEE"), ("#48B5F4", "#27E5F2", "#398FE8", "#D7EFFD")]
@@ -136,11 +136,13 @@ def page(t):
               f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption><div class="a dw">{im("", P("r-croissant"))}<b>🥐 {w["cup"]}</b>{HT("purple")}</div><span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span><div class="b dw">{im("", P("r-croissant"))}<span class="fr">{A("nari")}{e(t["yuna"])}</span>{HT("purple")}</div></figure></div>',
               f'<div class="feed"><div class="who">{A("taeyul")}<p><b>{x["taeyul"]}</b><span>{x["ago"]}</span></p></div><p class="up">{x["up"]}</p><div class="wall">{im("full", v("/assets/home/wid/bg-washed-denim.webp"))}{im("wg", TI("board"))}<span class="rc">💜 3</span></div><p class="cm c1">{A("bom")}<b>{x["bom"]}</b>{x["c1"]}</p><p class="cm c2">{A("gyeol")}<b>{x["gyeol"]}</b>{x["c2"]}</p></div>',
               f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span>{x["m1"]}</span></p><p class="mine m2"><span>{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span>{x["m3"]}</span></p></div>',
-              # 방명록 v3 6x6 (Figma 463:293): 최근 글 하나와 지난 안부 두 줄
-              f'<div class="sg gw"><p class="sg-h"><b>{x["gbk"]}</b><i>{x["gbn"]}</i></p><p class="sg-p">{A("yeoul")}<span><b>{x["yeoul"]}</b>{x["now"]}</span></p><p class="sg-b">{x["g3"]}</p><p class="sg-l">{x["gbo"]}</p>' + "".join(f'<p class="sg-r {c}">{A(k)}<span><b>{x[k]}</b>{x[g]}</span></p>' for k, g, c in (("taeyul", "g2", "o2"), ("bom", "g1", "o1"))) + '</div>']
-    CHK = f'<svg {LINE % 2.4}><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+              # 방명록 v3 6x6 (Figma 463:293): 지난 안부가 먼저 있고, 새 글이 맨 위에 도착하면서 아래로 밀린다
+              f'<div class="sg gw"><p class="sg-h"><b>{x["gbk"]}</b><i>{x["gbn"]}</i></p><div class="gn"><div><p class="sg-p">{A("yeoul")}<span><b>{x["yeoul"]}</b>{x["now"]}</span></p><p class="sg-b">{x["g3"]}</p></div></div><p class="sg-l">{x["gbo"]}</p>' + "".join(f'<p class="sg-r {c}">{A(k)}<span><b>{x[k]}</b>{x[g]}</span></p>' for k, g, c in (("taeyul", "g2", "o1"), ("bom", "g1", "o2"), ("gyeol", "g4", "o3"))) + '</div>']
+    EN_ = "-en" if t["lang"] == "en" else ""
+    # 마지막 로고 글자 위에 앉는 젤리들: 이름, 가로, 바닥 높이, 크기, 기울기
+    SIT = [("bubble-duck", 13, 32, 11, -6), ("jelly-egg", 45, 18.5, 9, 5), ("cola-dino", 65, 33, 11, 4), ("ice-dolphin", 88, 21, 10, 8)]
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
-    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{CHK}{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
+    tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
     spots = [("#main", "ditto"), ("#platter", "platter"), ("#screens", "screens"), ("#studio", "studio")]
     eng = ["Ditto!", "Platter", "Features", "Studio"] if t["lang"] == "ko" else [""] * 4
@@ -179,7 +181,7 @@ def page(t):
     <button type="button" class="x-isl-t" id="xIslT" aria-expanded="false" aria-controls="xIslP"><svg class="mi" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12"/><path d="M4 13h12"/></svg><span id="xIslL">{e(t["js"]["menu"])}</span></button>
     <a class="cta store" href="{e(STORE % "home_header")}" aria-label="{e(t["store"])}">{e(t["cta"])}</a></div>
   <nav class="x-isl-p tabs-nav" id="xIslP" aria-label="{e(t["js"]["menu"])}"><ul id="tabs">{menu}</ul><p class="x-isl-more">{links}</p>
-    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=10"><img src="/assets/home/menu/ditto.webp?v=10" alt="" width="480" height="680"></picture></div></nav>
+    <div class="x-isl-pic" aria-hidden="true"><picture><source media="(max-width: 480px)" srcset="/assets/home/menu/ditto-narrow.webp?v=11"><img src="/assets/home/menu/ditto.webp?v=11" alt="" width="480" height="680"></picture></div></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -199,8 +201,12 @@ def page(t):
 <section class="sec tour" id="screens"><h2>{e(t["tour_h"])}</h2><p class="lead">{e(t["tour_p"])}</p>
   <div class="tb" role="tablist" aria-label="{e(t["menu"][2])}">{tabs}</div><div class="tps">{tour}</div></section>
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
-  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow.webp")}"><img class="st-bg" src="{v("/assets/home/studio/screen.webp")}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
-<section class="end">{HEART}<h2>{e(t["end_h"])}</h2><div class="act">{pill("home_footer")}</div></section>
+  <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow%s.webp" % EN_)}"><img class="st-bg" src="{v("/assets/home/studio/screen%s.webp" % EN_)}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
+<section class="end"><div class="end-c">
+  <div class="end-t"><h2>{e(t["end_h"])}</h2><p>{e(t["end_p"])}</p><div class="act">{pill("home_footer")}</div></div>
+  <figure class="qr"><img src="/assets/home/qr-appstore.svg" alt="" width="116" height="116"><figcaption>{e(t["qr"])}</figcaption></figure>
+  <div class="end-m" aria-hidden="true"><i></i>{"".join(f'<img class="ej" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" loading="lazy" style="--x:{a}%;--y:{b}%;--z:{z}%;--r:{r}deg;--d:{n*.12:.2f}s">' for n, (k, a, b, z, r) in enumerate(SIT))}</div>
+</div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">
   <p class="foot-m">{links}</p>
