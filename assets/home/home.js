@@ -50,39 +50,50 @@
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));
   })();
 
-  /* 첫 화면: 마우스가 지나간 자리에 위젯과 스티커가 떠올랐다 사라진다. 손을 대지 않으면 양옆에서 천천히 저절로. 글과 로고 위로는 나오지 않는다 */
+  /* 첫 화면: 마우스가 지나간 자리에 디토 오브제가 말랑하게 튀어나온다. 한 번에 셋까지(젤리 둘, 레트로 하나), 레트로는 나와서 작동한다.
+     가만히 두면 하트 둘레에서 천천히. 로고, 하트, 글과는 겹치지 않는다 */
   (function () {
-    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, side = 0, lit = 0, root = document.documentElement;
+    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
     new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
     function free(x, y, r) {
-      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), half = Math.max(t.width, 210) / 2 + r;
-      x += H.left; y += H.top; if (x > m.left - r && x < m.right + r && y > m.top - r && y < m.bottom + r * .8) return false;
-      return !(y > h.bottom - r * .4 && Math.abs(x - H.left - H.width / 2) < half);
+      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), W = H.width;
+      if (x < r + 6 || x > W - r - 6 || y < r + 6 || y > H.height - r - 6) return false; x += H.left; y += H.top;
+      if (x > m.left - r && x < m.right + r && y < m.bottom + r) return false;                                                     // 로고
+      if (Math.pow((x - h.left - h.width / 2) / (h.width / 2 + r * .72), 2) + Math.pow((y - h.top - h.height * .46) / (h.height / 2 + r * .72), 2) < 1) return false;     // 하트
+      if (y > t.top - r && Math.abs(x - t.left - t.width / 2) < t.width / 2 + r) return false;
+      return !on.some(function (o) { return Math.hypot(o.x - x + H.left, o.y - y + H.top) < (o.r + r) * .92; });
+    }
+    function size(k) { var sm = innerWidth < 760; return k.dataset.b !== undefined ? (sm ? 88 : Math.min(176, innerWidth * .118)) : (sm ? 62 : Math.min(118, innerWidth * .08)); }
+    function gone(o) {
+      if (o.out) return; o.out = 1; on = on.filter(function (q) { return q !== o; }); clearInterval(o.t);
+      if (calm) return o.el.remove();
+      o.el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.14,.86)', opacity: 1, offset: .4 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { o.el.remove(); };
     }
     function put(x, y, dx, dy, ms) {
-      var s = innerWidth < 760 ? 5.6 + Math.random() : 7.6 + Math.random() * 3; if (lay.childElementCount > 9 || !free(x, y, s * 6)) return false;
-      var w = document.createElement('div'), r = Math.random() * 24 - 12; w.className = 'tw'; w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;font-size:' + s + 'px'; w.appendChild(kinds[i++ % kinds.length].cloneNode(true)); lay.appendChild(w);
-      if (calm) { w.style.transform = 'rotate(' + r + 'deg)'; return true; }
-      w.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(.45) rotate(' + (r - 16) + 'deg)', easing: 'cubic-bezier(.2,.9,.3,1.2)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1) rotate(' + r + 'deg)', offset: 420 / ms }, { opacity: 1, filter: 'blur(0)', transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) rotate(' + (r + 3) + 'deg)', offset: 1 - 700 / ms, easing: 'ease-in' }, { opacity: 0, filter: 'blur(12px)', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.86) rotate(' + (r + 5) + 'deg)' }], ms).onfinish = function () { w.remove(); };
-      b.style.setProperty('--lit', 1); clearTimeout(lit); lit = setTimeout(function () { b.style.setProperty('--lit', 0); }, 500); b.dispatchEvent(new Event('nudge')); return true;
+      var k = kinds[i % kinds.length], w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++;
+      var full = on.filter(function (o) { return o.retro === retro; }); if (full.length >= (retro ? 1 : 2)) gone(full[0]);
+      var el = document.createElement('div'), n = k.cloneNode(true), o = { el: el, x: x, y: y, r: w / 2, retro: retro }, tilt = Math.max(-14, Math.min(14, dx * .4)); el.className = 'tw'; el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px;margin:' + -w / 2 + 'px'; el.appendChild(n); lay.appendChild(el); on.push(o);
+      if (calm) return true;
+      el.animate([{ transform: 'translate(' + -dx + 'px,' + -dy + 'px) scale(.1) rotate(' + -tilt * 2 + 'deg)', opacity: 0 }, { transform: 'translate(0,-10px) scale(.88,1.18) rotate(' + tilt + 'deg)', opacity: 1, offset: .38 }, { transform: 'scale(1.14,.86) rotate(' + tilt * .3 + 'deg)', offset: .6 }, { transform: 'translate(0,-5px) scale(.96,1.05)', offset: .8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+      if (retro) { var g = 0, act = function () { n.classList.toggle('go', ++g % 2 === 1); n.animate([{ transform: 'none' }, { transform: 'scale(1.06,.93)' }, { transform: 'translateY(-4%) scale(.97,1.04) rotate(-2deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }; o.t = setInterval(act, 780); }
+      setTimeout(function () { gone(o); }, ms); b.style.setProperty('--lit', 1); clearTimeout(lit); lit = setTimeout(function () { b.style.setProperty('--lit', 0); }, 500); b.dispatchEvent(new Event('nudge')); return true;
     }
-    if (calm) { [[.12, .28], [.2, .66], [.86, .26], [.8, .68]].forEach(function (q) { put(hero.clientWidth * q[0], hero.clientHeight * q[1], 0, 0, 0); }); return; }
+    if (calm) { [[.12, .30], [.86, .30], [.14, .70]].forEach(function (q) { put(hero.clientWidth * q[0], hero.clientHeight * q[1], 0, 0, 0); }); return; }
     hero.addEventListener('pointermove', function (e) {
       var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), x = e.clientX - H.left, y = e.clientY - H.top;
-      mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); moved = performance.now();
+      mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); if (e.pointerType !== 'mouse') return; moved = performance.now();
       if (lx === null) { lx = x; ly = y; return; }
-      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 130 || e.buttons) return; lx = x; ly = y; put(x, y, dx / d * 34, dy / d * 34 + 14, 1900);
+      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 150 || e.buttons) return; if (put(x, y, dx / d * 40, dy / d * 40, 2600)) { lx = x; ly = y; } else if (d > 260) { lx = x; ly = y; }
     });
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
-    function idle() {
-      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = 170; side = i >> 1 & 1;
-      if (sm) {   // 휴대폰: 로고와 하트 사이 양옆, 하트 아래 양옆 네 자리에만. 하트나 화면 끝에 잘리지 않는다
-        var M = mark.getBoundingClientRect(), up = (M.bottom + h.top) / 2 - t + 6, dn = h.bottom - t - h.height * .02, q = [[.13, up], [.88, dn], [.87, up], [.12, dn]];
-        for (var k = 0; k < 4; k++) { var a = q[(i + k) % 4], ax = W * a[0]; if (![].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - ax, parseFloat(o.style.top) - a[1]) < 60; }) && put(ax, a[1], 0, -12, 4600)) return; } return;
-      }
-      for (var n = 0; n < 12; n++) { var u = .07 + Math.random() * .2, y = H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 4600)) break; }
+    function idle() {   // 하트 둘레의 정해진 자리를 돌아가며
+      if (!seen || document.hidden || performance.now() - moved < 2200) return; var W = hero.clientWidth, H = hero.clientHeight, t = hero.getBoundingClientRect().top, h = b.getBoundingClientRect(), M = mark.getBoundingClientRect(), q;
+      if (W < 1000) { var r = W < 760 ? 46 : 78, up = (M.bottom + h.top) / 2 - t, dn = h.bottom - t + 8; q = [[r + 10, up], [W - r - 10, dn], [W - r - 10, up], [r + 10, dn]]; }
+      else { var l = (h.left + 0) / 2; q = [[l * .92, H * .30], [W - l * .80, H * .62], [l * .62, H * .72], [W - l * .98, H * .24]]; }
+      for (var k = 0; k < 4; k++) { var a = q[(turn + k) % 4]; if (put(a[0], a[1], 0, 26, 4300)) { turn += k + 1; return; } }
+      i++;   // 자리에 안 들어가는 오브제는 건너뛴다
     }
-    [500, 1000, 1500].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1300);
+    [500, 900, 1300].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1450);
   })();
 
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */

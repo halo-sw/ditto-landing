@@ -133,7 +133,8 @@ def page(t):
     # 첫 화면에서 마우스를 따라 나타나는 것들: 실제 위젯과 스티커를 번갈아
     J1 = lambda k: f'<img class="ts" src="{v(f"/assets/home/obj/{k}.webp")}" alt="">'
     T1 = lambda k: f'<img class="tp1" src="{P("h-" + k)}" alt="">'
-    trail = "".join([T1("cat"), J1("rabbit"), T1("cherry"), J1("octopus"), T1("leaves"), J1("donut"), T1("cake"), J1("frog"), T1("flowers"), J1("clover"), T1("camera"), J1("goldfish")])
+    RT = lambda k: f'<span class="ob" data-b><img src="{v(f"/assets/home/obj/{k}-a.webp")}" alt=""><img src="{v(f"/assets/home/obj/{k}-b.webp")}" alt=""></span>'
+    trail = "".join([J1("rabbit"), RT("cdplayer"), J1("frog"), J1("octopus"), RT("printer"), J1("goldfish"), J1("cat"), RT("tv"), J1("clover"), J1("donut"), RT("copier"), J1("medusa"), J1("cherry"), RT("candy"), J1("dog")])
     x = {k: e(a) for k, a in t["tx"].items()}
     A = lambda k: im("av", v(f"/assets/home/av/{k}.webp"))
     TI = lambda k: v(f"/assets/home/tour/{k}.webp")
