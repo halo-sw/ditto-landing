@@ -273,18 +273,18 @@
   (function () {
     var s = $('.tour'), tabs = $$('[role=tab]', s), ps = $$('.tp', s), LEN = [7200, 5400, 6400, 6400, 5800], n = tabs.length, i = 0, left = LEN[0], last = 0, seen = false, auto = !calm, raf = 0;
     function go(k, hand) {
-      i = (k + n) % n; left = LEN[i]; s.style.setProperty('--len', LEN[i] + 'ms');
+      i = (k + n) % n; left = LEN[i];
       tabs.forEach(function (b, m) { b.setAttribute('aria-selected', m === i); b.tabIndex = m === i ? 0 : -1; }); ps.forEach(function (p, m) { p.classList.toggle('on', m === i); });
-      if (hand) { auto = false; s.classList.remove('auto'); }
+      if (hand) auto = false;
       var row = tabs[0].parentNode; row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
     }
-    function tick(t) { raf = 0; if (!seen || !auto) return; var hold = s.matches('.tps:hover') || !!s.querySelector('.tps:hover,.tb :focus-visible'); s.classList.toggle('hold', hold); if (!hold) left -= Math.min(100, t - (last || t)); last = t; if (left <= 0) go(i + 1); raf = requestAnimationFrame(tick); }
+    function tick(t) { raf = 0; if (!seen || !auto) return; var hold = s.matches('.tps:hover') || !!s.querySelector('.tps:hover,.tb :focus-visible'); if (!hold) left -= Math.min(100, t - (last || t)); last = t; if (left <= 0) go(i + 1); raf = requestAnimationFrame(tick); }
     tabs.forEach(function (b, m) {
       b.addEventListener('click', function () { go(m, true); ga('tour_tab', { tab: m }); });
       b.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(i + d, true); tabs[i].focus(); } });
     });
     // 화면에 들어올 때 장면을 처음부터
-    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; s.classList.toggle('auto', auto); left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } if (!seen) s.classList.remove('auto'); }, { threshold: .25 }).observe($('.tps', s));
+    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } }, { threshold: .25 }).observe($('.tps', s));
   })();
 
   /* 디토 스튜디오 티저: 화면에 들어오면 위젯이 흐린 편집 화면 위로 떠오른다 */
