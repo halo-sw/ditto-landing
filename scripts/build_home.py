@@ -36,7 +36,7 @@ KO = dict(
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
     st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 편집 화면에서 하린이 글을 남긴 방명록 위젯의 색을 바꾸고 있어요",
     st_w=("방명록", "새 글 3", "하린", "방금", "플래터 너무 귀여워\n이번 주에 꼭 보자🥰"),
-    end_h="생각나는 친구가 있다면\n오늘 디토해요", end_p="무료로 받아요. iOS 18 이상 iPhone에서 쓸 수 있어요.",
+    end_h=["지금 {av} 생각나는", "친구에게 {say}", "{ph} 놀러 가요"], end_say="또 놀러 올게", end_p="무료로 받아요. iOS 18 이상 iPhone에서 쓸 수 있어요.",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
     yuna="유나", hop="하트 색 바꾸기", inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
@@ -63,7 +63,7 @@ EN = dict(
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
     st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: trying colors on a guestbook widget with a note from Harin",
     st_w=("Guestbook", "3 new", "Harin", "now", "Love your Platter!\nSee you soon 🥰"),
-    end_h="Thinking of a friend?\nDitto them today", end_p="Free to download. For iPhone with iOS 18 or later. The app is in Korean.",
+    end_h=["Thinking {av}", "of a friend? {say}", "{ph} Drop by"], end_say="On my way", end_p="Free to download. For iPhone with iOS 18 or later. The app is in Korean.",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
@@ -140,7 +140,6 @@ def page(t):
               f'<div class="sg gw"><p class="sg-h"><b>{x["gbk"]}</b><i>{x["gbn"]}</i></p><div class="gn"><div><p class="sg-p">{A("yeoul")}<span><b>{x["yeoul"]}</b>{x["now"]}</span></p><p class="sg-b">{x["g3"]}</p></div></div><p class="sg-l">{x["gbo"]}</p>' + "".join(f'<p class="sg-r {c}">{A(k)}<span><b>{x[k]}</b>{x[g]}</span></p>' for k, g, c in (("taeyul", "g2", "o1"), ("bom", "g1", "o2"), ("gyeol", "g4", "o3"))) + '</div>']
     EN_ = "-en" if t["lang"] == "en" else ""
     # 마지막 로고 글자 위에 앉는 젤리들: 이름, 가로, 바닥 높이, 크기, 기울기
-    SIT = [("bubble-duck", 13, 32, 11, -6), ("jelly-egg", 45, 18.5, 9, 5), ("cola-dino", 65, 33, 11, 4), ("ice-dolphin", 88, 21, 10, 8)]
     tabs = "".join(f'<button type="button" role="tab" id="tb{n}" aria-controls="tp{n}" aria-selected="{str(n == 0).lower()}" tabindex="{0 if n == 0 else -1}">{e(q[0])}</button>' for n, q in enumerate(t["tour"]))
     tour = "".join(f'<div class="tp{" on" if n == 0 else ""}" role="tabpanel" id="tp{n}" aria-labelledby="tb{n}"><div class="say-t"><h3>{e(h)}</h3><p>{e(d)}</p><ul role="list">{"".join(f"<li>{e(q)}</li>" for q in li)}</ul></div><div class="tv t{n+1}" aria-hidden="true">{scenes[n]}</div></div>' for n, (_, h, d, li) in enumerate(t["tour"]))
     # 메뉴 = 지금 페이지의 순서 그대로 (그림: assets/home/menu, 실제 화면과 위젯)
@@ -148,6 +147,11 @@ def page(t):
     eng = ["Ditto!", "Platter", "Features", "Studio"] if t["lang"] == "ko" else [""] * 4
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
+    AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
+    end = "<br>".join(e(x) for x in t["end_h"]).format(
+        av=f'<span class="c c-av" aria-hidden="true">{AVI("nari")}{AVI("sora")}{AVI("bom")}</span>',
+        say=f'<span class="c c-say" aria-hidden="true">{e(t["end_say"])}<img src="{v("/assets/cast/pack-stickers/01-jelly/bubble-duck.webp")}" alt="" loading="lazy"></span>',
+        ph=f'<span class="c c-ph" aria-hidden="true"><img src="{v("/assets/home/tour/room-sora.webp")}" alt="" loading="lazy"></span>')
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)
@@ -203,8 +207,7 @@ def page(t):
 <section class="sec stu" id="studio"><p class="tag"><b>Ditto Studio</b>{e(t["st_tag"])}</p><h2>{e(t["st_h"])}</h2><p class="lead">{e(t["st_p"])}</p>
   <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow%s.webp" % EN_)}"><img class="st-bg" src="{v("/assets/home/studio/screen%s.webp" % EN_)}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end"><div class="end-c">
-  <div class="end-t"><h2>{e(t["end_h"])}</h2><p>{e(t["end_p"])}</p><div class="act">{pill("home_footer")}</div></div>
-  <div class="end-m" aria-hidden="true"><i></i>{"".join(f'<img class="ej" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" loading="lazy" style="--x:{a}%;--y:{b}%;--z:{z}%;--r:{r}deg;--d:{n*.12:.2f}s">' for n, (k, a, b, z, r) in enumerate(SIT))}</div>
+  <h2>{end}</h2><div class="act">{pill("home_footer")}</div><p class="end-n">{e(t["end_p"])}</p>
 </div></section>
 </main>
 <footer class="foot" aria-label="{e(t["foot"])}">

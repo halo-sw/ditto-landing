@@ -46,7 +46,7 @@
     panel.inert = true;
     $$('.x-isl-more a').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
     /* 마지막 로고가 보이면 젤리들이 떨어져 앉는다 */
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) $('.end').classList.add('on'); }, { threshold: .35 }).observe($('.end-m'));
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) $('.end').classList.add('on'); }, { threshold: .6 }).observe($('.end h2'));
     /* 마지막 판이 화면 위까지 올라오면 메뉴바를 숨긴다: 제목과 붙고, 받기 버튼도 이미 있다 */
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('in-end', e[0].isIntersecting); }, { rootMargin: '0px 0px -80% 0px' }).observe($('.end'));
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));

@@ -203,15 +203,21 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 마무리 */
 /* 보라 판 위에 큰 로고, 글자마다 젤리가 떨어져 앉는다 */
-.end{margin-top:140px;background:radial-gradient(60% 50% at 12% 45%,#F9DDF3 0,transparent 70%),radial-gradient(60% 60% at 92% 40%,#DCD8FB 0,transparent 72%),linear-gradient(#fff,#F4ECFD 30%,#EADFFB)}
-.end-c{display:flex;flex-direction:column;align-items:center;max-width:1240px;margin:0 auto;padding:120px 24px 24px;text-align:center}
-.end h2{font-size:clamp(30px,3.4vw,48px);line-height:1.3}.end-t>p{margin-top:16px;font-size:16px;line-height:1.6;color:var(--body);text-wrap:balance}.end .act{margin-top:28px;align-items:center;justify-content:center}
-.end-m{position:relative;width:min(100%,92svh);margin-top:120px;aspect-ratio:370/134}
-.end-m i{position:absolute;inset:0;background:#1C1326;-webkit-mask:url(/assets/wordmark.svg) center/contain no-repeat;mask:url(/assets/wordmark.svg) center/contain no-repeat}
-.ej{position:absolute;left:var(--x);bottom:calc(100% - var(--y));width:var(--z);height:auto;margin-left:calc(var(--z)/-2);transform:rotate(var(--r));transform-origin:50% 100%;opacity:0;filter:drop-shadow(0 6px 6px rgba(70,10,120,.28))}
-.end.on .ej{opacity:1;animation:sit .95s calc(.15s + var(--d)) both}
-@keyframes sit{0%{opacity:0;transform:translateY(-190%) rotate(calc(var(--r)*-3));animation-timing-function:cubic-bezier(.5,0,.9,.6)}15%{opacity:1}48%{transform:rotate(var(--r)) scale(1.2,.76);animation-timing-function:ease-out}66%{transform:translateY(-16%) rotate(var(--r)) scale(.95,1.06);animation-timing-function:ease-in}82%{transform:rotate(var(--r)) scale(1.07,.92)}100%{transform:rotate(var(--r))}}
-.foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#EADFFB;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
+/* 끝맺음: 문장 사이에 뜻이 맞는 디토 조각을 끼운다 (생각나는=친구들, 에게=남길 말, 놀러=플래터) */
+.end{margin-top:120px}
+.end-c{display:flex;flex-direction:column;align-items:center;padding:120px 24px 32px;text-align:center}
+.end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
+.end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
+.c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
+.c-av img{width:.94em;height:.94em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .05em #fff}.c-av img+img{margin-left:-.3em}
+.c-say{height:1.4em;padding:0 .4em;font-size:.6em;line-height:1.4;vertical-align:.05em;margin:0 .16em;border-radius:.7em .7em .7em .16em;background:#6655D2;color:#fff;font-weight:500;letter-spacing:-.02em;transform-origin:0 100%}
+.c-say img{position:absolute;right:.1em;bottom:calc(100% - .16em);width:.92em;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 .06em .06em rgba(70,20,120,.22))}
+.c-ph{width:.72em;height:1.12em;vertical-align:-.22em;margin:0 .16em;border-radius:.15em;overflow:hidden;align-items:flex-start;rotate:6deg;box-shadow:0 0 0 .045em #17131C,0 .16em .24em -.04em rgba(50,16,80,.45)}.c-ph img{width:100%}
+.end:not(.on) .c-av img,.end:not(.on) .c-say,.end:not(.on) .c-ph,.end:not(.on) .c-say img{opacity:0}
+.end.on .c-av img{animation:cin .6s calc(.1s + var(--d,0s)) both}.c-av img:nth-child(2){--d:.09s}.c-av img:nth-child(3){--d:.18s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}.end.on .c-say img{animation:sit .9s 1.15s both}
+@keyframes cin{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes sit{0%{opacity:0;transform:translateY(-190%) rotate(24deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}15%{opacity:1}48%{transform:scale(1.2,.76);animation-timing-function:ease-out}66%{transform:translateY(-16%) scale(.95,1.06);animation-timing-function:ease-in}82%{transform:scale(1.07,.92)}100%{opacity:1;transform:none}}
+.foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#fff;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
 .foot small{font-size:13px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot a:hover{color:var(--deep)}.foot-s{display:flex;gap:20px}.foot-m,.x-isl-more{display:none}
 @media (min-width:1080px){.end-c{padding-bottom:78px}.foot{position:absolute;z-index:31;left:0;right:0;justify-content:space-between;margin-top:-54px;padding:0 40px;background:none;pointer-events:none}.foot a{pointer-events:auto}}   /* 넓은 화면: 저작권, 고정 줄, 언어가 한 줄 */
 @media (max-width:760px){.foot{flex-wrap:wrap;gap:0 14px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.foot-s{gap:14px}.foot-m{display:flex;flex:1 0 100%;padding:0 calc(50% - 136px);flex-wrap:wrap;justify-content:center;gap:0 14px;font-size:14px;font-weight:500;color:var(--body)}
@@ -228,9 +234,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .sec{padding-top:112px}
   .grid{grid-template-columns:1fr;gap:44px;margin-top:40px;max-width:none}.grid h3{margin-top:18px}.grid p{margin-top:6px}
   .note{margin-top:44px}
-  .end{margin-top:96px}.end-c{padding:72px 24px 24px}.end .pill{width:100%}.end-t{width:100%}.end .act{display:block}.end-m{margin-top:84px}.ej{width:calc(var(--z)*1.35);margin-left:calc(var(--z)*-.675)}
+  .end{margin-top:72px}.end-c{padding:72px 20px 32px}.end h2{font-size:clamp(30px,10.4vw,64px)}.end .pill{width:100%}.end .act{display:block;width:100%;margin-top:36px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.ej{opacity:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.end .c,.end .c img{opacity:1!important}}
 
 /* 낱말 정의 */
 .grid .def{margin-top:4px;font-size:16px;font-weight:500;color:var(--ink)}
