@@ -36,7 +36,7 @@ KO = dict(
     st_tag="미리 보기", st_h="내 마음대로\n위젯을 만들어 보세요", st_p="만들고 싶은 걸 한 문장으로 쓰면 위젯이 돼요.\n색도 내용도 내 취향대로 바꿔요.",
     st_n="지금 준비하고 있어요.\n공개할 때는 화면이 달라질 수 있어요.", st_alt="디토 스튜디오 미리 보기. 편집 화면에서 하린이 글을 남긴 방명록 위젯의 색을 바꾸고 있어요",
     st_w=("방명록", "새 글 3", "하린", "방금", "플래터 너무 귀여워\n이번 주에 꼭 보자🥰"),
-    end_h="생각나는 친구가 있다면\n오늘 디토해요", end_p="무료로 받아요. iOS 18 이상 iPhone에서 쓸 수 있어요.", qr="휴대폰 카메라로 찍으면\n바로 받을 수 있어요",
+    end_h="생각나는 친구가 있다면\n오늘 디토해요", end_p="무료로 받아요. iOS 18 이상 iPhone에서 쓸 수 있어요.",
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
     yuna="유나", hop="하트 색 바꾸기", inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
@@ -63,7 +63,7 @@ EN = dict(
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
     st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: trying colors on a guestbook widget with a note from Harin",
     st_w=("Guestbook", "3 new", "Harin", "now", "Love your Platter!\nSee you soon 🥰"),
-    end_h="Thinking of a friend?\nDitto them today", end_p="Free to download. For iPhone with iOS 18 or later. The app is in Korean.", qr="Scan with your phone\nto get the app",
+    end_h="Thinking of a friend?\nDitto them today", end_p="Free to download. For iPhone with iOS 18 or later. The app is in Korean.",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
@@ -204,7 +204,6 @@ def page(t):
   <div class="st-c" role="img" aria-label="{e(t["st_alt"])}"><div class="st-f"><picture><source media="(max-width:760px)" srcset="{v("/assets/home/studio/screen-narrow%s.webp" % EN_)}"><img class="st-bg" src="{v("/assets/home/studio/screen%s.webp" % EN_)}" alt="" width="1700" height="1062" loading="lazy"></picture><div class="sg st-w"><p class="sg-h"><b>{e(t["st_w"][0])}</b><i>{e(t["st_w"][1])}</i></p><p class="sg-p"><img src="{v("/assets/home/av/haeun.webp")}" alt="" loading="lazy"><span><b>{e(t["st_w"][2])}</b>{e(t["st_w"][3])}</span></p><p class="sg-b">{e(t["st_w"][4])}</p></div></div></div><p class="note">{e(t["st_n"])}</p></section>
 <section class="end"><div class="end-c">
   <div class="end-t"><h2>{e(t["end_h"])}</h2><p>{e(t["end_p"])}</p><div class="act">{pill("home_footer")}</div></div>
-  <figure class="qr"><img src="/assets/home/qr-appstore.svg" alt="" width="116" height="116"><figcaption>{e(t["qr"])}</figcaption></figure>
   <div class="end-m" aria-hidden="true"><i></i>{"".join(f'<img class="ej" src="/assets/cast/pack-stickers/01-jelly/{k}.webp" alt="" loading="lazy" style="--x:{a}%;--y:{b}%;--z:{z}%;--r:{r}deg;--d:{n*.12:.2f}s">' for n, (k, a, b, z, r) in enumerate(SIT))}</div>
 </div></section>
 </main>
