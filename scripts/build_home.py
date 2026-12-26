@@ -150,9 +150,9 @@ def page(t):
     AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
     EI = lambda k: f'<img src="{v("/assets/home/end/" + k + ".webp")}" alt="" loading="lazy">'   # Blender로 만든 디토 오브제
     end = "<br>".join(e(x) for x in t["end_h"]).format(
-        av=f'<span class="c c-av" aria-hidden="true">{EI("cat")}{EI("bunny")}{EI("bear")}</span>',
+        av=f'<span class="c c-av" aria-hidden="true">{EI("cat")}{EI("rabbit")}</span>',
         say=f'<span class="c c-say" aria-hidden="true">{e(t["end_say"])}</span>',
-        ph=f'<span class="c c-ph" aria-hidden="true">{EI("platter")}</span>')
+        ph=f'<span class="c c-ph" aria-hidden="true">{EI("printer-a")}{EI("printer-b")}</span>')
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)

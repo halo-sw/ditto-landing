@@ -208,17 +208,17 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 마무리 */
 /* 보라 판 위에 큰 로고, 글자마다 젤리가 떨어져 앉는다 */
-/* 끝맺음: 문장 사이에 디토 오브제를 끼운다 (생각나는=젤리 친구들, 에게=앱의 내 말풍선, 놀러=플래터) */
+/* 끝맺음: 오브제는 design/objects 지침대로. 레트로 1개(영수증 프린터=방명록, 86px 이상)에 젤리 2개(놀러 온 고양이와 토끼, 40px 이상) */
 .end{margin-top:120px}
 .end-c{display:flex;flex-direction:column;align-items:center;padding:120px 24px 32px;text-align:center}
 .end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
 .c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
-.c-av{align-items:flex-end;height:1em}.c-av img{height:.98em;width:auto;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}.c-av img:nth-child(2){height:1.22em;margin:0 -.06em 0 -.05em}
+.c-av{align-items:flex-end;height:1em}.c-av img{height:max(40px,1.16em);width:auto;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}.c-av img:nth-child(2){margin:0 0 0 .04em}
 /* 앱 ChatRow.swift의 내 말풍선: 꼬리 없음, 사방 둥근 20, 여백 16/10, 글자 16, #D96BEB에서 #8F5BF0 */
-.c-say{isolation:isolate;height:2.8em;padding:0 1em;font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%;filter:drop-shadow(0 .16em .22em rgba(110,50,200,.26))}
-.c-say::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-width:0 1.4em;border-image:url(/assets/home/end/chat.webp) 0 165 fill / 0 1.4em stretch}
-.c-ph{height:1.3em;vertical-align:-.3em;margin:0 .14em}.c-ph img{height:100%;width:auto;filter:drop-shadow(0 .08em .12em rgba(70,20,120,.24))}
+.c-say{height:2.8em;padding:0 1em;border-radius:1.4em;background:linear-gradient(90deg,#D96BEB,#8F5BF0);font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%}
+.c-ph{position:relative;height:max(86px,1.62em);vertical-align:middle;margin:0 .12em 0 0}.c-ph img{height:100%;width:auto;filter:drop-shadow(0 .07em .1em rgba(70,40,90,.22))}.c-ph img+img{position:absolute;inset:0;opacity:0}
+.end.on .c-ph img{animation:prA .01s 1.7s both}.end.on .c-ph img+img{animation:prB .01s 1.7s both}@keyframes prA{to{opacity:0}}@keyframes prB{to{opacity:1}}
 .end:not(.on) .c-av img,.end:not(.on) .c-say,.end:not(.on) .c-ph{opacity:0}
 .end.on .c-av img{animation:cin .6s calc(.1s + var(--d,0s)) both}.c-av img:nth-child(2){--d:.09s}.c-av img:nth-child(3){--d:.18s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}
 @keyframes cin{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{opacity:1;transform:none}}
