@@ -53,7 +53,7 @@
   /* 첫 화면: 마우스가 지나간 자리에 디토 오브제가 말랑하게 튀어나온다. 한 번에 셋까지(젤리 둘, 레트로 하나), 레트로는 나와서 작동한다.
      가만히 두면 하트 둘레에서 천천히. 로고, 하트, 글과는 겹치지 않는다 */
   (function () {
-    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
+    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), J = kinds.filter(function (k) { return k.dataset.b === undefined; }), R = kinds.filter(function (k) { return k.dataset.b !== undefined; }), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
     new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
     function free(x, y, r) {
       var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), W = H.width;
@@ -70,9 +70,10 @@
       if (calm) return o.el.remove();
       o.el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.14,.86)', opacity: 1, offset: .4 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { o.el.remove(); };
     }
+    function kind(n) { var c = Math.floor(n / 3), q = n % 3; return !R.length || q < 2 && J.length ? J[(c * 2 + q) % J.length] : R[c % R.length]; }   // 젤리 둘에 제품 하나씩
     function put(x, y, dx, dy, ms) {
       if (!kinds.length) return false;
-      var k = kinds[i % kinds.length], w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++;
+      var k = kind(i), w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++; [0, 1, 2].forEach(function (q) { var g = kind(i + q); new Image().src = (g.src || g.firstChild.src); });   // 다음 셋은 미리 받아 둔다
       var full = on.filter(function (o) { return o.retro === retro; }); if (full.length >= (retro ? 1 : 2)) gone(full[0]);
       var el = document.createElement('div'), n = k.cloneNode(true), o = { el: el, x: x, y: y, r: w / 2, retro: retro }, tilt = Math.max(-14, Math.min(14, dx * .4)); el.className = 'tw'; el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px;margin:' + -w / 2 + 'px'; el.appendChild(n); lay.appendChild(el); on.push(o);
       if (calm) return true;
@@ -312,7 +313,7 @@
   /* 하단 문장: 짝이 맞는 동사와 명사가 제자리에서 차례로 바뀐다(듣는 → 찍은, 노래를 → 사진을). 읽을 틈을 준 뒤 글자 셋이 오브제로 튀어 올랐다가 돌아온다(wabi.ai 방식).
      글자에 마우스를 올리면 그 글자가 오브제로, 문장을 누르면 다음 문장으로 */
   (function () {
-    var h = $('.end h2'), x = $('.x', h), S = JSON.parse(h.dataset.set).map(function (s) { return [s[0].split(' '), s[1]]; }), i = 0, n = 0, id = [], seen = false, C = [], W = [];
+    var h = $('.end h2'), x = $('.x', h), S = JSON.parse(h.dataset.set).map(function (s) { return [s[0].split(' '), s[1]]; }), i = 0, last = {}, id = [], seen = false, C = [], W = [];
     var later = function (f, t) { id.push(setTimeout(f, t)); }, clear = function () { id.forEach(clearTimeout); id = []; };
     function fill(b, s) {                                                   // 낱말 칸에 글자마다 칸을 만들고 제 너비를 재어 둔다
       b.dataset.t = s; b.textContent = ''; s.split('').forEach(function (g) { var c = document.createElement('span'), t = document.createElement('i'); c.className = 'ch'; t.textContent = g; c.appendChild(t); b.appendChild(c); });
@@ -323,9 +324,11 @@
     x.textContent = ''; S[0][0].forEach(function (s, k) { if (k) x.appendChild(document.createTextNode(' ')); var b = document.createElement('span'); b.className = 'sl'; x.appendChild(b); W.push(b); fill(b, s); });
     function on(c, ms) {
       if (!S[i][1].length) return;
-      clearTimeout(c.off); if (!c.classList.contains('on')) {
-        var O = S[i][1], use = C.filter(function (q) { return q.classList.contains('on'); }).map(function (q) { return q.dataset.o; }), u = O.map(function (_, k) { return O[(n + k) % O.length]; }).filter(function (q) { return use.indexOf(q) < 0; })[0];
-        if (!u) return; n = O.indexOf(u) + 1; c.dataset.o = u;                 // 같은 물건이 한 번에 둘 나오지 않게
+      clearTimeout(c.off); if (c.classList.contains('on')) last[c.dataset.o] = performance.now(); else {
+        var now = performance.now(), use = C.filter(function (q) { return q.classList.contains('on'); }).sort(function (a, b) { return last[a.dataset.o] - last[b.dataset.o]; });
+        var u = S[i][1].filter(function (q) { return !last[q] || now - last[q] > 2000; }).sort(function (a, b) { return (last[a] || 0) - (last[b] || 0); })[0];
+        if (!u) return; if (use.length > 2) { clearTimeout(use[0].off); use[0].classList.remove('on'); }   // 글이 읽히게 한 번에 셋까지
+        last[u] = now; c.dataset.o = u;                                        // 2초 안에 나온 그림은 쉬고, 가장 오래전에 나온 것부터
         var im = c.querySelector('img') || c.appendChild(new Image()); im.alt = ''; im.src = u; c.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); im.offsetWidth; c.classList.add('on');
       }
       if (ms) c.off = setTimeout(function () { c.classList.remove('on'); }, ms);
@@ -341,7 +344,7 @@
       later(function () { var a = b.style.width; b.className = 'sl pre'; b.style.width = ''; fill(b, s); var z = b.offsetWidth; b.style.width = a; b.offsetWidth; b.className = 'sl'; b.style.width = z + 'px'; later(function () { b.style.width = ''; }, 440); }, 170);
     }
     function next() {
-      clear(); still(); C.forEach(function (c) { clearTimeout(c.off); c.classList.remove('on'); }); i = (i + 1) % S.length; n = 0; var q = 0;
+      clear(); still(); C.forEach(function (c) { clearTimeout(c.off); c.classList.remove('on'); }); i = (i + 1) % S.length; var q = 0;
       W.forEach(function (b, k) { var s = S[i][0][k]; if (s !== b.dataset.t) later(function () { swap(b, s); }, 140 * q++); }); beat(1500);
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); if (calm) return;
