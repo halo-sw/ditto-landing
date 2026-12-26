@@ -45,46 +45,56 @@
     var tick = false; addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; if (!open) { var n = name(); if (label.textContent !== n) label.textContent = n; } }); }, { passive: true });
     panel.inert = true;
     $$('.x-isl-more a').forEach(function (x) { x.addEventListener('click', function () { set(false); }); });
-    /* 마지막 로고가 보이면 젤리들이 떨어져 앉는다 */
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) $('.end').classList.add('on'); }, { threshold: .35 }).observe($('.end-m'));
     /* 마지막 판이 화면 위까지 올라오면 메뉴바를 숨긴다: 제목과 붙고, 받기 버튼도 이미 있다 */
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('in-end', e[0].isIntersecting); }, { rootMargin: '0px 0px -80% 0px' }).observe($('.end'));
     new IntersectionObserver(function (e) { document.documentElement.classList.toggle('at-end', e[0].isIntersecting); }).observe($('.foot'));
   })();
 
-  /* 첫 화면: 마우스가 지나간 자리에 위젯과 스티커가 떠올랐다 사라진다. 손을 대지 않으면 양옆에서 천천히 저절로. 글과 로고 위로는 나오지 않는다 */
+  /* 첫 화면: 마우스가 지나간 자리에 디토 오브제가 말랑하게 튀어나온다. 한 번에 셋까지(젤리 둘, 레트로 하나), 레트로는 나와서 작동한다.
+     가만히 두면 하트 둘레에서 천천히. 로고, 하트, 글과는 겹치지 않는다 */
   (function () {
-    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, side = 0, lit = 0, root = document.documentElement;
+    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
     new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
     function free(x, y, r) {
-      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), half = Math.max(t.width, 210) / 2 + r;
-      x += H.left; y += H.top; if (x > m.left - r && x < m.right + r && y > m.top - r && y < m.bottom + r * .8) return false;
-      return !(y > h.bottom - r * .4 && Math.abs(x - H.left - H.width / 2) < half);
+      var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), W = H.width;
+      if (x < r + 6 || x > W - r - 6 || y < r + 6 || y > H.height - r - 6) return false; x += H.left; y += H.top;
+      if (x > m.left - r && x < m.right + r && y < m.bottom + r) return false;                                                     // 로고
+      if (Math.pow((x - h.left - h.width / 2) / (h.width / 2 + r * .72), 2) + Math.pow((y - h.top - h.height * .46) / (h.height / 2 + r * .72), 2) < 1) return false;     // 하트
+      var c = $('.inks').getBoundingClientRect(); if (c.width && y > c.top - r - 4 && Math.abs(x - c.left - c.width / 2) < c.width / 2 + r) return false;   // 색 고르기
+      if (y > t.top - r && Math.abs(x - t.left - t.width / 2) < t.width / 2 + r) return false;
+      return !on.some(function (o) { return Math.hypot(o.x - x + H.left, o.y - y + H.top) < (o.r + r) * .92; });
+    }
+    function size(k) { var sm = innerWidth < 760; return k.dataset.b !== undefined ? (sm ? 88 : Math.min(176, innerWidth * .118)) : (sm ? 62 : Math.min(118, innerWidth * .08)); }
+    function gone(o) {
+      if (o.out) return; o.out = 1; on = on.filter(function (q) { return q !== o; }); clearInterval(o.t);
+      if (calm) return o.el.remove();
+      o.el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.14,.86)', opacity: 1, offset: .4 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { o.el.remove(); };
     }
     function put(x, y, dx, dy, ms) {
-      var s = innerWidth < 760 ? 5.6 + Math.random() : 7.6 + Math.random() * 3; if (lay.childElementCount > 9 || !free(x, y, s * 6)) return false;
-      var w = document.createElement('div'), r = Math.random() * 24 - 12; w.className = 'tw'; w.style.cssText = 'left:' + x + 'px;top:' + y + 'px;font-size:' + s + 'px'; w.appendChild(kinds[i++ % kinds.length].cloneNode(true)); lay.appendChild(w);
-      if (calm) { w.style.transform = 'rotate(' + r + 'deg)'; return true; }
-      w.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'scale(.45) rotate(' + (r - 16) + 'deg)', easing: 'cubic-bezier(.2,.9,.3,1.2)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1) rotate(' + r + 'deg)', offset: 420 / ms }, { opacity: 1, filter: 'blur(0)', transform: 'translate(' + dx * .7 + 'px,' + dy * .7 + 'px) rotate(' + (r + 3) + 'deg)', offset: 1 - 700 / ms, easing: 'ease-in' }, { opacity: 0, filter: 'blur(12px)', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.86) rotate(' + (r + 5) + 'deg)' }], ms).onfinish = function () { w.remove(); };
-      b.style.setProperty('--lit', 1); clearTimeout(lit); lit = setTimeout(function () { b.style.setProperty('--lit', 0); }, 500); b.dispatchEvent(new Event('nudge')); return true;
+      var k = kinds[i % kinds.length], w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++;
+      var full = on.filter(function (o) { return o.retro === retro; }); if (full.length >= (retro ? 1 : 2)) gone(full[0]);
+      var el = document.createElement('div'), n = k.cloneNode(true), o = { el: el, x: x, y: y, r: w / 2, retro: retro }, tilt = Math.max(-14, Math.min(14, dx * .4)); el.className = 'tw'; el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px;margin:' + -w / 2 + 'px'; el.appendChild(n); lay.appendChild(el); on.push(o);
+      if (calm) return true;
+      el.animate([{ transform: 'translate(' + -dx + 'px,' + -dy + 'px) scale(.1) rotate(' + -tilt * 2 + 'deg)', opacity: 0 }, { transform: 'translate(0,-10px) scale(.88,1.18) rotate(' + tilt + 'deg)', opacity: 1, offset: .38 }, { transform: 'scale(1.14,.86) rotate(' + tilt * .3 + 'deg)', offset: .6 }, { transform: 'translate(0,-5px) scale(.96,1.05)', offset: .8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+      if (retro) { var g = 0, act = function () { n.classList.toggle('go', ++g % 2 === 1); n.animate([{ transform: 'none' }, { transform: 'scale(1.06,.93)' }, { transform: 'translateY(-4%) scale(.97,1.04) rotate(-2deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }; o.t = setInterval(act, 780); }
+      setTimeout(function () { gone(o); }, ms); b.style.setProperty('--lit', 1); clearTimeout(lit); lit = setTimeout(function () { b.style.setProperty('--lit', 0); }, 500); b.dispatchEvent(new Event('nudge')); return true;
     }
-    if (calm) { [[.12, .28], [.2, .66], [.86, .26], [.8, .68]].forEach(function (q) { put(hero.clientWidth * q[0], hero.clientHeight * q[1], 0, 0, 0); }); return; }
+    if (calm) { [[.12, .30], [.86, .30], [.14, .70]].forEach(function (q) { put(hero.clientWidth * q[0], hero.clientHeight * q[1], 0, 0, 0); }); return; }
     hero.addEventListener('pointermove', function (e) {
       var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), x = e.clientX - H.left, y = e.clientY - H.top;
-      mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); moved = performance.now();
+      mark.style.setProperty('--mx', (e.clientX - m.left).toFixed() + 'px'); mark.style.setProperty('--my', (e.clientY - m.top).toFixed() + 'px'); if (e.pointerType !== 'mouse') return; moved = performance.now();
       if (lx === null) { lx = x; ly = y; return; }
-      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 130 || e.buttons) return; lx = x; ly = y; put(x, y, dx / d * 34, dy / d * 34 + 14, 1900);
+      var dx = x - lx, dy = y - ly, d = Math.hypot(dx, dy); if (d < 150 || e.buttons) return; if (put(x, y, dx / d * 40, dy / d * 40, 2600)) { lx = x; ly = y; } else if (d > 260) { lx = x; ly = y; }
     });
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
-    function idle() {
-      if (!seen || document.hidden || performance.now() - moved < 1800) return; var W = hero.clientWidth, H = hero.clientHeight, sm = W < 760, h = b.getBoundingClientRect(), t = hero.getBoundingClientRect().top, gap = 170; side = i >> 1 & 1;
-      if (sm) {   // 휴대폰: 로고와 하트 사이 양옆, 하트 아래 양옆 네 자리에만. 하트나 화면 끝에 잘리지 않는다
-        var M = mark.getBoundingClientRect(), up = (M.bottom + h.top) / 2 - t + 6, dn = h.bottom - t - h.height * .02, q = [[.13, up], [.88, dn], [.87, up], [.12, dn]];
-        for (var k = 0; k < 4; k++) { var a = q[(i + k) % 4], ax = W * a[0]; if (![].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - ax, parseFloat(o.style.top) - a[1]) < 60; }) && put(ax, a[1], 0, -12, 4600)) return; } return;
-      }
-      for (var n = 0; n < 12; n++) { var u = .07 + Math.random() * .2, y = H * (.16 + Math.random() * .7), x = W * (side ? 1 - u : u); if ([].some.call(lay.children, function (o) { return Math.hypot(parseFloat(o.style.left) - x, parseFloat(o.style.top) - y) < gap; })) continue; if (put(x, y, side ? -16 : 16, -18, 4600)) break; }
+    function idle() {   // 하트 둘레의 정해진 자리를 돌아가며
+      if (!seen || document.hidden || performance.now() - moved < 2200) return; var W = hero.clientWidth, H = hero.clientHeight, t = hero.getBoundingClientRect().top, h = b.getBoundingClientRect(), M = mark.getBoundingClientRect(), q;
+      if (W < 1000) { var r = W < 760 ? 46 : 78, up = (M.bottom + h.top) / 2 - t, dn = Math.min(h.bottom - t + 8, $('.inks').getBoundingClientRect().top - t - r - 6); q = [[r + 10, up], [W - r - 10, dn], [W - r - 10, up], [r + 10, dn]]; }
+      else { var l = (h.left + 0) / 2; q = [[l * .92, H * .30], [W - l * .80, H * .62], [l * .62, H * .72], [W - l * .98, H * .24]]; }
+      for (var k = 0; k < 4; k++) { var a = q[(turn + k) % 4]; if (put(a[0], a[1], 0, 26, 4300)) { turn += k + 1; return; } }
+      i++;   // 자리에 안 들어가는 오브제는 건너뛴다
     }
-    [500, 1000, 1500].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1300);
+    [500, 900, 1300].forEach(function (m) { setTimeout(idle, m); }); setInterval(idle, 1450);
   })();
 
   /* 디토 아이콘: 앱과 같은 1.5초. 다 누르면 두 바퀴 돌고 작은 하트가 퍼진다. 하트는 실제 3D 모델(heart3d.js) */
@@ -273,18 +283,18 @@
   (function () {
     var s = $('.tour'), tabs = $$('[role=tab]', s), ps = $$('.tp', s), LEN = [7200, 5400, 6400, 6400, 5800], n = tabs.length, i = 0, left = LEN[0], last = 0, seen = false, auto = !calm, raf = 0;
     function go(k, hand) {
-      i = (k + n) % n; left = LEN[i]; s.style.setProperty('--len', LEN[i] + 'ms');
+      i = (k + n) % n; left = LEN[i];
       tabs.forEach(function (b, m) { b.setAttribute('aria-selected', m === i); b.tabIndex = m === i ? 0 : -1; }); ps.forEach(function (p, m) { p.classList.toggle('on', m === i); });
-      if (hand) { auto = false; s.classList.remove('auto'); }
+      if (hand) auto = false;
       var row = tabs[0].parentNode; row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
     }
-    function tick(t) { raf = 0; if (!seen || !auto) return; var hold = s.matches('.tps:hover') || !!s.querySelector('.tps:hover,.tb :focus-visible'); s.classList.toggle('hold', hold); if (!hold) left -= Math.min(100, t - (last || t)); last = t; if (left <= 0) go(i + 1); raf = requestAnimationFrame(tick); }
+    function tick(t) { raf = 0; if (!seen || !auto) return; var hold = s.matches('.tps:hover') || !!s.querySelector('.tps:hover,.tb :focus-visible'); if (!hold) left -= Math.min(100, t - (last || t)); last = t; if (left <= 0) go(i + 1); raf = requestAnimationFrame(tick); }
     tabs.forEach(function (b, m) {
       b.addEventListener('click', function () { go(m, true); ga('tour_tab', { tab: m }); });
       b.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(i + d, true); tabs[i].focus(); } });
     });
     // 화면에 들어올 때 장면을 처음부터
-    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; s.classList.toggle('auto', auto); left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } if (!seen) s.classList.remove('auto'); }, { threshold: .25 }).observe($('.tps', s));
+    new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; if (seen && !was) { ps[i].classList.remove('on'); void s.offsetWidth; left = LEN[i]; ps[i].classList.add('on'); last = 0; if (auto && !raf) raf = requestAnimationFrame(tick); } }, { threshold: .25 }).observe($('.tps', s));
   })();
 
   /* 디토 스튜디오 티저: 화면에 들어오면 위젯이 흐린 편집 화면 위로 떠오른다 */
@@ -296,4 +306,52 @@
       if (on) { c.classList.add('on'); if (!calm.matches) id = setInterval(function () { w.dataset.c = n = (n + 1) % 5; }, 2400); }
     }, { threshold: .4 }).observe(c);
   })();
+
+  /* 하단 문장: 젤리 둘, 말풍선, 레트로 하나가 한 조합. 차례로 바뀌고, 오브제가 저마다 작동하고, 누르면 젤리가 튄다 */
+  (function () {
+    var end = $('.end'), h = $('h2', end), S = JSON.parse(h.dataset.set), J = $$('.jl', h), say = $('.c-say', h), tx = $('span', say), ob = $('.ob', h), i = 0, id = [], seen = false, first = true;
+    var SP = 'cubic-bezier(.3,1.5,.5,1)', later = function (f, t) { id.push(setTimeout(f, t)); };
+    function squash(el, d) { el.animate([{ transform: 'none' }, { transform: 'scale(1.1,.86)' }, { transform: 'translateY(-9%) scale(.94,1.09) rotate(-3deg)' }, { transform: 'scale(1.03,.97)' }, { transform: 'none' }], { duration: d || 520, easing: 'ease-out' }); }
+    function swap(el, f, spin) {
+      el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.16,.7)', opacity: 1, offset: .45 }, { transform: 'scale(.2) rotate(' + spin + 'deg)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).onfinish = function () {
+        f(); el.animate([{ transform: 'scale(.2) rotate(' + -spin + 'deg)', opacity: 0 }, { transform: 'scale(.88,1.2)', opacity: 1, offset: .5 }, { transform: 'scale(1.1,.9)', offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'ease-out' });
+      };
+    }
+    function work() { for (var k = 0; k < 4; k++) later(function (n) { ob.classList.toggle('go', n % 2 === 0); squash(ob); }.bind(null, k), 900 + k * 800); }     // 작동, 제자리, 작동, 제자리
+    function fit(w0) { var w = say.offsetWidth; if (w0 !== w) say.animate([{ width: w0 + 'px' }, { width: w + 'px' }], { duration: 420, easing: SP }); }
+    function show(k) {
+      var s = S[i = (k + S.length) % S.length];
+      J.forEach(function (el, n) { later(function () { swap(el, function () { el.firstElementChild.src = s[n]; }, n ? 40 : -40); }, n * 110); });
+      later(function () { var w0 = say.offsetWidth; tx.textContent = s[2]; fit(w0); tx.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: SP }); }, 260);
+      later(function () { swap(ob, function () { ob.classList.remove('go'); ob.children[0].src = s[3]; ob.children[1].src = s[4]; }, 14); }, 380);
+      run(700);
+    }
+    function run(d) { later(work, d); later(function () { clear(); show(i + 1); }, d + 4600); }
+    function clear() { id.forEach(clearTimeout); id = []; }
+    function pop(e) {                                                       // 누른 자리에서 젤리가 튀어나온다
+      var R = e.currentTarget.getBoundingClientRect(), x = R.left + R.width / 2 + scrollX, y = R.top + R.height / 2 + scrollY;
+      for (var k = 0; k < 7; k++) (function (k) {
+        var im = new Image(), a = -Math.PI * (.12 + .76 * (k + Math.random() * .6) / 7), v = 110 + Math.random() * 110, z = 38 + Math.random() * 26, q = S[(i + k) % S.length][k % 2]; im.src = q; im.alt = ''; im.className = 'pj'; im.style.cssText = 'left:' + (x - z / 2) + 'px;top:' + (y - z / 2) + 'px;width:' + z + 'px'; document.body.appendChild(im);
+        var X = Math.cos(a) * v, Y = Math.sin(a) * v, r = Math.random() * 240 - 120;
+        im.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'translate(' + X * .7 + 'px,' + Y + 'px) scale(1.1) rotate(' + r * .6 + 'deg)', opacity: 1, offset: .4, easing: 'ease-in' }, { transform: 'translate(' + X * 1.3 + 'px,' + (Y + 190) + 'px) scale(.7) rotate(' + r + 'deg)', opacity: 0 }], { duration: 950 + Math.random() * 250, easing: 'cubic-bezier(.1,.7,.4,1)' }).onfinish = function () { im.remove(); };
+      })(k);
+    }
+    function play(on) { clear(); if (!on || calm) return; if (first) { first = false; run(1500); } else run(300); }
+    new IntersectionObserver(function (e) { var on = e[e.length - 1].isIntersecting; if (on) end.classList.add('on'); if (on !== seen) { seen = on; play(on && !document.hidden); } }, { threshold: .5 }).observe(h);
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); if (!calm) S.forEach(function (s) { [0, 1, 3, 4].forEach(function (n) { new Image().src = s[n]; }); }); } }, { rootMargin: '1200px 0px' }).observe(end);
+    document.addEventListener('visibilitychange', function () { play(seen && !document.hidden); });
+    J.forEach(function (el) { el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !calm) squash(el, 460); }); });
+    $$('.c', h).forEach(function (c) { c.addEventListener('click', function (e) { if (calm) return; pop(e); clear(); show(i + 1); }); });
+  })();
+})();
+
+/* 친구에게 링크 보내기: 휴대폰은 공유 창, 안 되면 복사 */
+(() => {
+  const b = document.querySelector('.send'); if (!b) return; const s = b.firstElementChild, t0 = s.textContent; let k;
+  b.addEventListener('click', async () => {
+    const url = b.dataset.url;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); s.textContent = b.dataset.sent; } catch (e) { s.textContent = url; }
+    clearTimeout(k); k = setTimeout(() => { s.textContent = t0; }, 2400);
+  });
 })();

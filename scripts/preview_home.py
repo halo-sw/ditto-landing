@@ -18,6 +18,7 @@ for src,n in (('index.html','미리보기_한국어.html'),('en/index.html','미
     s=(R/src).read_text()
     s=re.sub(r'<script async src="https://www.google[\s\S]*?</script><script>[\s\S]*?</script>','',s); s=re.sub(r'<script src="/assets/web-count.js"[^>]*></script>|<link rel="preload"[^>]*>|<link rel="(?:icon|apple-touch-icon)"[^>]*>','',s)
     s=re.sub(r'<link rel="stylesheet" href="(/assets/[^"?]+)[^"]*">',lambda m:'<style>'+(css if m[1].endswith('home.css') else (R/m[1].lstrip('/')).read_text())+'</style>',s); s=re.sub(r'<script src="/assets/home/([a-z0-9-]+\.js)[^>]*></script>','',s).replace('</body>','<script>'+(R/'assets/home/heart-mesh.js').read_text()+(R/'assets/home/heart3d.js').read_text()+js+'</script></body>')
+    s=re.sub(r'data-set="[^"]*"',lambda m:re.sub(r'(/assets/[^&?]+)(?:\?v=\w+)?',lambda q:uri(q[1]),m[0]),s)
     s=re.sub(r'data-img="(/assets/[^"?]+)[^"]*"',lambda m:f'data-img="{uri(m[1])}" data-nar="{uri(m[1].replace(".webp","-narrow.webp"))}"',s)
     s=re.sub(r'(src|srcset)="(/assets/[^"?]+)(?:\?[^"]*)?"',lambda m:f'{m[1]}="{uri(m[2])}"',s); s=local(s)
     (O/n).write_text(s); print(n,len(s)//1024,'KB')
