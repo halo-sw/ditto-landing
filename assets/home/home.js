@@ -324,13 +324,16 @@
     function on(c, ms) {
       if (!S[i][1].length) return;
       clearTimeout(c.off); if (!c.classList.contains('on')) {
-        var im = c.querySelector('img') || c.appendChild(new Image()); im.alt = ''; im.src = S[i][1][n++ % S[i][1].length]; c.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); im.offsetWidth; c.classList.add('on');
+        var O = S[i][1], use = C.filter(function (q) { return q.classList.contains('on'); }).map(function (q) { return q.dataset.o; }), u = O.map(function (_, k) { return O[(n + k) % O.length]; }).filter(function (q) { return use.indexOf(q) < 0; })[0];
+        if (!u) return; n = O.indexOf(u) + 1; c.dataset.o = u;                 // 같은 물건이 한 번에 둘 나오지 않게
+        var im = c.querySelector('img') || c.appendChild(new Image()); im.alt = ''; im.src = u; c.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); im.offsetWidth; c.classList.add('on');
       }
       if (ms) c.off = setTimeout(function () { c.classList.remove('on'); }, ms);
     }
     function pick() {                                                       // 바뀌는 낱말에서만, 서로 붙지 않은 글자를 셋까지 섞어 고른다
-      var a = C.map(function (_, k) { return k; }).filter(function (k) { var w = W.indexOf(C[k].parentNode); return S.some(function (q) { return q[0][w] !== S[0][0][w]; }); }).sort(function () { return Math.random() - .5; }), o = [];
-      a.forEach(function (k) { if (o.length < 3 && o.every(function (q) { return Math.abs(q - k) > 1; })) o.push(k); }); return o;
+      var a = C.map(function (_, k) { return k; }).filter(function (k) { var w = W.indexOf(C[k].parentNode); return S.some(function (q) { return q[0][w] !== S[0][0][w]; }); }), best = [];
+      for (var t = 0; t < 12 && best.length < 3; t++) { var o = []; a.sort(function () { return Math.random() - .5; }).forEach(function (k) { if (o.length < 3 && o.every(function (q) { return Math.abs(q - k) > 1; })) o.push(k); }); if (o.length > best.length) best = o; }   // 자리를 잘못 뽑아 둘만 나오는 일이 없게
+      return best;
     }
     function beat(d) { later(function () { pick().forEach(function (k, q) { var c = C[k]; later(function () { on(c, 850); }, q * 85); }); }, d); later(next, d + 2100); }
     function swap(b, s) {                                                   // 낱말 하나: 위로 빠지고, 칸 너비가 맞춰지며 새 낱말이 아래에서 올라온다
