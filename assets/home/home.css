@@ -219,7 +219,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
 .c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
-.c-av{align-items:flex-end;height:1em}.jl{display:block;width:max(44px,1.24em);height:max(44px,1.24em);transform-origin:50% 100%}.jl+.jl{margin-left:-.1em}.jl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}
+.c-av{align-items:flex-end;height:1em}.jl{display:block;width:max(44px,1.24em);height:max(44px,1.24em);transform-origin:50% 100%}.jl+.jl{margin-left:.04em}.jl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}
 /* 앱 ChatRow.swift의 내 말풍선: 꼬리 없음, 사방 둥근 20, 여백 16/10, 글자 16, #D96BEB에서 #8F5BF0 */
 .c-say{justify-content:center;white-space:nowrap;overflow:hidden;height:2.8em;padding:0 1em;border-radius:1.4em;background:linear-gradient(90deg,#D96BEB,#8F5BF0);font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%}
 .c-ph{height:max(88px,1.7em);width:max(88px,1.7em);vertical-align:middle;margin:0 .06em 0 0}
