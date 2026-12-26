@@ -40,7 +40,7 @@ KO = dict(
     privacy="개인정보 처리방침", terms="이용약관", contact="문의하기", archive="졸업전시", foot="바닥글",
     menu=["디토", "플래터", "기능", "스튜디오"],
     yuna="유나", hop="하트 색 바꾸기", inks_label="하트 색 고르기", inks=["퍼플", "핑크", "피치", "민트", "시안"],
-    js=dict(menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="디토됐어요!"),
+    js=dict(menu="메뉴", close="닫기", hold="하트를 꾹 눌러 보세요", holding="계속 누르세요", early="조금만 더 길게 눌러 보세요", done="완료"),
 )
 EN = dict(
     lang="en", url="https://ditto.place/en/", other="/", other_lang="ko", other_name="한국어", locale="en_US",
@@ -67,7 +67,7 @@ EN = dict(
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
-    js=dict(menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Dittoed!"),
+    js=dict(menu="Menu", close="Close", hold="Press and hold the heart", holding="Keep holding", early="Hold a little longer", done="Done"),
 )
 
 # 디토 아이콘 (원본: 앱 저장소 web/studio/js/heart.js, 앱 DittoHeartIcon.swift)
@@ -189,7 +189,7 @@ def page(t):
   <div class="mark" role="img" aria-label="Ditto!"></div>
   <div class="heart" role="button" tabindex="0" aria-label="{e(t["heart"])}">
     <canvas aria-hidden="true"></canvas>{HEART}
-    <div class="hint" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
+    <div class="hint sr" aria-live="polite"><span>{e(t["js"]["hold"])}</span></div>
   </div>
   <div class="inks" role="group" aria-label="{e(t["inks_label"])}" hidden>{inks}</div>
   <div class="hero-t">{pill("home_hero")}</div>

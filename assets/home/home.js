@@ -100,7 +100,8 @@
     function stop() { demo = 0; b.style.setProperty('--p', 0); }
     b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; near = true; if (demo) stop(); });
     b.addEventListener('pointerleave', function () { near = false; next = Math.max(next, performance.now() + 2500); });
-    function say(s) { ht.textContent = s; h.classList.toggle('ok', s === T.done); h.classList.toggle('on', s === T.holding); }
+    /* 눈에는 보이지 않고 화면을 소리로 듣는 분에게만 읽힌다 */
+    function say(s) { ht.textContent = s; }
     function back(ms) { clearTimeout(timer); timer = setTimeout(function () { say(T.hold); }, ms); }
     function go(turns, ms, grow) { spin = { a: turns * Math.PI * 2, ms: ms, t: performance.now(), grow: grow }; }
     function frame(n) {
