@@ -135,7 +135,7 @@ def page(t):
     scenes = ["".join(f'<span class="ph room r{n+1}">{im("", TI("room-" + k))}</span>' for n, k in enumerate(("sora", "nari", "jaemin"))),
               f'<div class="two"><figure><figcaption>{x["nari"]}</figcaption><div class="a dw">{im("", P("r-croissant"))}<b>🥐 {w["cup"]}</b>{HT("purple")}</div><span class="ring"></span>{HEART.replace("mini", "hh")}</figure><figure><figcaption>{x["me"]}</figcaption><span class="slot"></span><div class="b dw">{im("", P("r-croissant"))}<span class="fr">{A("nari")}{e(t["yuna"])}</span>{HT("purple")}</div></figure></div>',
               f'<div class="feed"><div class="who">{A("taeyul")}<p><b>{x["taeyul"]}</b><span>{x["ago"]}</span></p></div><p class="up">{x["up"]}</p><div class="wall">{im("full", v("/assets/home/wid/bg-washed-denim.webp"))}{im("wg", TI("board"))}<span class="rc">💜 3</span></div><p class="cm c1">{A("bom")}<b>{x["bom"]}</b>{x["c1"]}</p><p class="cm c2">{A("gyeol")}<b>{x["gyeol"]}</b>{x["c2"]}</p></div>',
-              f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span>{x["m1"]}</span></p><p class="mine m2"><span>{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span>{x["m3"]}</span></p></div>',
+              f'<div class="chat"><p class="rm">{x["room"]}</p><p class="you m1">{A("gyeol")}<span><small>{x["gyeol"]}</small><span class="bb">{x["m1"]}</span></span></p><p class="mine m2"><span class="bb">{x["m2"]}</span></p><p class="mine m3">{im("wg", TI("train"))}</p><p class="you m4">{A("bom")}<span><small>{x["bom"]}</small><span class="bb">{x["m3"]}</span></span></p></div>',
               # 방명록 v3 6x6 (Figma 463:293): 지난 안부가 먼저 있고, 새 글이 맨 위에 도착하면서 아래로 밀린다
               f'<div class="sg gw"><p class="sg-h"><b>{x["gbk"]}</b><i>{x["gbn"]}</i></p><div class="gn"><div><p class="sg-p">{A("yeoul")}<span><b>{x["yeoul"]}</b>{x["now"]}</span></p><p class="sg-b">{x["g3"]}</p></div></div><p class="sg-l">{x["gbo"]}</p>' + "".join(f'<p class="sg-r {c}">{A(k)}<span><b>{x[k]}</b>{x[g]}</span></p>' for k, g, c in (("taeyul", "g2", "o1"), ("bom", "g1", "o2"), ("gyeol", "g4", "o3"))) + '</div>']
     EN_ = "-en" if t["lang"] == "en" else ""
@@ -148,10 +148,11 @@ def page(t):
     menu = "".join(f'<li><a href="{href}" data-img="{MENU % img}"' + (f' data-e="{en}"' if en else "") + f'>{e(n)}</a></li>' for n, (href, img), en in zip(t["menu"], spots, eng))
     inks = "".join(f'<button type="button" data-ink="{",".join(c)}" data-glow="{GLOW[k]}" aria-label="{e(n)}" aria-pressed="{str(k == 0).lower()}"><img alt="" width="110" height="71"></button>' for k, (c, n) in enumerate(zip(INKS, t["inks"])))
     AVI = lambda k: f'<img src="{v(f"/assets/home/av/{k}.webp")}" alt="" loading="lazy">'
+    EI = lambda k: f'<img src="{v("/assets/home/end/" + k + ".webp")}" alt="" loading="lazy">'   # Blender로 만든 디토 오브제
     end = "<br>".join(e(x) for x in t["end_h"]).format(
-        av=f'<span class="c c-av" aria-hidden="true">{AVI("nari")}{AVI("sora")}{AVI("bom")}</span>',
-        say=f'<span class="c c-say" aria-hidden="true">{e(t["end_say"])}<img src="{v("/assets/cast/pack-stickers/01-jelly/bubble-duck.webp")}" alt="" loading="lazy"></span>',
-        ph=f'<span class="c c-ph" aria-hidden="true"><img src="{v("/assets/home/tour/room-sora.webp")}" alt="" loading="lazy"></span>')
+        av=f'<span class="c c-av" aria-hidden="true">{EI("cat")}{EI("bunny")}{EI("bear")}</span>',
+        say=f'<span class="c c-say" aria-hidden="true">{e(t["end_say"])}</span>',
+        ph=f'<span class="c c-ph" aria-hidden="true">{EI("platter")}</span>')
     row = dock(t["lang"]); links = re.search(r'>(<a .*</a>)<', row)[1]   # 아래에 늘 있는 줄. 휴대폰에서는 메뉴와 바닥글에 넣는다
     ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ditto!", "operatingSystem": "iOS 18.0", "applicationCategory": "SocialNetworkingApplication",
                      "url": t["url"], "image": OG_IMG, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)

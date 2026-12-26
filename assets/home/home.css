@@ -191,7 +191,8 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .cm{display:flex;align-items:center;gap:1.6cqw;padding-top:1.8cqw;white-space:nowrap}.cm .av{width:5cqw;height:5cqw}
 .on .rc{animation:pop .45s 1.1s cubic-bezier(.3,1.6,.5,1) both}.on .c1{animation:up .45s 2s both}.on .c2{animation:up .45s 3.3s both}
 .rm{font-weight:700;padding-bottom:2cqw}.chat p{display:flex}.chat .you{align-items:flex-end;gap:1.6cqw;margin-top:1.6cqw}.chat .mine{justify-content:flex-end;margin-top:1.6cqw}
-.chat p span{padding:1.5cqw 2.8cqw;border-radius:3.4cqw;background:#F1EDF6}.chat .mine span{background:#8A2BD2;color:#fff}.chat .wg{width:27cqw;height:27cqw}
+/* 말풍선은 앱 ChatRow.swift 값: 글자 16, 여백 16/10, 둥근 20, 묶음 간격 안쪽 8, 이름 11 */
+.chat .bb{padding:.625em 1em;border-radius:1.25em;line-height:1.55;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.chat .mine .bb{background:linear-gradient(90deg,#D96BEB,#8F5BF0);color:#fff;box-shadow:none}.chat .you>span{display:grid;justify-items:start;gap:.3em}.chat .you small{padding-left:.25em;font-size:max(9px,.6875em);line-height:1.3;font-weight:500;color:#77717E}.chat .wg{width:27cqw;height:27cqw}
 .on .m1{animation:up .4s .4s both}.on .m2{animation:up .4s 1.5s both}.on .m3{animation:pop .5s 2.3s cubic-bezier(.3,1.4,.5,1) both}.on .m4{animation:up .4s 3.8s both}
 .t3{background:linear-gradient(150deg,#E3E9FD,#EDE4FC)}.t4{background:linear-gradient(150deg,#FBE8F3,#F0E4FC)}.t5{background:linear-gradient(150deg,#E4EEFC,#E9E2FB)}
 .on .slot{animation:off .3s 2.6s both}@keyframes off{to{opacity:0}}.say-t p,.say-t li{text-wrap:pretty}
@@ -199,7 +200,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @media (max-width:1100px) and (min-width:761px){.tp{grid-template-columns:1fr 54%;gap:32px}.say-t h3{font-size:26px}}
 @media (max-width:760px){.tb{flex-wrap:nowrap;justify-content:flex-start;margin:16px -24px -20px;padding:12px 24px 20px;overflow-x:auto;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tb button{flex:none;padding:0 16px}
   .tps{margin-top:24px}.room{--w:56cqw}.tp{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;align-content:start}.tv{order:-1;border-radius:24px}.say-t h3{font-size:24px}.say-t>p{margin-top:10px}.say-t ul{margin-top:20px}.say-t li{padding:12px 0}
-  .feed,.chat{width:82cqw}.gw{--u:calc(64cqw/177)}}
+  .feed,.chat{width:82cqw}.chat{padding:3cqw 3.4cqw}.chat .wg{width:19cqw;height:19cqw}.chat .rm{padding-bottom:0}.chat .you,.chat .mine{margin-top:1cqw}.gw{--u:calc(64cqw/177)}}
 
 /* 안심 */
 
@@ -207,20 +208,20 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* 마무리 */
 /* 보라 판 위에 큰 로고, 글자마다 젤리가 떨어져 앉는다 */
-/* 끝맺음: 문장 사이에 뜻이 맞는 디토 조각을 끼운다 (생각나는=친구들, 에게=남길 말, 놀러=플래터) */
+/* 끝맺음: 문장 사이에 디토 오브제를 끼운다 (생각나는=젤리 친구들, 에게=앱의 내 말풍선, 놀러=플래터) */
 .end{margin-top:120px}
 .end-c{display:flex;flex-direction:column;align-items:center;padding:120px 24px 32px;text-align:center}
 .end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
 .c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
-.c-av img{width:.94em;height:.94em;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .05em #fff}.c-av img+img{margin-left:-.3em}
-.c-say{height:1.4em;padding:0 .4em;font-size:.6em;line-height:1.4;vertical-align:.05em;margin:0 .16em;border-radius:.7em .7em .7em .16em;background:#6655D2;color:#fff;font-weight:500;letter-spacing:-.02em;transform-origin:0 100%}
-.c-say img{position:absolute;right:.1em;bottom:calc(100% - .16em);width:.92em;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 .06em .06em rgba(70,20,120,.22))}
-.c-ph{width:.72em;height:1.12em;vertical-align:-.22em;margin:0 .16em;border-radius:.15em;overflow:hidden;align-items:flex-start;rotate:6deg;box-shadow:0 0 0 .045em #17131C,0 .16em .24em -.04em rgba(50,16,80,.45)}.c-ph img{width:100%}
-.end:not(.on) .c-av img,.end:not(.on) .c-say,.end:not(.on) .c-ph,.end:not(.on) .c-say img{opacity:0}
-.end.on .c-av img{animation:cin .6s calc(.1s + var(--d,0s)) both}.c-av img:nth-child(2){--d:.09s}.c-av img:nth-child(3){--d:.18s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}.end.on .c-say img{animation:sit .9s 1.15s both}
+.c-av{align-items:flex-end;height:1em}.c-av img{height:.98em;width:auto;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}.c-av img:nth-child(2){height:1.22em;margin:0 -.06em 0 -.05em}
+/* 앱 ChatRow.swift의 내 말풍선: 꼬리 없음, 사방 둥근 20, 여백 16/10, 글자 16, #D96BEB에서 #8F5BF0 */
+.c-say{isolation:isolate;height:2.8em;padding:0 1em;font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%;filter:drop-shadow(0 .16em .22em rgba(110,50,200,.26))}
+.c-say::before{content:"";position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-width:0 1.4em;border-image:url(/assets/home/end/chat.webp) 0 165 fill / 0 1.4em stretch}
+.c-ph{height:1.3em;vertical-align:-.3em;margin:0 .14em}.c-ph img{height:100%;width:auto;filter:drop-shadow(0 .08em .12em rgba(70,20,120,.24))}
+.end:not(.on) .c-av img,.end:not(.on) .c-say,.end:not(.on) .c-ph{opacity:0}
+.end.on .c-av img{animation:cin .6s calc(.1s + var(--d,0s)) both}.c-av img:nth-child(2){--d:.09s}.c-av img:nth-child(3){--d:.18s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}
 @keyframes cin{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{opacity:1;transform:none}}
-@keyframes sit{0%{opacity:0;transform:translateY(-190%) rotate(24deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}15%{opacity:1}48%{transform:scale(1.2,.76);animation-timing-function:ease-out}66%{transform:translateY(-16%) scale(.95,1.06);animation-timing-function:ease-in}82%{transform:scale(1.07,.92)}100%{opacity:1;transform:none}}
 .foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#fff;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
 .foot small{font-size:13px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot a:hover{color:var(--deep)}.foot-s{display:flex;gap:20px}.foot-m,.x-isl-more{display:none}
 @media (min-width:1080px){.end-c{padding-bottom:78px}.foot{position:absolute;z-index:31;left:0;right:0;justify-content:space-between;margin-top:-54px;padding:0 40px;background:none;pointer-events:none}.foot a{pointer-events:auto}}   /* 넓은 화면: 저작권, 고정 줄, 언어가 한 줄 */
