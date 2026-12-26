@@ -60,6 +60,7 @@
       if (x < r + 6 || x > W - r - 6 || y < r + 6 || y > H.height - r - 6) return false; x += H.left; y += H.top;
       if (x > m.left - r && x < m.right + r && y < m.bottom + r) return false;                                                     // 로고
       if (Math.pow((x - h.left - h.width / 2) / (h.width / 2 + r * .72), 2) + Math.pow((y - h.top - h.height * .46) / (h.height / 2 + r * .72), 2) < 1) return false;     // 하트
+      var c = $('.inks').getBoundingClientRect(); if (c.width && y > c.top - r - 4 && Math.abs(x - c.left - c.width / 2) < c.width / 2 + r) return false;   // 색 고르기
       if (y > t.top - r && Math.abs(x - t.left - t.width / 2) < t.width / 2 + r) return false;
       return !on.some(function (o) { return Math.hypot(o.x - x + H.left, o.y - y + H.top) < (o.r + r) * .92; });
     }
@@ -88,7 +89,7 @@
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(hero);
     function idle() {   // 하트 둘레의 정해진 자리를 돌아가며
       if (!seen || document.hidden || performance.now() - moved < 2200) return; var W = hero.clientWidth, H = hero.clientHeight, t = hero.getBoundingClientRect().top, h = b.getBoundingClientRect(), M = mark.getBoundingClientRect(), q;
-      if (W < 1000) { var r = W < 760 ? 46 : 78, up = (M.bottom + h.top) / 2 - t, dn = h.bottom - t + 8; q = [[r + 10, up], [W - r - 10, dn], [W - r - 10, up], [r + 10, dn]]; }
+      if (W < 1000) { var r = W < 760 ? 46 : 78, up = (M.bottom + h.top) / 2 - t, dn = Math.min(h.bottom - t + 8, $('.inks').getBoundingClientRect().top - t - r - 6); q = [[r + 10, up], [W - r - 10, dn], [W - r - 10, up], [r + 10, dn]]; }
       else { var l = (h.left + 0) / 2; q = [[l * .92, H * .30], [W - l * .80, H * .62], [l * .62, H * .72], [W - l * .98, H * .24]]; }
       for (var k = 0; k < 4; k++) { var a = q[(turn + k) % 4]; if (put(a[0], a[1], 0, 26, 4300)) { turn += k + 1; return; } }
       i++;   // 자리에 안 들어가는 오브제는 건너뛴다
@@ -342,4 +343,15 @@
     J.forEach(function (el) { el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !calm) squash(el, 460); }); });
     $$('.c', h).forEach(function (c) { c.addEventListener('click', function (e) { if (calm) return; pop(e); clear(); show(i + 1); }); });
   })();
+})();
+
+/* 친구에게 링크 보내기: 휴대폰은 공유 창, 안 되면 복사 */
+(() => {
+  const b = document.querySelector('.send'); if (!b) return; const s = b.firstElementChild, t0 = s.textContent; let k;
+  b.addEventListener('click', async () => {
+    const url = b.dataset.url;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); s.textContent = b.dataset.sent; } catch (e) { s.textContent = url; }
+    clearTimeout(k); k = setTimeout(() => { s.textContent = t0; }, 2400);
+  });
 })();

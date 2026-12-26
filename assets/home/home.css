@@ -319,3 +319,13 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .st-f::after{content:"";position:absolute;left:35%;top:1.5%;width:30%;height:4%;border-radius:99px;background:#0B0A0D}
   .st-w{--u:calc(74.3cqw/172);left:50%;top:45.35%}}
 @media (prefers-reduced-motion:reduce){.st-w{transition:none}}
+
+/* 첫 화면의 한 줄 소개, 친구에게 보내기 */
+.hero-t p{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:14px;font-size:15px;line-height:1.4;font-weight:500;color:var(--body);white-space:nowrap}
+.send{min-height:48px;margin-top:8px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:700;color:#8A35D6;transition:background .2s}
+.send:active{background:#F4ECFD}.send:focus-visible{outline:2px solid var(--violet);outline-offset:2px}@media (hover:hover){.send:hover{background:#F4ECFD}}
+@media (max-height:760px){.hero-t p{margin-top:8px;font-size:14px}}
+@media (max-width:760px){.send{width:100%}
+  /* 소개 카드 셋은 옆으로 넘겨 본다. 다음 카드가 살짝 보인다 */
+  .intro .grid{display:flex;gap:14px;margin:32px -24px 0;padding:0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.intro .grid::-webkit-scrollbar{display:none}.intro .grid>li{flex:0 0 78%;scroll-snap-align:start}}
+@media (min-width:761px) and (max-height:800px){.hero-t{top:78.5%}.inks{top:72%}.heart{top:46.5%}}
