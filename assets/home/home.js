@@ -307,32 +307,41 @@
     }, { threshold: .4 }).observe(c);
   })();
 
-  /* 하단 문장: 바뀌는 줄의 글자 셋이 오브제로 튀어 올랐다가 글자로 돌아온다. 시간은 wabi.ai를 잰 값(3.45초 주기, 0.35초 뒤 시작, 0.65초 유지)에 맞추고 유지만 조금 길게.
+  /* 하단 문장: 짝이 맞는 동사와 명사가 제자리에서 차례로 바뀐다(듣는 → 찍은, 노래를 → 사진을). 읽을 틈을 준 뒤 글자 셋이 오브제로 튀어 올랐다가 돌아온다(wabi.ai 방식).
      글자에 마우스를 올리면 그 글자가 오브제로, 문장을 누르면 다음 문장으로 */
   (function () {
-    var h = $('.end h2'), x = $('.x', h), S = JSON.parse(h.dataset.set), i = 0, n = 0, id = [], seen = false, C = [];
+    var h = $('.end h2'), x = $('.x', h), S = JSON.parse(h.dataset.set).map(function (s) { return [s[0].split(' '), s[1]]; }), i = 0, n = 0, id = [], seen = false, C = [], W = [];
     var later = function (f, t) { id.push(setTimeout(f, t)); }, clear = function () { id.forEach(clearTimeout); id = []; };
-    function set(s) {                                                       // 글자마다 칸을 만들고 제 너비를 재어 둔다
-      x.textContent = ''; C = [];
-      s.split('').forEach(function (g) { if (g === ' ') { x.appendChild(document.createTextNode(' ')); return; } var c = document.createElement('span'), t = document.createElement('i'); c.className = 'ch'; t.textContent = g; c.appendChild(t); x.appendChild(c); C.push(c); });
-      size();
+    function fill(b, s) {                                                   // 낱말 칸에 글자마다 칸을 만들고 제 너비를 재어 둔다
+      b.dataset.t = s; b.textContent = ''; s.split('').forEach(function (g) { var c = document.createElement('span'), t = document.createElement('i'); c.className = 'ch'; t.textContent = g; c.appendChild(t); b.appendChild(c); });
+      C = [].slice.call(x.querySelectorAll('.ch')); size();
     }
     function size() { var f = parseFloat(getComputedStyle(h).fontSize); C.forEach(function (c) { c.style.setProperty('--w', (c.firstChild.offsetWidth / f).toFixed(4) + 'em'); }); }
+    function still() { W.forEach(function (b, k) { b.className = 'sl'; b.style.width = ''; if (b.dataset.t !== S[i][0][k]) fill(b, S[i][0][k]); }); }   // 바뀌다 멈췄으면 지금 문장으로 맞춘다
+    x.textContent = ''; S[0][0].forEach(function (s, k) { if (k) x.appendChild(document.createTextNode(' ')); var b = document.createElement('span'); b.className = 'sl'; x.appendChild(b); W.push(b); fill(b, s); });
     function on(c, ms) {
       clearTimeout(c.off); if (!c.classList.contains('on')) {
         var im = c.querySelector('img') || c.appendChild(new Image()); im.alt = ''; im.src = S[i][1][n++ % 3]; c.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); im.offsetWidth; c.classList.add('on');
       }
       if (ms) c.off = setTimeout(function () { c.classList.remove('on'); }, ms);
     }
-    function pick() {                                                       // 첫 글자는 두고, 서로 붙지 않은 글자 셋을 섞어 고른다
-      var a = C.map(function (_, k) { return k; }).slice(1).sort(function () { return Math.random() - .5; }), o = []; a.forEach(function (k) { if (o.length < 3 && o.every(function (q) { return Math.abs(q - k) > 1; })) o.push(k); }); return o;
+    function pick() {                                                       // 바뀌는 낱말에서만, 서로 붙지 않은 글자를 셋까지 섞어 고른다
+      var a = C.map(function (_, k) { return k; }).filter(function (k) { var w = W.indexOf(C[k].parentNode); return S.some(function (q) { return q[0][w] !== S[0][0][w]; }); }).sort(function () { return Math.random() - .5; }), o = [];
+      a.forEach(function (k) { if (o.length < 3 && o.every(function (q) { return Math.abs(q - k) > 1; })) o.push(k); }); return o;
     }
-    function beat(d) { pick().forEach(function (k, q) { later(function () { on(C[k], 850); }, d + q * 85); }); later(next, d + 2850); }
-    function next() { clear(); x.classList.add('out'); later(function () { i = (i + 1) % S.length; n = 0; set(S[i][0]); x.offsetWidth; x.classList.remove('out'); beat(420); }, 160); }
-    set(S[0][0]); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); if (calm) return;
-    new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v === seen) return; seen = v; clear(); x.classList.remove('out'); if (v) beat(500); }, { threshold: .5 }).observe(h);
+    function beat(d) { later(function () { pick().forEach(function (k, q) { var c = C[k]; later(function () { on(c, 850); }, q * 85); }); }, d); later(next, d + 2100); }
+    function swap(b, s) {                                                   // 낱말 하나: 위로 빠지고, 칸 너비가 맞춰지며 새 낱말이 아래에서 올라온다
+      b.style.width = b.offsetWidth + 'px'; b.classList.add('out');
+      later(function () { var a = b.style.width; b.className = 'sl pre'; b.style.width = ''; fill(b, s); var z = b.offsetWidth; b.style.width = a; b.offsetWidth; b.className = 'sl'; b.style.width = z + 'px'; later(function () { b.style.width = ''; }, 440); }, 170);
+    }
+    function next() {
+      clear(); still(); C.forEach(function (c) { clearTimeout(c.off); c.classList.remove('on'); }); i = (i + 1) % S.length; n = 0; var q = 0;
+      W.forEach(function (b, k) { var s = S[i][0][k]; if (s !== b.dataset.t) later(function () { swap(b, s); }, 140 * q++); }); beat(1500);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); if (calm) return;
+    new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v === seen) return; seen = v; clear(); still(); if (v) beat(900); }, { threshold: .5 }).observe(h);
     new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); S.forEach(function (s) { s[1].forEach(function (u) { new Image().src = u; }); }); } }, { rootMargin: '1200px 0px' }).observe(h);
-    document.addEventListener('visibilitychange', function () { clear(); if (document.hidden) return; x.classList.remove('out'); if (seen) beat(500); });
+    document.addEventListener('visibilitychange', function () { clear(); still(); if (!document.hidden && seen) beat(900); });
     x.addEventListener('pointerover', function (e) { var c = e.pointerType === 'mouse' && e.target.closest('.ch'); if (c) on(c, 850); });
     h.addEventListener('click', next);
   })();

@@ -63,7 +63,7 @@ EN = dict(
     st_tag="Preview", st_h="Make a widget\nthat’s all yours", st_p="Describe it in one sentence and it becomes a widget.\nThen change the color and words until it feels like you.",
     st_n="Still in the works. The final version may look different.", st_alt="A preview of Ditto Studio: trying colors on a guestbook widget with a note from Harin",
     st_w=("Guestbook", "3 new", "Harin", "now", "Love your Platter!\nSee you soon 🥰"),
-    end_h="Share your", send="Send the link to a friend", sent="Link copied", end_p="Free, for ages 14 and up. iPhone with iOS 18 or later. The app is in Korean.",
+    end_h="Share the", send="Send the link to a friend", sent="Link copied", end_p="Free, for ages 14 and up. iPhone with iOS 18 or later. The app is in Korean.",
     privacy="Privacy policy", terms="Terms", contact="Contact", archive="Graduation show", foot="Footer",
     menu=["Ditto", "Platter", "Features", "Studio"],
     yuna="Yuna", hop="Change the heart color", inks_label="Pick a heart color", inks=["Purple", "Pink", "Peach", "Mint", "Cyan"],
@@ -82,8 +82,9 @@ HEART = '<img class="mini" src="/assets/home/heart3d.webp?v=3" alt="" width="720
 # 오브제는 앱의 스티커 팩 원본(stickers50)과 앱 카메라 그림(design-assets/ditto-camera)만 쓴다. 빛과 각도가 같아 섞어도 한 벌로 보인다
 JELLY = ['duck', 'dolphin', 'dino', 'cactus', 'egg', 'butterfly', 'bolt', 'knot', 'saturn', 'cursor']
 # 하단 문장: 바뀌는 줄의 글자 셋이 뜻에 맞는 오브제로 튀어 올랐다가 다시 글자가 된다 (wabi.ai 맺음 방식)
-ENDS = [("요즘 듣는 노래를", "favorite songs", ("amp", "sampler", "synth")), ("주말에 찍은 사진을", "weekend photos", ("flash", "selfie", "folder")), ("다음 여행 계획을", "next trip plans", ("key", "dolphin", "cactus")),
-        ("오늘의 기분을", "mood today", ("egg", "duck", "butterfly")), ("재밌게 본 영상을", "favorite videos", ("camcorder", "cartridge", "saturn"))]
+# 하단 문장: 앞말은 그대로, 짝이 맞는 동사와 명사만 같이 바뀐다 (듣는 노래 → 찍은 사진). 낱말 수는 언어 안에서 모두 같게
+ENDS = [("요즘 듣는 노래를", "songs you play", ("amp", "sampler", "synth")), ("요즘 찍은 사진을", "photos you take", ("flash", "selfie", "folder")), ("요즘 가는 곳을", "places you go", ("key", "dolphin", "cactus")),
+        ("요즘 모은 스티커를", "stickers you save", ("egg", "duck", "butterfly")), ("요즘 보는 영상을", "videos you watch", ("camcorder", "cartridge", "saturn"))]
 PALS = ["amp", "selfie", "folder", "flip", "ink"]   # 기능 탭마다 장면 모서리에서 톡톡 움직이는 레트로
 MENU = "/assets/home/menu/%s.webp?v=11"
 # 하트 속 액체 색 5종: 앱의 브랜드 색 계열 (DittoFluidFill.swift DittoBrandFamily.fluid, 퍼플과 겹치는 딥 퍼플은 뺌). [가운데, 왼쪽, 오른쪽, 바탕]

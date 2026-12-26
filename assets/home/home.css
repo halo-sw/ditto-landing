@@ -231,7 +231,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .end h2{font-size:clamp(40px,5.4vw,80px);line-height:1.22;letter-spacing:-.035em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
 /* 글자 칸: 켜지면 글자가 작아져 사라지고, 칸이 넓어지면서 오브제가 아래에서 젖혀져 튀어 오른다 */
-.ln{display:block}.ln.x{transition:opacity .15s linear,transform .3s cubic-bezier(.2,.8,.3,1)}.ln.x.out{opacity:0;transform:translateY(.1em);transition-duration:.15s}
+.ln{display:block}.sl{display:inline-block;white-space:nowrap;text-align:center;transition:opacity .2s linear,transform .42s cubic-bezier(.2,.9,.25,1),width .18s cubic-bezier(.2,.9,.3,1)}.sl.out{opacity:0;transform:translateY(-.34em);transition:opacity .15s linear,transform .17s cubic-bezier(.5,0,.8,.4)}.sl.pre{opacity:0;transform:translateY(.38em);transition:none}
 .ch{position:relative;display:inline-block;width:var(--w);text-align:center;perspective:520px;transition:width .34s cubic-bezier(.3,1.2,.4,1)}.ch.on{width:1.14em}
 .ch i{display:inline-block;font-style:normal;margin:0 -1em;transform-origin:50% 62%;transition:opacity .15s linear,transform .24s cubic-bezier(.3,.9,.3,1)}.ch.on i{opacity:0;transform:scale(.34)}
 .ch img{position:absolute;left:50%;top:50%;width:1.16em;height:1.16em;margin:-.6em 0 0 -.58em;object-fit:contain;opacity:0;transform:translateY(38%) rotateX(-65deg) rotate(0deg) scale(.3);transform-origin:50% 80%;filter:drop-shadow(0 .05em .07em rgba(40,20,70,.2));transition:transform .24s cubic-bezier(.45,0,.75,.35),opacity .16s .06s linear;pointer-events:none}
@@ -256,7 +256,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .sec{padding-top:112px}
   .grid{grid-template-columns:1fr;gap:44px;margin-top:40px;max-width:none}.grid h3{margin-top:18px}.grid p{margin-top:6px}
   .note{margin-top:44px}
-  .end{margin-top:72px}.end-c{padding:72px 20px 32px}.end h2{font-size:clamp(30px,10.4vw,64px)}[lang=en] .end h2{font-size:clamp(28px,9vw,60px)}.end .pill{width:100%}.end .act{display:block;width:100%;margin-top:36px}
+  .end{margin-top:72px}.end-c{padding:72px 20px 32px}.end h2{font-size:clamp(30px,10.4vw,64px)}[lang=en] .end h2{font-size:clamp(25px,8.2vw,60px)}.end .pill{width:100%}.end .act{display:block;width:100%;margin-top:36px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 
