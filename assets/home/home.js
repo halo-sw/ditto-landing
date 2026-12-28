@@ -53,7 +53,7 @@
   /* 첫 화면: 마우스가 지나간 자리에 디토 오브제가 말랑하게 튀어나온다. 한 번에 셋까지(젤리 둘, 레트로 하나), 레트로는 나와서 작동한다.
      가만히 두면 하트 둘레에서 천천히. 로고, 하트, 글과는 겹치지 않는다 */
   (function () {
-    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
+    var hero = $('.hero'), lay = $('.trail'), mark = $('.mark'), b = $('.heart'), kinds = [].slice.call($('#tr').content.children), J = kinds.filter(function (k) { return k.dataset.b === undefined; }), R = kinds.filter(function (k) { return k.dataset.b !== undefined; }), i = 0, lx = null, ly = 0, moved = -1e9, seen = true, lit = 0, root = document.documentElement, on = [], turn = 0;
     new IntersectionObserver(function (e) { root.classList.toggle('at-top', e[0].isIntersecting); }, { rootMargin: '-60px 0px 0px' }).observe(mark);
     function free(x, y, r) {
       var H = hero.getBoundingClientRect(), m = mark.getBoundingClientRect(), h = b.getBoundingClientRect(), t = $('.hero-t').getBoundingClientRect(), W = H.width;
@@ -70,8 +70,10 @@
       if (calm) return o.el.remove();
       o.el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.14,.86)', opacity: 1, offset: .4 }, { transform: 'scale(.1)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { o.el.remove(); };
     }
+    function kind(n) { var c = Math.floor(n / 3), q = n % 3; return !R.length || q < 2 && J.length ? J[(c * 2 + q) % J.length] : R[c % R.length]; }   // 젤리 둘에 제품 하나씩
     function put(x, y, dx, dy, ms) {
-      var k = kinds[i % kinds.length], w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++;
+      if (!kinds.length) return false;
+      var k = kind(i), w = size(k), retro = k.dataset.b !== undefined; if (!free(x, y, w / 2)) return false; i++; [0, 1, 2].forEach(function (q) { var g = kind(i + q); new Image().src = (g.src || g.firstChild.src); });   // 다음 셋은 미리 받아 둔다
       var full = on.filter(function (o) { return o.retro === retro; }); if (full.length >= (retro ? 1 : 2)) gone(full[0]);
       var el = document.createElement('div'), n = k.cloneNode(true), o = { el: el, x: x, y: y, r: w / 2, retro: retro }, tilt = Math.max(-14, Math.min(14, dx * .4)); el.className = 'tw'; el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px;margin:' + -w / 2 + 'px'; el.appendChild(n); lay.appendChild(el); on.push(o);
       if (calm) return true;
@@ -194,6 +196,7 @@
     var lay = $('.bits'), kinds = [].slice.call($('#bit').content.children), J = [], jf = 0, jl = 0, turnOf = 0, ready = false;
     function load() { if (ready || calm) return; ready = true; kinds.forEach(function (k) { new Image().src = k.src; }); }
     function jelly() {
+      if (!kinds.length) return;
       var B = b.getBoundingClientRect(), A = lay.getBoundingClientRect(), n = innerWidth < 760 ? 9 : 14, x0 = B.left - A.left + B.width / 2, y0 = B.top - A.top + B.height * .45, big = Math.min(1, .62 + innerWidth / 3600);
       for (var i = 0; i < n; i++) {
         var el = kinds[turnOf++ % kinds.length].cloneNode(), u = (i + .5) / n * 2 - 1, s = (58 + Math.random() * 40) * big; el.style.width = s + 'px'; lay.appendChild(el);
@@ -307,41 +310,49 @@
     }, { threshold: .4 }).observe(c);
   })();
 
-  /* 하단 문장: 젤리 둘, 말풍선, 레트로 하나가 한 조합. 차례로 바뀌고, 오브제가 저마다 작동하고, 누르면 젤리가 튄다 */
+  /* 하단 문장: 짝이 맞는 동사와 명사가 제자리에서 차례로 바뀐다(듣는 → 찍은, 노래를 → 사진을). 읽을 틈을 준 뒤 글자 셋이 오브제로 튀어 올랐다가 돌아온다(wabi.ai 방식).
+     글자에 마우스를 올리면 그 글자가 오브제로, 문장을 누르면 다음 문장으로 */
   (function () {
-    var end = $('.end'), h = $('h2', end), S = JSON.parse(h.dataset.set), J = $$('.jl', h), say = $('.c-say', h), tx = $('span', say), ob = $('.ob', h), i = 0, id = [], seen = false, first = true;
-    var SP = 'cubic-bezier(.3,1.5,.5,1)', later = function (f, t) { id.push(setTimeout(f, t)); };
-    function squash(el, d) { el.animate([{ transform: 'none' }, { transform: 'scale(1.1,.86)' }, { transform: 'translateY(-9%) scale(.94,1.09) rotate(-3deg)' }, { transform: 'scale(1.03,.97)' }, { transform: 'none' }], { duration: d || 520, easing: 'ease-out' }); }
-    function swap(el, f, spin) {
-      el.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.16,.7)', opacity: 1, offset: .45 }, { transform: 'scale(.2) rotate(' + spin + 'deg)', opacity: 0 }], { duration: 200, easing: 'ease-in' }).onfinish = function () {
-        f(); el.animate([{ transform: 'scale(.2) rotate(' + -spin + 'deg)', opacity: 0 }, { transform: 'scale(.88,1.2)', opacity: 1, offset: .5 }, { transform: 'scale(1.1,.9)', offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'ease-out' });
-      };
+    var h = $('.end h2'), x = $('.x', h), S = JSON.parse(h.dataset.set).map(function (s) { return [s[0].split(' '), s[1]]; }), i = 0, last = {}, id = [], seen = false, C = [], W = [];
+    var later = function (f, t) { id.push(setTimeout(f, t)); }, clear = function () { id.forEach(clearTimeout); id = []; };
+    function fill(b, s) {                                                   // 낱말 칸에 글자마다 칸을 만들고 제 너비를 재어 둔다
+      b.dataset.t = s; b.textContent = ''; s.split('').forEach(function (g) { var c = document.createElement('span'), t = document.createElement('i'); c.className = 'ch'; t.textContent = g; c.appendChild(t); b.appendChild(c); });
+      C = [].slice.call(x.querySelectorAll('.ch')); size();
     }
-    function work() { for (var k = 0; k < 4; k++) later(function (n) { ob.classList.toggle('go', n % 2 === 0); squash(ob); }.bind(null, k), 900 + k * 800); }     // 작동, 제자리, 작동, 제자리
-    function fit(w0) { var w = say.offsetWidth; if (w0 !== w) say.animate([{ width: w0 + 'px' }, { width: w + 'px' }], { duration: 420, easing: SP }); }
-    function show(k) {
-      var s = S[i = (k + S.length) % S.length];
-      J.forEach(function (el, n) { later(function () { swap(el, function () { el.firstElementChild.src = s[n]; }, n ? 40 : -40); }, n * 110); });
-      later(function () { var w0 = say.offsetWidth; tx.textContent = s[2]; fit(w0); tx.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: SP }); }, 260);
-      later(function () { swap(ob, function () { ob.classList.remove('go'); ob.children[0].src = s[3]; ob.children[1].src = s[4]; }, 14); }, 380);
-      run(700);
+    function size() { var f = parseFloat(getComputedStyle(h).fontSize); C.forEach(function (c) { c.style.setProperty('--w', (c.firstChild.offsetWidth / f).toFixed(4) + 'em'); }); }
+    function still() { W.forEach(function (b, k) { b.className = 'sl'; b.style.width = ''; if (b.dataset.t !== S[i][0][k]) fill(b, S[i][0][k]); }); }   // 바뀌다 멈췄으면 지금 문장으로 맞춘다
+    x.textContent = ''; S[0][0].forEach(function (s, k) { if (k) x.appendChild(document.createTextNode(' ')); var b = document.createElement('span'); b.className = 'sl'; x.appendChild(b); W.push(b); fill(b, s); });
+    function on(c, ms) {
+      if (!S[i][1].length) return;
+      clearTimeout(c.off); if (c.classList.contains('on')) last[c.dataset.o] = performance.now(); else {
+        var now = performance.now(), use = C.filter(function (q) { return q.classList.contains('on'); }).sort(function (a, b) { return last[a.dataset.o] - last[b.dataset.o]; });
+        var u = S[i][1].filter(function (q) { return !last[q] || now - last[q] > 2000; }).sort(function (a, b) { return (last[a] || 0) - (last[b] || 0); })[0];
+        if (!u) return; if (use.length > 2) { clearTimeout(use[0].off); use[0].classList.remove('on'); }   // 글이 읽히게 한 번에 셋까지
+        last[u] = now; c.dataset.o = u;                                        // 2초 안에 나온 그림은 쉬고, 가장 오래전에 나온 것부터
+        var im = c.querySelector('img') || c.appendChild(new Image()); im.alt = ''; im.src = u; c.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg'); im.offsetWidth; c.classList.add('on');
+      }
+      if (ms) c.off = setTimeout(function () { c.classList.remove('on'); }, ms);
     }
-    function run(d) { later(work, d); later(function () { clear(); show(i + 1); }, d + 4600); }
-    function clear() { id.forEach(clearTimeout); id = []; }
-    function pop(e) {                                                       // 누른 자리에서 젤리가 튀어나온다
-      var R = e.currentTarget.getBoundingClientRect(), x = R.left + R.width / 2 + scrollX, y = R.top + R.height / 2 + scrollY;
-      for (var k = 0; k < 7; k++) (function (k) {
-        var im = new Image(), a = -Math.PI * (.12 + .76 * (k + Math.random() * .6) / 7), v = 110 + Math.random() * 110, z = 38 + Math.random() * 26, q = S[(i + k) % S.length][k % 2]; im.src = q; im.alt = ''; im.className = 'pj'; im.style.cssText = 'left:' + (x - z / 2) + 'px;top:' + (y - z / 2) + 'px;width:' + z + 'px'; document.body.appendChild(im);
-        var X = Math.cos(a) * v, Y = Math.sin(a) * v, r = Math.random() * 240 - 120;
-        im.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'translate(' + X * .7 + 'px,' + Y + 'px) scale(1.1) rotate(' + r * .6 + 'deg)', opacity: 1, offset: .4, easing: 'ease-in' }, { transform: 'translate(' + X * 1.3 + 'px,' + (Y + 190) + 'px) scale(.7) rotate(' + r + 'deg)', opacity: 0 }], { duration: 950 + Math.random() * 250, easing: 'cubic-bezier(.1,.7,.4,1)' }).onfinish = function () { im.remove(); };
-      })(k);
+    function pick() {                                                       // 바뀌는 낱말에서만, 서로 붙지 않은 글자를 셋까지 섞어 고른다
+      var a = C.map(function (_, k) { return k; }).filter(function (k) { var w = W.indexOf(C[k].parentNode); return S.some(function (q) { return q[0][w] !== S[0][0][w]; }); }), best = [];
+      for (var t = 0; t < 12 && best.length < 3; t++) { var o = []; a.sort(function () { return Math.random() - .5; }).forEach(function (k) { if (o.length < 3 && o.every(function (q) { return Math.abs(q - k) > 1; })) o.push(k); }); if (o.length > best.length) best = o; }   // 자리를 잘못 뽑아 둘만 나오는 일이 없게
+      return best;
     }
-    function play(on) { clear(); if (!on || calm) return; if (first) { first = false; run(1500); } else run(300); }
-    new IntersectionObserver(function (e) { var on = e[e.length - 1].isIntersecting; if (on) end.classList.add('on'); if (on !== seen) { seen = on; play(on && !document.hidden); } }, { threshold: .5 }).observe(h);
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); if (!calm) S.forEach(function (s) { [0, 1, 3, 4].forEach(function (n) { new Image().src = s[n]; }); }); } }, { rootMargin: '1200px 0px' }).observe(end);
-    document.addEventListener('visibilitychange', function () { play(seen && !document.hidden); });
-    J.forEach(function (el) { el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !calm) squash(el, 460); }); });
-    $$('.c', h).forEach(function (c) { c.addEventListener('click', function (e) { if (calm) return; pop(e); clear(); show(i + 1); }); });
+    function beat(d) { later(function () { pick().forEach(function (k, q) { var c = C[k]; later(function () { on(c, 850); }, q * 85); }); }, d); later(next, d + 2100); }
+    function swap(b, s) {                                                   // 낱말 하나: 위로 빠지고, 칸 너비가 맞춰지며 새 낱말이 아래에서 올라온다
+      b.style.width = b.offsetWidth + 'px'; b.classList.add('out');
+      later(function () { var a = b.style.width; b.className = 'sl pre'; b.style.width = ''; fill(b, s); var z = b.offsetWidth; b.style.width = a; b.offsetWidth; b.className = 'sl'; b.style.width = z + 'px'; later(function () { b.style.width = ''; }, 440); }, 170);
+    }
+    function next() {
+      clear(); still(); C.forEach(function (c) { clearTimeout(c.off); c.classList.remove('on'); }); i = (i + 1) % S.length; var q = 0;
+      W.forEach(function (b, k) { var s = S[i][0][k]; if (s !== b.dataset.t) later(function () { swap(b, s); }, 140 * q++); }); beat(1500);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); if (calm) return;
+    new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v === seen) return; seen = v; clear(); still(); if (v) beat(900); }, { threshold: .5 }).observe(h);
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); S.forEach(function (s) { s[1].forEach(function (u) { new Image().src = u; }); }); } }, { rootMargin: '1200px 0px' }).observe(h);
+    document.addEventListener('visibilitychange', function () { clear(); still(); if (!document.hidden && seen) beat(900); });
+    x.addEventListener('pointerover', function (e) { var c = e.pointerType === 'mouse' && e.target.closest('.ch'); if (c) on(c, 850); });
+    h.addEventListener('click', next);
   })();
 })();
 

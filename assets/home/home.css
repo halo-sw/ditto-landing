@@ -183,15 +183,28 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes prs{0%,100%{transform:none}15%,80%{transform:scale(.95)}}@keyframes rg{0%{opacity:0;transform:scale(.5)}20%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 @keyframes hh{0%{opacity:0;transform:translateY(8cqw) scale(.4)}35%{opacity:1}72%{opacity:1;transform:translateY(-2cqw)}84%{opacity:1;transform:translateY(-2cqw) scale(1.18)}100%{opacity:0;transform:translate(22cqw,-2cqw) scale(.5)}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
-.feed,.chat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66cqw;padding:3.4cqw;border-radius:5cqw;background:#fff;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:max(11px,2.6cqw);line-height:1.45}
+.feed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66cqw;padding:3.4cqw;border-radius:5cqw;background:#fff;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:max(11px,2.6cqw);line-height:1.45}
 .feed .who{display:flex;align-items:center;gap:2cqw;line-height:1.3}.who b,.who span{display:block}.who span{font-size:.86em;color:var(--mute)}.feed .up{margin:1.6cqw 0}
 .wall{position:relative;height:34cqw;border-radius:4cqw;overflow:hidden;display:grid;place-items:center}.wall .wg{position:relative;width:27cqw;height:27cqw}.rc{position:absolute;right:2cqw;bottom:2cqw;padding:.8cqw 2cqw;border-radius:99px;background:#fff;font-weight:700}
 .cm{display:flex;align-items:center;gap:1.6cqw;padding-top:1.8cqw;white-space:nowrap}.cm .av{width:5cqw;height:5cqw}
 .on .rc{animation:pop .45s 1.1s cubic-bezier(.3,1.6,.5,1) both}.on .c1{animation:up .45s 2s both}.on .c2{animation:up .45s 3.3s both}
-.rm{font-weight:700;padding-bottom:2cqw}.chat p{display:flex}.chat .you{align-items:flex-end;gap:1.6cqw;margin-top:1.6cqw}.chat .mine{justify-content:flex-end;margin-top:1.6cqw}
-/* 말풍선은 앱 ChatRow.swift 값: 글자 16, 여백 16/10, 둥근 20, 묶음 간격 안쪽 8, 이름 11 */
-.chat .bb{padding:.625em 1em;border-radius:1.25em;line-height:1.55;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.chat .mine .bb{background:linear-gradient(90deg,#D96BEB,#8F5BF0);color:#fff;box-shadow:none}.chat .you>span{display:grid;justify-items:start;gap:.3em}.chat .you small{padding-left:.25em;font-size:max(9px,.6875em);line-height:1.3;font-weight:500;color:#77717E}.chat .wg{width:27cqw;height:27cqw}
-.on .m1{animation:up .4s .4s both}.on .m2{animation:up .4s 1.5s both}.on .m3{animation:pop .5s 2.3s cubic-bezier(.3,1.4,.5,1) both}.on .m4{animation:up .4s 3.8s both}
+/* 그룹 대화: 앱 채팅방 그대로. --c = 앱 화면 1pt (폭 390). 말풍선은 ChatRow.swift 값: 글자 16, 여백 16/10, 둥근 20, 이름 11. 새 말은 아래에서 올라오며 앞 대화를 민다 */
+.chat{--c:calc(54cqw/390);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(390*var(--c));height:76cqw;display:flex;flex-direction:column;border-radius:calc(32*var(--c));overflow:hidden;background:#F2F2F3;box-shadow:0 4cqw 8cqw -5cqw rgba(60,20,90,.4);font-size:calc(16*var(--c));line-height:1.4;color:#241C2B}
+.chat svg{flex:none;width:calc(24*var(--c));height:calc(24*var(--c))}.chat p{display:flex;margin:0}
+.ch-t{display:flex;align-items:center;gap:calc(10*var(--c));padding:calc(16*var(--c)) calc(16*var(--c)) calc(12*var(--c)) calc(12*var(--c));line-height:1.25}.ch-t b,.ch-t small{display:block}.ch-t b{font-size:calc(16*var(--c))}.ch-t small{font-size:calc(12*var(--c));color:#77717E}
+.ch-r{display:grid;place-items:center;width:calc(36*var(--c));height:calc(36*var(--c));border-radius:calc(10*var(--c));background:#E2D9FB;font-size:calc(19*var(--c))}.ch-t em{margin-left:auto;padding:calc(8*var(--c)) calc(12*var(--c));border-radius:99px;background:#EFE3FD;color:var(--deep);font-size:calc(13*var(--c));font-style:normal;font-weight:600;white-space:nowrap}
+.ch-m{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 calc(16*var(--c)) calc(10*var(--c));overflow:hidden}
+.day{justify-content:center;flex:none}.day span{padding:calc(4*var(--c)) calc(12*var(--c));border-radius:99px;background:#E4E3E7;color:#77717E;font-size:calc(12*var(--c))}
+.chat .you,.chat .mine{flex:none;align-items:flex-end;gap:calc(8*var(--c));padding-top:calc(12*var(--c))}.chat .mine{justify-content:flex-end;gap:calc(6*var(--c))}.chat .you>span{display:grid;justify-items:start;gap:calc(4*var(--c))}.chat .you small{padding-left:calc(4*var(--c));font-size:calc(12*var(--c));font-weight:500;color:#77717E}
+.chat .av{width:calc(34*var(--c));height:calc(34*var(--c));border-radius:50%;object-fit:cover;flex:none}.chat time{font-size:calc(11*var(--c));color:#8E8895;white-space:nowrap;padding-bottom:calc(2*var(--c))}.chat .you time{margin-left:calc(-2*var(--c))}
+.chat .bb{padding:calc(10*var(--c)) calc(16*var(--c));border-radius:calc(20*var(--c));background:#fff;white-space:nowrap}.chat .mine .bb{background:linear-gradient(90deg,#D96BEB,#8F5BF0);color:#fff}
+.ch-w{position:relative;display:block;margin-bottom:calc(16*var(--c))}.chat .wg{display:block;width:calc(158*var(--c));height:calc(158*var(--c))}.chat .mine:has(.ch-w){padding-top:calc(6*var(--c))}
+.ch-e{position:absolute;right:0;bottom:calc(-18*var(--c));padding:calc(4*var(--c)) calc(10*var(--c));border-radius:99px;background:#fff;box-shadow:0 1px 4px rgba(40,20,60,.12);font-size:calc(13*var(--c));font-weight:600;line-height:1.3}
+.ch-c{display:flex;align-items:center;gap:calc(12*var(--c));margin:0 calc(12*var(--c)) calc(14*var(--c));padding:calc(6*var(--c)) calc(14*var(--c)) calc(6*var(--c)) calc(6*var(--c));border-radius:99px;background:#E4E1EA;color:#4A4352}.ch-c .pl{flex:1;color:#8E8895;font-size:calc(15*var(--c))}
+.cam{display:grid;place-items:center;width:calc(38*var(--c));height:calc(38*var(--c));border-radius:50%;background:linear-gradient(180deg,#B566F6,#8F3FE6);color:#fff}.cam svg{width:calc(21*var(--c));height:calc(21*var(--c))}
+.gr{display:grid;flex:none;grid-template-rows:1fr}.gr>*{min-height:0;overflow:hidden}.gr.m3>*{overflow:clip;overflow-clip-margin:4px}
+.on .gr{animation:grow .42s var(--at) cubic-bezier(.25,.9,.3,1) both}.on .m2{--at:.9s}.on .m3{--at:1.7s}.on .m4{--at:4s}.on .ch-e{animation:pop .45s 3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{0%{grid-template-rows:0fr;opacity:0;transform:translateY(calc(14*var(--c)))}60%{opacity:1}100%{grid-template-rows:1fr;opacity:1;transform:none}}
 .t3{background:linear-gradient(150deg,#E3E9FD,#EDE4FC)}.t4{background:linear-gradient(150deg,#FBE8F3,#F0E4FC)}.t5{background:linear-gradient(150deg,#E4EEFC,#E9E2FB)}
 .on .slot{animation:off .3s 2.6s both}@keyframes off{to{opacity:0}}.say-t p,.say-t li{text-wrap:pretty}
 .wall .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -201,37 +214,31 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 .tp.on .pal .ob{animation:jolt 2.2s 1.2s infinite}.tp.on .pal img{animation:flA 2.2s 1.2s step-end infinite}.tp.on .pal img+img{animation-name:flB}
 @keyframes flA{0%{opacity:0}50%,100%{opacity:1}}@keyframes flB{0%{opacity:1}50%,100%{opacity:0}}
 @keyframes jolt{0%,50%,100%{transform:none}5%,55%{transform:scale(1.07,.91)}12%,62%{transform:translateY(-5%) scale(.96,1.06) rotate(-2deg)}21%,71%{transform:scale(1.02,.98)}28%,78%{transform:none}}
-@media (prefers-reduced-motion:reduce){.pal,.pal .ob,.pal img,.jl img{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pal,.pal .ob,.pal img{animation:none!important}}
 @media (max-width:760px){.tv{grid-column:1}.say-t{grid-row:2}.pal{grid-column:1;justify-self:end;width:104px;height:104px;margin:0 -12px -22px 0}}
 @media (max-width:760px){.tb{flex-wrap:nowrap;justify-content:flex-start;margin:16px -24px -20px;padding:12px 24px 20px;overflow-x:auto;scrollbar-width:none}.tb::-webkit-scrollbar{display:none}.tb button{flex:none;padding:0 16px}
   .tps{margin-top:24px}.room{--w:56cqw}.tp{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;align-content:start}.tv{order:-1;border-radius:24px}.say-t h3{font-size:24px}.say-t>p{margin-top:10px}.say-t ul{margin-top:20px}.say-t li{padding:12px 0}
-  .feed,.chat{width:82cqw}.chat{padding:3cqw 3.4cqw}.chat .wg{width:19cqw;height:19cqw}.chat .rm{padding-bottom:0}.chat .you,.chat .mine{margin-top:1cqw}.gw{--u:calc(64cqw/177)}}
+  .feed{width:82cqw}.chat{--c:calc(80cqw/390)}.chat .wg{width:calc(128*var(--c));height:calc(128*var(--c))}.tp:has(.chat) .pal{display:none}.gw{--u:calc(64cqw/177)}}
 
 /* 안심 */
 
 /* 자주 묻는 질문 */
 
 /* 마무리 */
-/* 보라 판 위에 큰 로고, 글자마다 젤리가 떨어져 앉는다 */
-/* 끝맺음: 오브제는 design/objects 지침대로. 레트로 1개(영수증 프린터=방명록, 86px 이상)에 젤리 2개(놀러 온 고양이와 토끼, 40px 이상) */
+/* 끝맺음 */
 .end{margin-top:120px}
 .end-c{display:flex;flex-direction:column;align-items:center;padding:120px 24px 32px;text-align:center}
-.end h2{font-size:clamp(34px,6.4vw,96px);line-height:1.36;letter-spacing:-.04em;white-space:nowrap}
+.end h2{font-size:clamp(40px,5.4vw,80px);line-height:1.22;letter-spacing:-.035em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .end .act{margin-top:52px;align-items:center;justify-content:center}.end-n{margin-top:18px;font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}
-.c{position:relative;display:inline-flex;align-items:center;height:.94em;vertical-align:-.13em;margin:0 .1em;letter-spacing:0}.c img{display:block}
-.c-av{align-items:flex-end;height:1em}.jl{display:block;width:max(44px,1.24em);height:max(44px,1.24em);transform-origin:50% 100%}.jl+.jl{margin-left:-.1em}.jl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 .05em .07em rgba(70,20,120,.18))}
-/* 앱 ChatRow.swift의 내 말풍선: 꼬리 없음, 사방 둥근 20, 여백 16/10, 글자 16, #D96BEB에서 #8F5BF0 */
-.c-say{justify-content:center;white-space:nowrap;overflow:hidden;height:2.8em;padding:0 1em;border-radius:1.4em;background:linear-gradient(90deg,#D96BEB,#8F5BF0);font-size:.42em;line-height:1.55;vertical-align:.3em;margin:0 .24em;color:#fff;font-weight:400;letter-spacing:0;transform-origin:50% 100%}
-.c-ph{height:max(88px,1.7em);width:max(88px,1.7em);vertical-align:middle;margin:0 .06em 0 0}
+/* 글자 칸: 켜지면 글자가 작아져 사라지고, 칸이 넓어지면서 오브제가 아래에서 젖혀져 튀어 오른다 */
+.ln{display:block}.sl{display:inline-block;white-space:nowrap;text-align:center;transition:opacity .2s linear,transform .42s cubic-bezier(.2,.9,.25,1),width .18s cubic-bezier(.2,.9,.3,1)}.sl.out{opacity:0;transform:translateY(-.34em);transition:opacity .15s linear,transform .17s cubic-bezier(.5,0,.8,.4)}.sl.pre{opacity:0;transform:translateY(.38em);transition:none}
+.ch{position:relative;display:inline-block;width:var(--w);text-align:center;perspective:520px;transition:width .34s cubic-bezier(.3,1.2,.4,1)}.ch.on{width:1.14em}
+.ch i{display:inline-block;font-style:normal;margin:0 -1em;transform-origin:50% 62%;transition:opacity .15s linear,transform .24s cubic-bezier(.3,.9,.3,1)}.ch.on i{opacity:0;transform:scale(.34)}
+.ch img{position:absolute;left:50%;top:50%;width:1.16em;height:1.16em;margin:-.6em 0 0 -.58em;object-fit:contain;opacity:0;transform:translateY(38%) rotateX(-65deg) rotate(0deg) scale(.3);transform-origin:50% 80%;filter:drop-shadow(0 .05em .07em rgba(40,20,70,.2));transition:transform .24s cubic-bezier(.45,0,.75,.35),opacity .16s .06s linear;pointer-events:none}
+.ch.on img{opacity:1;transform:rotate(var(--r)) scale(1);transition:transform .46s cubic-bezier(.3,1.7,.45,1),opacity .1s linear}
 /* 레트로 오브제: 평소(a)와 움직인 뒤(b) 두 장을 겹쳐 바꾼다. 바뀔 때마다 말랑하게 눌렸다 펴진다 */
 .ob{position:relative;display:block;width:100%;height:100%;transform-origin:50% 100%}.ob img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .07em .1em rgba(70,40,90,.22))}.ob img+img{opacity:0}.ob.go img{opacity:0}.ob.go img+img{opacity:1}
-.on .jl:nth-child(1) img{animation:bob 1.5s ease-in-out infinite}.on .jl:nth-child(2) img{animation:bob 1.5s -.75s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:scale(1.05,.94)}45%{transform:translateY(-9%) scale(.97,1.05)}60%{transform:translateY(-9%) scale(.98,1.03)}}
 .pj{position:absolute;z-index:60;height:auto;pointer-events:none;will-change:transform}
-.end.on .c{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.end:not(.on) .jl,.end:not(.on) .c-say,.end:not(.on) .c-ph{opacity:0}
-.end.on .jl{animation:cin .6s calc(.1s + var(--d,0s)) both}.jl+.jl{--d:.09s}.end.on .c-say{animation:cin .6s .5s both}.end.on .c-ph{animation:cin .7s .85s both}
-@keyframes cin{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.12)}78%{transform:scale(.96)}100%{opacity:1;transform:none}}
 .foot{position:relative;display:flex;justify-content:center;align-items:center;gap:0 20px;padding:0 24px calc(54px + env(safe-area-inset-bottom,0px));background:#fff;font-size:13px;color:#6A6078}   /* 아래 54px = 고정 줄 자리 */
 .foot small{font-size:13px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.foot a:hover{color:var(--deep)}.foot-s{display:flex;gap:20px}.foot-m,.x-isl-more{display:none}
 @media (min-width:1080px){.end-c{padding-bottom:78px}.foot{position:absolute;z-index:31;left:0;right:0;justify-content:space-between;margin-top:-54px;padding:0 40px;background:none;pointer-events:none}.foot a{pointer-events:auto}}   /* 넓은 화면: 저작권, 고정 줄, 언어가 한 줄 */
@@ -249,9 +256,9 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   .sec{padding-top:112px}
   .grid{grid-template-columns:1fr;gap:44px;margin-top:40px;max-width:none}.grid h3{margin-top:18px}.grid p{margin-top:6px}
   .note{margin-top:44px}
-  .end{margin-top:72px}.end-c{padding:72px 20px 32px}.end h2{font-size:clamp(30px,10.4vw,64px)}.end .pill{width:100%}.end .act{display:block;width:100%;margin-top:36px}
+  .end{margin-top:72px}.end-c{padding:72px 20px 32px}.end h2{font-size:clamp(30px,10.4vw,64px)}[lang=en] .end h2{font-size:clamp(25px,8.2vw,60px)}.end .pill{width:100%}.end .act{display:block;width:100%;margin-top:36px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.end .c,.end .c img{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 
 /* 낱말 정의 */
 .grid .def{margin-top:4px;font-size:16px;font-weight:500;color:var(--ink)}
