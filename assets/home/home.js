@@ -64,7 +64,7 @@
       if (y > t.top - r && Math.abs(x - t.left - t.width / 2) < t.width / 2 + r) return false;
       return !on.some(function (o) { return Math.hypot(o.x - x + H.left, o.y - y + H.top) < (o.r + r) * .92; });
     }
-    function size(k) { var sm = innerWidth < 760; return k.dataset.b !== undefined ? (sm ? 88 : Math.min(176, innerWidth * .118)) : (sm ? 62 : Math.min(118, innerWidth * .08)); }
+    function size(k) { var sm = innerWidth < 760; return k.dataset.b !== undefined ? (sm ? 100 : Math.min(208, innerWidth * .14)) : (sm ? 72 : Math.min(140, innerWidth * .095)); }
     function gone(o) {
       if (o.out) return; o.out = 1; on = on.filter(function (q) { return q !== o; }); clearInterval(o.t);
       if (calm) return o.el.remove();
@@ -199,7 +199,7 @@
       if (!kinds.length) return;
       var B = b.getBoundingClientRect(), A = lay.getBoundingClientRect(), n = innerWidth < 760 ? 9 : 14, x0 = B.left - A.left + B.width / 2, y0 = B.top - A.top + B.height * .45, big = Math.min(1, .62 + innerWidth / 3600);
       for (var i = 0; i < n; i++) {
-        var el = kinds[turnOf++ % kinds.length].cloneNode(), u = (i + .5) / n * 2 - 1, s = (58 + Math.random() * 40) * big; el.style.width = s + 'px'; lay.appendChild(el);
+        var el = kinds[turnOf++ % kinds.length].cloneNode(), u = (i + .5) / n * 2 - 1, s = (70 + Math.random() * 44) * big; el.style.width = s + 'px'; lay.appendChild(el);
         J.push({ el: el, s: s, x: x0 + u * B.width * .22, y: y0, vx: u * (A.width * .30 + 120) * (.75 + Math.random() * .5), vy: -(780 + Math.random() * 420) * (1.08 - Math.abs(u) * .3), a: Math.random() * 60 - 30, va: (Math.random() - .5) * 620, q: -.35, vq: 0, wait: i * 22, floor: 4 + Math.random() * 26, end: 2500 + i * 110 + Math.random() * 120, age: 0 });
       }
       if (!jf) { jl = 0; jf = requestAnimationFrame(fall); }
