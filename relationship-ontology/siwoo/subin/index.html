@@ -321,7 +321,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
   .rm-bar .seg{grid-column:1 / -1;justify-self:center}
 }
 </style>
-<link rel="stylesheet" href="/relationship-ontology/assets/mood.css?v=ring1230">
+<link rel="stylesheet" href="/relationship-ontology/assets/mood.css">
 <style>[hidden]{display:none!important}</style>
 </head><body>
 
@@ -345,8 +345,8 @@ mark{padding:0;background:none;color:var(--brand-text)}
     <section class="stage" aria-label="관계 지도">
       <div class="map" id="mapBox">
         <div class="seg wseg" role="group" aria-label="비교" id="segW"><button type="button" data-v="with" aria-pressed="true">디토와 함께</button><button type="button" data-v="without" aria-pressed="false">디토 없이</button></div>
-        <p class="hint">안쪽 고리일수록 친한 사이예요. 사람을 누르면 둘이 친해진 과정이 나와요</p>
-        <canvas id="cv" role="img" aria-label="페르소나를 가운데 둔 관계 지도. 안쪽 고리일수록 친한 친구이고, 맨 바깥은 친구의 친구예요. 사람 목록은 사람 탭에 있어요."></canvas>
+        <p class="hint">사람이나 구슬을 누르면 둘이 친해진 과정이 재생돼요</p>
+        <canvas id="cv" role="img" aria-label="페르소나를 가운데 둔 관계 지도. 안쪽은 가까운 친구, 그다음 친구, 바깥은 친구의 친구예요. 구슬은 교류 한 번이고 보라 구슬이 디토예요. 사람 목록은 오른쪽 사람 탭에 있어요."></canvas>
         <div class="mlg" id="mlg"></div>
         <div class="tip" id="tip"></div>
       </div>
@@ -415,7 +415,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
 
   // ---------------- map ----------------
   const cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip');
-  let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, drag = null, hits = [];
+  let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R0 = 0, rotY = .5, rotX = -.3, vy = 0, drag = null, idleAt = 0, hits = [];
   const SPR = {};
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; };
@@ -429,63 +429,94 @@ mark{padding:0;background:none;color:var(--brand-text)}
     g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(33, 24, 7, 4.2, -.6, 0, 7); g.fill();
     SPR[t] = c; });
   const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-  // 지도: 밝은 원판 위 점선 고리 네 개. 고리 하나가 친한 정도 한 단계이고, 가까워지면 안쪽 고리로 옮겨 간다 (2026-12-30)
-  // 이름, 색, 반지름, 기울기(x, z), 도는 빠르기, 얼굴 크기
-  const RING = [['친한 친구', [108, 53, 212], .35, 1.02, .3, .1, 40], ['가벼운 친구', [234, 90, 92], .575, 1, -.22, -.075, 34], ['이제 막 친구', [31, 205, 160], .79, 1, .16, .055, 29], ['친구의 친구', [255, 160, 130], 1, 1, -.12, -.04, 24]];
-  const TAU = Math.PI * 2;
-  let RR = 0, spin = 0, clock = 0, only = -1, prev = 0;
-  function size(){ const b = cv.getBoundingClientRect(); W = b.width; H = b.height; DPR = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); const top = W < 560 ? 60 : 82, bot = $('mlg').offsetHeight + 18; RR = Math.max(60, Math.min(W - 32, H - top - bot) / 2); CX = W / 2; CY = top + (H - top - bot) / 2; }
-  function ringOf(id, s){
-    const p = r.people[id], q = s.p[id]; if (p.hidden) return -1;
-    if (st.world === 'without') return p.kind !== 'known' || !q.lo ? -1 : q.lo >= 3 ? 0 : q.lo === 2 ? 1 : 2;
-    if (q.fr) return q.lw >= 3 ? 0 : q.lw === 2 ? 1 : 2;
-    return q.vis ? 3 : -1;
+  function size(){ const b = cv.getBoundingClientRect(); W = b.width; H = b.height; DPR = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); CX = W / 2; CY = H / 2 + 12; R0 = Math.min(W, H - 60) * .42; }
+  function target(id, s){
+    const p = r.people[id], q = s.p[id];
+    if (st.world === 'without') { if (p.kind !== 'known' || !q.lo) return 0; return [0, .86, .66, .48, .34][q.lo]; }
+    if (!q.vis && !q.fr) return 0;
+    return q.fr ? (q.cl ? .4 : .66) : .94;
   }
-  const onRing = (k, a) => { const [, , rr, tx, tz] = RING[k], x = Math.cos(a) * rr, z = Math.sin(a) * rr, y = z * Math.sin(tx), c = Math.cos(tz), s = Math.sin(tz); return [x * c - y * s, x * s + y * c, z * Math.cos(tx)]; };
   function draw(now){
-    const s = r.snap[Math.min(r.snap.length - 1, Math.floor(T))], dt = Math.min(.06, (now - (prev || now)) / 1000), K = kr(), F = focus || openId; prev = now;
-    if (!reduce && !drag && !F) clock += dt;
-    const e1 = reduce ? 1 : 1 - Math.exp(-dt * 4), sm = Math.min(1, RR / 270), group = [[], [], [], []];
+    const s = r.snap[Math.min(r.snap.length - 1, Math.floor(T))];
+    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+    const proj = p => { let x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy; const y = p[1] * cx - z * sx; z = p[1] * sx + z * cx; const f = 3.2 / (3.2 - z); return [CX + x * R0 * f, CY + y * R0 * f, z, f]; };
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#F6F4F9'; ctx.beginPath(); ctx.arc(CX, CY, RR, 0, TAU); ctx.fill();
-    r.ids.forEach(id => { const k = r.people[id].ring = ringOf(id, s); if (k >= 0) group[k].push(id); });
-    RING.forEach(([, c, , , , v], k) => { const n = RR < 200 ? 90 : 130, dim = (only >= 0 && only !== k) || (k === 3 && st.world === 'without') ? .2 : 1; ctx.fillStyle = `rgb(${c})`; for (let i = 0; i < n; i++) { const [x, y, z] = onRing(k, i / n * TAU + clock * v); ctx.globalAlpha = (.3 + .3 * (z + 1)) * dim; ctx.beginPath(); ctx.arc(CX + x * RR, CY + y * RR, RR < 200 ? 1.2 : 1.6, 0, TAU); ctx.fill(); } });
-    group.forEach((l, k) => l.forEach((id, n) => { const p = r.people[id], t = onRing(k, n / l.length * TAU + clock * RING[k][5] + spin + k); p.at = p.at && p.shown ? p.at.map((v, j) => v + (t[j] - v) * e1) : t; p.fade = p.shown ? p.fade + (1 - p.fade) * e1 : e1; p.shown = true; }));
-    r.ids.forEach(id => { if (r.people[id].ring < 0) r.people[id].shown = false; });
-    const near = F && r.people[F] && r.people[F].shown ? new Set([F, ...(r.people[F].kind === 'fof' ? r.people[F].via : [])]) : null;
-    const show = id => (near ? (near.has(id) ? 1 : .22) : 1) * (only < 0 || r.people[id].ring === only || (near && near.has(id)) ? 1 : .2) * r.people[id].fade;
-    const X = p => CX + p.at[0] * RR, Y = p => CY + p.at[1] * RR;
-    // 최근 여드레 동안 채원과 나눈 교류가 가운데로 모인다
-    if (st.world === 'with') r.EV.forEach(e => { const age = T - e.d; if (age < 0 || age > 8 || e.t === 'visit') return; const id = e.a === 'me' ? e.b : e.b === 'me' ? e.a : null, p = id && r.people[id]; if (!p || !p.shown) return; const u = 1 - age / 8; ctx.globalAlpha = Math.min(1, u * 1.6) * .85 * show(id); ctx.fillStyle = `rgb(${RING[p.ring][1]})`; ctx.beginPath(); ctx.arc(CX + p.at[0] * RR * u, CY + p.at[1] * RR * u, (e.t === 'ditto' ? 3.4 : 2.3) * Math.max(.75, sm), 0, TAU); ctx.fill(); });
-    ctx.globalAlpha = 1;
-    if (near) { const p = r.people[F], via = [...near].filter(v => v !== F && r.people[v].shown).map(v => r.people[v]), ln = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }; ctx.strokeStyle = '#16121B'; ctx.lineWidth = 1.5; if (via.length) via.forEach(v => { ln(CX, CY, X(v), Y(v)); ln(X(v), Y(v), X(p), Y(p)); }); else ln(CX, CY, X(p), Y(p)); }
-    const rrect = (x, y, w, rd) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, w, rd); else ctx.rect(x, y, w, w); };
-    const face = (x, y, z, p, a) => { ctx.globalAlpha = a; ctx.save(); rrect(x - z / 2 - 2, y - z / 2 - 2, z + 4, z * .25 + 2); ctx.fillStyle = '#fff'; ctx.fill(); rrect(x - z / 2, y - z / 2, z, z * .25); ctx.clip(); const im = S.avatarImage(p); if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x - z / 2, y - z / 2, z, z); else { ctx.fillStyle = '#DAD6E2'; ctx.fillRect(x - z / 2, y - z / 2, z, z); } ctx.restore(); ctx.globalAlpha = 1; };
-    const me = Math.max(36, 54 * sm), box = [[CX, CY + 8, me + 24, me + 28]]; hits = [{ x: CX, y: CY, r: me / 2 + 4, id: 'me' }];
-    const list = r.ids.filter(id => r.people[id].shown).sort((a, b) => r.people[a].at[2] - r.people[b].at[2]);
-    list.forEach(id => { const p = r.people[id], z = RING[p.ring][6] * Math.max(.66, sm) * (1 + p.at[2] * .16); p.z = z; face(X(p), Y(p), z, p, show(id)); box.push([X(p), Y(p), z, z]); if (only < 0 || p.ring === only) hits.push({ x: X(p), y: Y(p), r: Math.max(z / 2 + 6, 16), id }); });
-    face(CX, CY, me, r.me, 1);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#16121B'; ctx.font = `700 14px ${K}`; if (RR > 200) ctx.fillText(r.me.n, CX, CY + me / 2 + 18);
-    // 이름은 얼굴이나 다른 이름과 겹치지 않는 자리에만 적는다
-    ctx.font = `500 12px ${K}`;
-    list.slice().sort((a, b) => (near ? near.has(b) - near.has(a) : 0) || r.people[a].ring - r.people[b].ring || r.people[b].at[2] - r.people[a].at[2]).forEach(id => { const p = r.people[id], x = X(p), y = Y(p), a = show(id), w = ctx.measureText(p.n).width + 6, ty = y + p.z / 2 + 10; if (a < .5 && p.fade > .9) return; if (!(near && near.has(id)) && box.some(b => Math.abs(b[0] - x) < (b[2] + w) / 2 && Math.abs(b[1] - ty) < (b[3] + 14) / 2 && !(b[0] === x && b[1] === y))) return; box.push([x, ty, w, 14]); ctx.globalAlpha = a; ctx.fillText(p.n, x, ty + 4); });
-    ctx.globalAlpha = 1;
+    const pos = { me: [0, 0, 0] }, alive = { me: true };
+    r.ids.forEach(id => { const p = r.people[id], tg = target(id, s); p.rad += (tg - p.rad) * (reduce ? 1 : .08); if (tg === 0 && p.rad < .02) p.rad = 0; alive[id] = p.rad > .02 || tg > 0; const rr = p.rad || tg; pos[id] = [p.dir[0] * rr, p.dir[1] * rr, p.dir[2] * rr]; });
+    const pq = {}; Object.keys(pos).forEach(k => { pq[k] = proj(pos[k]); });
+    if (st.world === 'without') r.ids.forEach(id => { const p = r.people[id], a = Math.atan2(p.dir[2], p.dir[0]) + rotY; pq[id] = [CX + Math.cos(a) * p.rad * R0, CY + Math.sin(a) * p.rad * R0, 0, 1]; });
+    const K = kr();
+    ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
+    (st.world === 'with' ? [[.4, '가까운 친구 15'], [.66, '친구'], [.94, '친구의 친구']] : [[.34, '가까운 친구'], [.48, '친구'], [.66, '가벼운 친구'], [.86, '아는 사이']]).forEach(([rr, l]) => { ctx.strokeStyle = 'rgba(174,174,174,.2)'; ctx.beginPath(); ctx.arc(CX, CY, R0 * rr, 0, 7); ctx.stroke(); ctx.fillStyle = '#6C6C6C'; ctx.font = '500 11px ' + K; ctx.textAlign = 'center'; ctx.fillText(l, CX, CY - R0 * rr - 6); });
+    ctx.setLineDash([]);
+    const F = focus || openId, inv = e => e.a === F || e.b === F;
+    const items = [];
+    if (st.world === 'with') {
+      r.EV.forEach(e => {
+        const vis = e.d <= T && (T - e.d < 21 || e.t === 'ditto') && alive[e.a] && alive[e.b];
+        if (vis && !e.v) e.born = playing && !reduce ? now : -1e9; e.v = vis;
+        if (!vis || !on[e.t]) return;
+        const a = pos[e.a], b = pos[e.b], m = norm([(a[0] + b[0]) / 2 + 1e-4, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+        const sp = e.t === 'visit' ? 1.15 : .7, d = norm([m[0] + e.j[0] * sp, m[1] + e.j[1] * sp, m[2] + e.j[2] * sp]), rr = e.t === 'visit' ? 1.03 + (e.rr - .66) * .25 : e.rr;
+        const q = proj([d[0] * rr, d[1] * rr, d[2] * rr]); e.q = q;
+        const age = T - e.d, rec = age < 7 ? 1 : age < 14 ? .7 : age < 21 ? .45 : .3, dep = (q[2] + 1.1) / 2.2;
+        let a0 = rec; if (F && !inv(e)) a0 *= .08; else if (F) a0 = Math.min(1, a0 * 1.6);
+        if (e.t === 'visit') { ctx.fillStyle = `rgba(110,90,140,${((.15 + .45 * dep) * a0).toFixed(3)})`; const z = 1.2 * q[3]; ctx.fillRect(q[0] - z / 2, q[1] - z / 2, z, z); return; }
+        const flash = Math.max(0, 1 - (now - e.born) / 1100);
+        const la = e.t === 'ditto' ? (.1 + .3 * dep) * a0 : (.04 + .12 * dep) * a0;
+        ctx.strokeStyle = e.t === 'ditto' || flash > 0 ? S.TYPES[e.t].c : '#E6E6E6'; ctx.lineWidth = e.t === 'ditto' ? .9 : .5;
+        [e.a, e.b].forEach(k => { const o = pq[k]; ctx.globalAlpha = Math.min(1, la + .7 * flash); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); });
+        ctx.globalAlpha = 1;
+        items.push({ z: q[2], e, a0 });
+      });
+    }
+    r.ids.concat('me').forEach(id => { if (alive[id]) items.push({ z: pq[id][2] + (id === 'me' ? 9 : .05), id }); });
+    items.sort((a, b) => a.z - b.z);
+    hits = [];
+    const ease = k => k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);
+    items.forEach(it => {
+      if (it.e) {
+        const e = it.e, q = e.q, pop = ease(Math.min(1, (now - e.born) / 600)); if (pop <= 0) return;
+        const old = e.t === 'ditto' && T - e.d >= 21, base = old ? 4 : { ditto: 6.8, invite: 5.6, group: 4.2, comment: 3.6, guest: 3.8, reaction: 2.4 }[e.t], rad = base * q[3] * pop;
+        if (e.t === 'ditto' && !old) { const g = ctx.createRadialGradient(q[0], q[1], rad * .5, q[0], q[1], rad * 2.8); g.addColorStop(0, rgba(S.TYPES.ditto.g[1], (.2 * it.a0).toFixed(3))); g.addColorStop(1, rgba(S.TYPES.ditto.g[1], 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], rad * 2.8, 0, 7); ctx.fill(); }
+        ctx.globalAlpha = Math.max(.1, .35 + .65 * it.a0); ctx.drawImage(SPR[e.t], q[0] - rad, q[1] - rad, rad * 2, rad * 2); ctx.globalAlpha = 1;
+        if (it.a0 > .2) hits.push({ x: q[0], y: q[1], r: Math.max(rad, 6), e }); return;
+      }
+      const id = it.id, p = id === 'me' ? r.me : r.people[id], q = pq[id], qs = id === 'me' ? null : s.p[id];
+      const fr = id === 'me' || (qs && qs.fr), z = (id === 'me' ? 30 : fr ? (qs.cl ? 20 : 17) : 14) * q[3] * (id === F ? 1.25 : 1);
+      let a = 1; if (F && id !== F && id !== 'me') a = .2;
+      if (st.world === 'with' && qs && !qs.fr && (qs.st === 'near' || qs.st === 'open')) { const pulse = reduce ? .5 : .5 + .5 * Math.sin(now / 400); const g = ctx.createRadialGradient(q[0], q[1], z * .5, q[0], q[1], z * 1.9); g.addColorStop(0, qs.st === 'open' ? `rgba(199,155,255,${.4 + .2 * pulse})` : `rgba(211,176,255,${.2 + .25 * pulse})`); g.addColorStop(1, 'rgba(199,155,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], z * 1.9, 0, 7); ctx.fill(); }
+      if (id === 'me') { const g = ctx.createRadialGradient(q[0], q[1], z * .4, q[0], q[1], z * 2.2); g.addColorStop(0, 'rgba(170,74,244,.16)'); g.addColorStop(1, 'rgba(170,74,244,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], z * 2.2, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = a * (fr || st.world === 'without' ? 1 : .8);
+      const x0 = q[0] - z / 2, y0 = q[1] - z / 2, rrect = (x, y, w, h, rd) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, rd); else ctx.rect(x, y, w, h); };
+      if (id === F) { ctx.strokeStyle = '#FAFAFA'; ctx.lineWidth = 1.5; rrect(x0 - 4, y0 - 4, z + 8, z + 8, (z + 8) * .25); ctx.stroke(); }
+      ctx.save(); rrect(x0, y0, z, z, z * .25); ctx.clip();
+      const im = S.avatarImage(p); if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x0, y0, z, z); else { ctx.fillStyle = '#333333'; ctx.fillRect(x0, y0, z, z); }
+      ctx.restore();
+      ctx.textAlign = 'center'; ctx.font = `${id === 'me' ? 700 : 500} ${id === 'me' ? 13 : 11}px ${K}`; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(24,24,24,.9)'; ctx.fillStyle = '#FAFAFA';
+      const ly = q[1] + z / 2 + 13; ctx.strokeText(p.n, q[0], ly); ctx.fillText(p.n, q[0], ly);
+      if (st.world === 'with' && qs && !qs.fr && qs.st && W >= 560) { ctx.font = `500 11px ${K}`; ctx.fillStyle = STG[qs.st][1]; ctx.strokeText(STG[qs.st][0], q[0], ly + 12); ctx.fillText(STG[qs.st][0], q[0], ly + 12); }
+      ctx.globalAlpha = 1;
+      if (a > .5) hits.push({ x: q[0], y: q[1], r: z / 2 + 8, id });
+    });
   }
   function say(h){
-    if (h.id === 'me') return `<b>${r.me.n}</b><br><span class="sub">눌러서 소개 보기</span>`;
-    const p = r.people[h.id]; return `<b>${p.n}</b> ${st.world === 'without' ? '디토 없이 아는 사이' : RING[p.ring][0]}<br>${ctxKr(p)}<br><span class="sub">눌러서 관계 카드 보기</span>`;
+    if (h.id) { if (h.id === 'me') return `<b>${r.me.n}</b> · 눌러서 소개 보기`; const p = r.people[h.id], q = r.snap[Math.floor(T)].p[h.id]; return `<b>${p.n}</b> · ${q.fr ? (q.cl ? '가까운 친구 15' : '친구') : '친구의 친구'}<br>${ctxKr(p)}<br><span class="sub">눌러서 관계 카드 보기</span>`; }
+    const e = h.e, A = e.a === 'me' ? r.me.n : r.people[e.a].n, B = e.b === 'me' ? r.me.n : r.people[e.b].n, t = S.TYPES[e.t];
+    return `<span style="color:${t.c};font-weight:700">${t.kr}</span> · D+${Math.floor(e.d)}<br><b>${e.t === 'group' || e.t === 'invite' ? A + ' · ' + B : A + ' → ' + B}</b><br><span class="sub">눌러서 두 사람의 카드 보기</span>`;
   }
   function hitAt(x, y){ let best = null, bd = 1e9; for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i], d = Math.hypot(h.x - x, h.y - y) - (h.id ? 6 : 0); if (d < h.r && d < bd) { best = h; bd = d; } } return best; }
-  cv.addEventListener('pointermove', ev => { if (drag && drag.moved) return; const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, h = hitAt(x, y); cv.style.cursor = h ? 'pointer' : ''; if (!h) { tip.classList.remove('on'); focus = null; return; } focus = h.id !== 'me' ? h.id : null; tip.innerHTML = say(h); tip.style.left = Math.min(W - 250, x + 14) + 'px'; tip.style.top = Math.min(H - 90, y + 14) + 'px'; tip.classList.add('on'); });
+  cv.addEventListener('pointermove', ev => { if (drag && drag.moved) return; const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, h = hitAt(x, y); cv.style.cursor = h ? 'pointer' : ''; if (!h) { tip.classList.remove('on'); focus = null; return; } focus = h.id && h.id !== 'me' ? h.id : h.e ? (h.e.a === 'me' ? h.e.b : h.e.a) : null; tip.innerHTML = say(h); tip.style.left = Math.min(W - 250, x + 14) + 'px'; tip.style.top = Math.min(H - 90, y + 14) + 'px'; tip.classList.add('on'); });
   cv.addEventListener('pointerleave', () => { tip.classList.remove('on'); focus = null; });
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, sp: spin, moved: false, id: e.pointerId }; });
-  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; tip.classList.remove('on'); try { cv.setPointerCapture(drag.id); } catch (er) {} } if (drag.moved) spin = drag.sp - dx * .006; });
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX, moved: false, id: e.pointerId }; });
+  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; tip.classList.remove('on'); try { cv.setPointerCapture(drag.id); } catch (er) {} } if (drag.moved) { const nr = drag.ry + dx * .006; vy = (nr - rotY) * .5; rotY = nr; rotX = Math.max(-1.1, Math.min(1.1, drag.rx + dy * .004)); } });
   addEventListener('pointerup', e => {
-    if (!drag) return; const moved = drag.moved; drag = null; if (moved || e.target !== cv) return;
+    if (!drag) return; const moved = drag.moved; drag = null; idleAt = performance.now(); if (moved || e.target !== cv) return;
     const b = cv.getBoundingClientRect(), h = hitAt(e.clientX - b.left, e.clientY - b.top); if (!h) return;
     tip.classList.remove('on');
     if (h.id === 'me') return openPersona(cv);
-    openCard(h.id, { from: cv });
+    if (h.id) return openCard(h.id, { from: cv });
+    openCard(h.e.a === 'me' ? h.e.b : h.e.a, { ev: h.e, from: cv });
   });
   addEventListener('pointercancel', () => { drag = null; });
 
@@ -825,7 +856,6 @@ mark{padding:0;background:none;color:var(--brand-text)}
     $('fCnt').textContent = W0 ? '' : `${all.length}개`;
     $('feed').innerHTML = W0 ? '<div class="nt static"><span></span><p>디토 없이 보낸 경우라 앱 알림이 없어요. 오프라인에서 마주친 시간만 쌓여요.</p></div>' : notes.map(n => { const p = r.people[n.who] || r.me, ago = d - Math.floor(n.d); return `<button type="button" class="nt ${/ditto/.test(n.kind) ? 'dit' : n.kind === 'open' ? 'open' : ''}" data-id="${n.who}">${av(p, 32)}<p>${n.text}<small>${ago === 0 ? '오늘' : ago + '일 전'} · ${md(n.d)}</small></p></button>`; }).join('');
     $('feed').querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', () => { if (r.people[b.dataset.id]) openCard(b.dataset.id, { from: b }); }));
-    const rc = [0, 0, 0, 0]; r.ids.forEach(id => { const k = ringOf(id, s); if (k >= 0) rc[k]++; }); $('mlg').querySelectorAll('b').forEach((b, i) => { b.textContent = rc[i]; });
     people(d); drawCharts(); drawTimeline();
   }
   function people(d){
@@ -856,20 +886,20 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const [g, bw, bh] = setup($(id)); if (bw < 10) return;
     const L = 24, Rp = 8, Tp = 8, B = 18, w = bw - L - Rp, h = bh - Tp - B, N = st.period;
     const X = d => L + d / N * w, Y = v => Tp + h - v / yMax * h, K = kr();
-    r.P.phases.forEach(p => { if ((p[3] !== 'vac' && p[3] !== 'exam') || p[0] > N) return; g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(22,18,27,.05)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); });
-    g.strokeStyle = 'rgba(22,18,27,.08)'; g.fillStyle = '#6C6676'; g.font = `400 11px ${K}`; g.textAlign = 'right';
+    r.P.phases.forEach(p => { if ((p[3] !== 'vac' && p[3] !== 'exam') || p[0] > N) return; g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); });
+    g.strokeStyle = 'rgba(255,255,255,.07)'; g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'right';
     for (let v = 0; v <= yMax; v += step) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + w, Y(v)); g.stroke(); g.fillText(v, L - 4, Y(v) + 3); }
-    g.textAlign = 'center'; for (let d = 0; d <= N; d += 30) g.fillText(d ? `${d / 30}개월` : '설치', Math.min(bw - 15, Math.max(L + 10, X(d))), Tp + h + 13);
+    g.textAlign = 'center'; for (let d = 0; d <= N; d += 30) g.fillText(d ? `${d / 30}개월` : '설치', Math.max(L + 10, X(d)), Tp + h + 13);
     series.forEach(sr => {
       g.beginPath(); for (let d = 0; d <= N; d++) { const v = sr.v(r.snap[d]); d ? g.lineTo(X(d), Y(v)) : g.moveTo(X(d), Y(v)); }
       if (sr.fill) { for (let d = N; d >= 0; d--) g.lineTo(X(d), Y(sr.base ? sr.base(r.snap[d]) : 0)); g.closePath(); g.fillStyle = sr.fill; g.fill(); }
       else { g.strokeStyle = sr.c; g.lineWidth = 2; g.setLineDash(sr.dash ? [4, 3] : []); g.stroke(); g.setLineDash([]); }
     });
-    const d = Math.min(N, Math.floor(T)); g.strokeStyle = 'rgba(22,18,27,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(d), Tp); g.lineTo(X(d), Tp + h); g.stroke();
+    const d = Math.min(N, Math.floor(T)); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(d), Tp); g.lineTo(X(d), Tp + h); g.stroke();
   }
   function drawCharts(){
     if ($('tp-sum').hidden) return;
-    chart('chA', [{ v: s => s.nFriends, fill: 'rgba(170,74,244,.6)', base: s => s.nInvite }, { v: s => s.nInvite, fill: 'rgba(7,231,180,.38)' }, { v: s => s.nFriends, c: '#AA4AF4' }], 35, 10);
+    chart('chA', [{ v: s => s.nFriends, fill: 'rgba(170,74,244,.6)', base: s => s.nInvite }, { v: s => s.nInvite, fill: 'rgba(7,231,180,.38)' }, { v: s => s.nFriends, c: '#C588FF' }], 35, 10);
     const mx = Math.max(23, ...r.snap.slice(0, st.period + 1).map(s => s.w.casual)) + 2; // same scale for both personas
     chart('chB', [{ v: s => s.w.casual, c: '#48B5F4' }, { v: s => s.o.casual, c: '#48B5F4', dash: true }, { v: s => s.w.friend, c: '#AA4AF4' }, { v: s => s.o.friend, c: '#AA4AF4', dash: true }], Math.ceil(mx / 5) * 5, 5);
   }
@@ -877,14 +907,14 @@ mark{padding:0;background:none;color:var(--brand-text)}
   function drawTimeline(){
     const [g, bw, bh] = setup($('tlc')), N = st.period, L = 4, w = bw - 8, Tp = 18, h = bh - Tp - 14, X = d => L + d / N * w, K = kr();
     const Y = v => Tp + h - v / 35 * h;
-    r.P.phases.forEach(p => { if (p[0] > N) return; if (p[3] === 'vac' || p[3] === 'exam') { g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(22,18,27,.05)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); } if (p[3] === 'vac') { g.fillStyle = '#6C6676'; g.font = `500 11px ${K}`; g.textAlign = 'left'; g.fillText(p[2], X(p[0]) + 4, Tp + 10); } });
+    r.P.phases.forEach(p => { if (p[0] > N) return; if (p[3] === 'vac' || p[3] === 'exam') { g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); } if (p[3] === 'vac') { g.fillStyle = '#AEAEAE'; g.font = `500 11px ${K}`; g.textAlign = 'left'; g.fillText(p[2], X(p[0]) + 4, Tp + 10); } });
     g.beginPath(); for (let d = 0; d <= N; d++) { const v = r.snap[d].nFriends; d ? g.lineTo(X(d), Y(v)) : g.moveTo(X(d), Y(v)); } g.lineTo(X(N), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.22)'; g.fill();
-    const d = Math.min(N, T); g.fillStyle = '#AA4AF4'; g.fillRect(X(0), Tp + h, X(d) - X(0), 2); g.fillStyle = 'rgba(22,18,27,.12)'; g.fillRect(X(d), Tp + h, X(N) - X(d), 2);
-    g.fillStyle = '#6C6676'; g.font = `400 11px ${K}`; g.textAlign = 'center'; for (let m = 0; m <= N; m += 30) g.fillText(m ? `${m / 30}개월` : '설치', Math.min(bw - 16, Math.max(12, X(m))), bh - 1);
+    const d = Math.min(N, T); g.fillStyle = '#AA4AF4'; g.fillRect(X(0), Tp + h, X(d) - X(0), 2); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(X(d), Tp + h, X(N) - X(d), 2);
+    g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'center'; for (let m = 0; m <= N; m += 30) g.fillText(m ? `${m / 30}개월` : '설치', Math.min(bw - 16, Math.max(12, X(m))), bh - 1);
     tlDots = (r._ms || []).filter(m => m.who).map(m => ({ x: X(m.d), y: Tp - 6, m }));
-    tlDots.forEach(t => { g.fillStyle = t.m.d <= T ? '#16121B' : '#C9C4D1'; g.beginPath(); g.arc(t.x, t.y, 3, 0, 7); g.fill(); });
-    g.strokeStyle = '#16121B'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(d), Tp - 2); g.lineTo(X(d), Tp + h + 2); g.stroke();
-    g.fillStyle = '#16121B'; g.beginPath(); g.arc(X(d), Tp + h + 1, 5, 0, 7); g.fill();
+    tlDots.forEach(t => { g.fillStyle = t.m.d <= T ? '#FAFAFA' : '#424242'; g.beginPath(); g.arc(t.x, t.y, 3, 0, 7); g.fill(); });
+    g.strokeStyle = '#FAFAFA'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(d), Tp - 2); g.lineTo(X(d), Tp + h + 2); g.stroke();
+    g.fillStyle = '#FAFAFA'; g.beginPath(); g.arc(X(d), Tp + h + 1, 5, 0, 7); g.fill();
   }
   const tlc = $('tlc'); let scrub = null;
   const tAt = x => { const b = tlc.getBoundingClientRect(); return Math.max(0, Math.min(st.period, (x - b.left - 4) / (b.width - 8) * st.period)); };
@@ -894,9 +924,8 @@ mark{padding:0;background:none;color:var(--brand-text)}
 
   // ---------------- legend · controls ----------------
   function legend(){
-    $('mlg').innerHTML = RING.map((g, i) => `<button type="button" data-r="${i}" aria-pressed="false"><i style="background:rgb(${g[1]})"></i>${g[0]} <b></b></button>`).join('');
-    only = -1; $('mlg').classList.remove('one');
-    $('mlg').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { only = only === i ? -1 : i; $('mlg').classList.toggle('one', only >= 0); $('mlg').querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', j === only)); }));
+    $('mlg').innerHTML = BALL.map(t => `<button type="button" data-t="${t}" aria-pressed="${on[t]}"><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr}</button>`).join('') + `<button type="button" class="dust" data-t="visit" aria-pressed="${on.visit}"><i></i>방문</button>`;
+    $('mlg').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { on[b.dataset.t] = !on[b.dataset.t]; b.setAttribute('aria-pressed', on[b.dataset.t]); }));
   }
   function seg(id, fn){ const el = $(id); el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); })); }
   seg('segP', v => { st.pk = v; run(); });
@@ -921,6 +950,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
   function tick(now){
     const dt = Math.min(60, now - (last || now)); last = now;
     if (playing) { T = Math.min(Tt, T + dt / 1000 * (st.period / 30) * spd); if (T >= Tt) { playing = false; $('play').textContent = '▶'; } }
+    if (!drag) { vy *= .93; rotY += vy; if (!reduce && now - idleAt > 2200 && !openId) rotY += dt * .00006; }
     draw(now); ui(false); if (rm) rmFrame(now);
     if (scrub || playing) drawTimeline();
     requestAnimationFrame(tick);
