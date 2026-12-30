@@ -61,16 +61,6 @@ mark{padding:0;background:none;color:var(--brand-text)}
 .lab{display:inline-flex;align-items:baseline;gap:8px;font:700 12px/16px var(--round);text-transform:uppercase;color:var(--mute)}
 .lab b{font-weight:700;color:var(--violet-d);letter-spacing:0}
 
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px var(--gxr) 12px var(--gx);border-bottom:1px solid var(--line);background:var(--bg)}
-.brand{display:flex;align-items:center;gap:16px;margin-right:auto}
-.brand a{display:flex;flex:none;border-radius:8px}
-.brand img{height:22px;width:auto;filter:brightness(0) invert(1);flex:none}
-.brand h1{display:flex;flex-direction:column;gap:2px;font:700 18px/24px var(--kr);color:var(--ink)}
-.brand h1 .lab{font-size:11px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.ctl .g{display:flex;align-items:center;gap:8px}
-.ctl .g > span{font:500 12px/16px var(--kr);color:var(--mute);white-space:nowrap}
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button{height:30px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:500 13px/18px var(--kr);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
 .seg button:hover{background:var(--bg-2)}
@@ -79,94 +69,27 @@ mark{padding:0;background:none;color:var(--brand-text)}
 .seg.big button{height:38px;padding:0 16px;font:700 14px/19px var(--kr)}
 .g.off > span{color:var(--faint)}
 
-.main{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;min-height:0}
-.pane{min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;background:var(--bg)}
-.pane.l{border-right:1px solid var(--line)}
-.pane.r{border-left:1px solid var(--line);padding:0;gap:0}
 .av{display:block;border-radius:25%;object-fit:cover;flex:none}
-.me{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:var(--r-lg);background:var(--bg-2);border:0;width:100%;height:76px;text-align:left;cursor:pointer;transition:background .25s}
-.me:hover{background:var(--bg-3)}
-.me .av{width:48px;height:48px}
-.me > span{min-width:0}
-.me b{display:block;font:700 16px/22px var(--kr);color:var(--ink)}
-.me span span{display:block;font:400 12px/16px var(--kr);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me i{font-style:normal;color:var(--violet-d);font-size:12px;font-weight:700;white-space:nowrap}
-.date .dd{font:700 40px/52px var(--round);color:var(--ink);font-variant-numeric:tabular-nums;display:block}
-.date .dd small{font:700 14px/19px var(--round);color:var(--mute);margin-left:4px}
-.date .ph{display:flex;gap:8px;align-items:center;font:500 13px/18px var(--kr);color:var(--ink-2);height:24px}
-.phc{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:var(--bg-2);font:500 12px/16px var(--kr);color:var(--ink-2)}
-.phc i{width:6px;height:6px;border-radius:50%;background:var(--violet)}
-.phc.vac i{background:#48B5F4}
-.phc.exam i{background:#6C6C6C}
 .lv{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font:500 12px/16px var(--kr);white-space:nowrap}
 .lv0{background:#333333;color:#E6E6E6}
 .lv1{background:#123240;color:#A2DAF6}
 .lv2{background:#0F352E;color:#9FE1D1}
 .lv3{background:#302942;color:#D4C8FA}
 .lv4{background:#41242B;color:#FABECB}
-.feed h4{font:700 14px/19px var(--kr);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.feed h4 small{font:700 12px/16px var(--round);color:var(--mute)}
 .fl{display:flex;flex-direction:column;gap:8px}
-.nt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:12px;border-radius:var(--r-lg);background:var(--bg-2);align-items:start;border:0;text-align:left;width:100%;cursor:pointer;animation:ntIn .4s ease-out;transition:background .25s}
-.nt:hover{background:var(--bg-3)}
-.nt .av{width:32px;height:32px}
-.nt p{font:400 13px/18px var(--kr);color:var(--ink)}
-.nt small{display:block;font:400 11px/15px var(--kr);color:var(--mute);margin-top:4px}
-.nt.dit{background:linear-gradient(var(--brand-subtle),var(--brand-subtle)),var(--bg-2)}
-.nt.dit:hover{background:var(--bg-3)}
-.nt.open{box-shadow:inset 0 0 0 2px var(--sel-line)}
-.nt.static{cursor:default}
 @keyframes ntIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-.stage{position:relative;min-height:0;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto}
-.map{position:relative;min-height:0}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-.wseg{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%)}
-.mlg{position:absolute;z-index:2;left:12px;bottom:8px;right:12px;display:flex;flex-wrap:wrap;gap:4px 6px}
-.mlg button{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:0;border-radius:999px;background:var(--bg-2);font:500 12px/16px var(--kr);color:var(--ink-2);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.mlg button[aria-pressed="false"]{opacity:.4}
-.mlg i{width:9px;height:9px;border-radius:50%}
-.mlg .dust i{width:4px;height:4px;border-radius:0;background:#6C6C6C}
-.hint{position:absolute;z-index:2;top:56px;left:50%;transform:translateX(-50%);font:500 12px/16px var(--kr);color:var(--mute);white-space:nowrap;pointer-events:none}
 .tip{position:absolute;z-index:5;pointer-events:none;max-width:240px;padding:8px 11px;border-radius:var(--r-md);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2),var(--shadow);font:400 12px/16px var(--kr);color:#FFFFFF;opacity:0;transition:opacity .15s}
 .tip.on{opacity:1}
 .tip b{color:var(--ink);font-weight:700}
 .tip .sub,.tip small{color:var(--mute)}
-.tl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 16px 12px;border-top:1px solid var(--line);background:var(--bg)}
 .pl{width:40px;height:40px;border-radius:999px;border:0;background:var(--brand);color:var(--on-brand);font-size:13px;cursor:pointer;transition:transform .35s var(--ease)}
 .pl:hover{transform:translateY(-1px)}
 .track{position:relative;height:56px}
 .spd{min-width:52px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--bg-3);color:var(--ink);font:700 14px/19px var(--round);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s}
 .spd:hover{background:var(--card-2)}
-#tlc{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
-#tR{position:absolute;left:0;right:0;bottom:-8px;width:100%;opacity:0;height:16px;pointer-events:none}
 .track:focus-within{outline:2px solid var(--sel-line);outline-offset:2px;border-radius:8px}
 
-.tabs{display:flex;gap:4px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
-.tabs button{height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:500 14px/19px var(--kr);color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
-.tabs button:hover{background:var(--bg-2)}
-.tabs button[aria-selected="true"]{background:var(--sel);color:var(--on-sel);box-shadow:inset 0 0 0 2px var(--sel-line)}
-.tp{padding:16px;display:flex;flex-direction:column;gap:12px}
-.cn4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cn{padding:14px;border-radius:var(--r-lg);background:var(--bg-2);display:flex;flex-direction:column;gap:2px;min-width:0;min-height:104px}
-.cn b{font:700 32px/42px var(--round);color:var(--ink);font-variant-numeric:tabular-nums}
-.cn b small{font:500 12px/16px var(--kr);color:var(--mute);margin-left:3px;font-style:normal}
-.cn span{font:400 12px/16px var(--kr);color:var(--mute)}
-.cn.dit{background:var(--bg-2)}
-.cn.dit b{color:var(--brand-text)}
-.cn.dit b small{color:var(--mute)}
-.box{padding:14px;border-radius:var(--r-lg);background:var(--bg-2);display:flex;flex-direction:column;gap:8px}
-.box h3{font:700 14px/19px var(--kr);color:var(--ink)}
-.box canvas{width:100%;height:160px;display:block}
-.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 11px/15px var(--kr);color:var(--mute)}
-.lgd span{display:inline-flex;align-items:center;gap:6px}
-.lgd i{width:12px;height:3px;border-radius:2px}
-.lgd i.dash{background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px)!important}
-.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.ms button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;width:100%;padding:8px;border:0;border-radius:var(--r-md);background:none;text-align:left;cursor:pointer;align-items:baseline;transition:background .2s}
-.ms button:hover{background:var(--bg-3)}
-.ms em{font:700 12px/16px var(--round);color:var(--violet-d);font-variant-numeric:tabular-nums}
-.ms b{font:500 13px/18px var(--kr);color:var(--ink)}
 .pl-g{display:flex;flex-direction:column;gap:2px}
 .pl-g h4{font:700 12px/16px var(--kr);color:var(--mute);padding:8px 8px 4px}
 .pr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px 12px;align-items:center;width:100%;padding:8px;border:0;border-radius:var(--r-md);background:none;text-align:left;cursor:pointer;transition:background .2s}
@@ -239,7 +162,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
 .rm-cap p{font:700 20px/27px var(--kr);color:var(--ink);margin-top:10px;text-wrap:balance}
 .rm-cap p small{display:block;font:400 13px/18px var(--kr);color:var(--mute);margin-top:6px}
 .rm-cap.dit p b{color:var(--brand-text)}
-.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(36,36,36,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(66,23,99,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .rm-m.l{left:12px;width:min(272px,calc(50% - 18px))}
 .rm-m.r{right:12px;width:min(232px,calc(50% - 18px))}
 .rm-m h4{font:500 11px/15px var(--kr);color:var(--mute);display:flex;justify-content:space-between;gap:8px}
@@ -286,13 +209,6 @@ mark{padding:0;background:none;color:var(--brand-text)}
 @media (max-width:1100px){ .rm{grid-template-columns:minmax(0,1fr) 340px} .rm-lg{display:none} .rm-cap{width:calc(100% - 64px)} }
 @media (max-width:960px){
   body{overflow:auto}
-  .app{height:auto}
-  .main{grid-template-columns:1fr}
-  .stage{order:-1;height:min(78vh,640px)}
-  .pane{overflow:visible}
-  .pane.l,.pane.r{border:0;border-top:1px solid var(--line)}
-  .tabs{position:static}
-  .brand{margin-right:0;width:100%}
 }
 @media (max-width:820px){
   .rm{display:block;overflow:auto;height:100%}
@@ -302,11 +218,9 @@ mark{padding:0;background:none;color:var(--brand-text)}
   .rm .rc-f{position:sticky;bottom:0}
 }
 @media (max-width:560px){
-  .ctl .g > span{display:none}
   .seg.big button{padding:0 12px;font-size:13px;line-height:18px}
   .scrim{padding:0;place-items:end center}
   .rc{width:100%;max-height:92%;border-radius:var(--r-sheet) var(--r-sheet) 0 0}
-  .hint{display:none}
   .rm{border-radius:var(--r-sheet) var(--r-sheet) 0 0;height:94%}
   .rm-cap{top:14px;width:calc(100% - 112px)}
   .rm-cap p{font-size:18px;line-height:24px}
@@ -321,62 +235,28 @@ mark{padding:0;background:none;color:var(--brand-text)}
   .rm-bar .seg{grid-column:1 / -1;justify-self:center}
 }
 </style>
-<link rel="stylesheet" href="/relationship-ontology/assets/mood.css">
+<link rel="stylesheet" href="/relationship-ontology/assets/mood.css?v=3">
+<link rel="stylesheet" href="/relationship-ontology/assets/map.css?v=2">
 <style>[hidden]{display:none!important}</style>
 </head><body>
 
-<div class="app">
-  <header class="top">
-    <div class="brand"><a href="https://ditto.place/" aria-label="ditto.place 홈"><img src="assets/wordmark.svg" alt="Ditto!" width="61" height="22"></a><h1><span class="lab"><b>Map</b>Relationship Ontology</span><span>Ditto!로 6개월, <mark>친구 30명</mark>이 되기까지</span></h1></div>
-    <div class="ctl">
-      <div class="g"><div class="seg big" role="group" aria-label="페르소나" id="segP"><button type="button" data-v="uni" aria-pressed="true">대학교 1학년 채원</button><button type="button" data-v="high" aria-pressed="false">고등학교 1학년 시우</button></div></div>
-      <div class="g"><span id="lD">기간</span><div class="seg" role="group" aria-labelledby="lD" id="segD"><button type="button" data-v="90" aria-pressed="false">3개월</button><button type="button" data-v="180" aria-pressed="true">6개월</button></div></div>
-      <div class="g"><span id="lA">사용 강도</span><div class="seg" role="group" aria-labelledby="lA" id="segA"><button type="button" data-v="light" aria-pressed="false">가볍게</button><button type="button" data-v="normal" aria-pressed="false">보통</button><button type="button" data-v="active" aria-pressed="true">활발</button></div></div>
-    </div>
+<div class="mapp">
+  <header class="mp-h">
+    <div><a href="https://ditto.place/" aria-label="ditto.place 홈"><img src="assets/wordmark.svg" alt="Ditto!" width="61" height="22"></a><h1>Ditto!로 6개월, 친구 30명이 되기까지</h1></div>
+    <div class="mp-g" role="group" aria-label="누구의 지도인지" id="segP"><button type="button" data-v="uni" aria-pressed="true">대학교 1학년 채원</button><button type="button" data-v="high" aria-pressed="false">고등학교 1학년 시우</button></div>
   </header>
-
-  <main class="main">
-    <aside class="pane l" aria-label="페르소나와 알림">
-      <button type="button" class="me" id="meBtn"></button>
-      <div class="date"><span class="dd" id="dD">D+0</span><span class="ph" id="dPh"></span></div>
-      <div class="feed"><h4>그날의 알림 <small id="fCnt"></small></h4><div class="fl" id="feed" aria-live="polite"></div></div>
-    </aside>
-
-    <section class="stage" aria-label="관계 지도">
-      <div class="map" id="mapBox">
-        <div class="seg wseg" role="group" aria-label="비교" id="segW"><button type="button" data-v="with" aria-pressed="true">디토와 함께</button><button type="button" data-v="without" aria-pressed="false">디토 없이</button></div>
-        <p class="hint">사람이나 구슬을 누르면 둘이 친해진 과정이 재생돼요</p>
-        <canvas id="cv" role="img" aria-label="페르소나를 가운데 둔 관계 지도. 안쪽은 가까운 친구, 그다음 친구, 바깥은 친구의 친구예요. 구슬은 교류 한 번이고 보라 구슬이 디토예요. 사람 목록은 오른쪽 사람 탭에 있어요."></canvas>
-        <div class="mlg" id="mlg"></div>
-        <div class="tip" id="tip"></div>
-      </div>
-      <div class="tl">
-        <button type="button" class="pl" id="play" aria-label="0일부터 재생">▶</button>
-        <div class="track"><canvas id="tlc" aria-hidden="true"></canvas><input type="range" id="tR" min="0" max="180" step="0.1" value="180" aria-label="앱 설치 후 날짜"></div>
-        <button type="button" class="spd" aria-label="재생 속도">1×</button>
-      </div>
-    </section>
-
-    <aside class="pane r" aria-label="요약과 사람">
-      <div class="tabs" role="tablist"><button type="button" role="tab" data-t="sum" aria-selected="true" id="tb-sum">요약</button><button type="button" role="tab" data-t="ppl" aria-selected="false" id="tb-ppl">사람</button></div>
-      <div class="tp" id="tp-sum" role="tabpanel" aria-labelledby="tb-sum">
-        <div class="cn4">
-          <div class="cn"><b id="cF">0</b><span id="cFl">친구</span></div>
-          <div class="cn dit"><b id="cD">0</b><span>Ditto!로 이어진 친구의 친구</span></div>
-          <div class="cn"><b id="cC">0</b><span id="cCl">가벼운 친구 이상</span></div>
-          <div class="cn"><b id="cO">0</b><span id="cOl">보이는 친구의 친구</span></div>
-        </div>
-        <div class="box"><h3>친구 수</h3><div class="lgd"><span><i style="background:#07E7B4"></i>초대장</span><span><i style="background:#AA4AF4"></i>Ditto!로 이어진 친구의 친구</span><span><i style="background:rgba(162,218,246,.5)"></i>방학</span></div><canvas id="chA" role="img" aria-label="날짜별 친구 수"></canvas></div>
-        <div class="box"><h3>돈독한 사이</h3><div class="lgd"><span style="color:#48B5F4"><i style="background:#48B5F4"></i>가벼운 친구+</span><span style="color:#48B5F4"><i class="dash"></i>디토 없이</span><span style="color:#C588FF"><i style="background:#AA4AF4"></i>친구+</span><span style="color:#AA4AF4"><i class="dash"></i>디토 없이</span></div><canvas id="chB" role="img" aria-label="날짜별 가벼운 친구 이상, 친구 이상 수. 실선은 디토와 함께, 점선은 디토 없이"></canvas></div>
-        <div class="box"><h3>이정표</h3><ul class="ms" id="ms"></ul></div>
-      </div>
-      <div class="tp" id="tp-ppl" role="tabpanel" aria-labelledby="tb-ppl" hidden></div>
-    </aside>
+  <main class="mp-c">
+    <div class="mp-t"><p id="dD"></p><div class="mp-g" role="group" aria-label="비교" id="segW"><button type="button" data-v="with" aria-pressed="true">디토와 함께</button><button type="button" data-v="without" aria-pressed="false">디토 없이</button></div></div>
+    <canvas id="cv" role="img" aria-label="한 사람을 가운데 두고 친구들이 둘러싼 관계 지도. 점 하나가 함께한 순간이에요. 같은 내용을 아래 사람 목록에서도 볼 수 있어요."></canvas>
+    <p class="mp-i" id="mi" role="status"></p>
+    <div class="mp-b"><button type="button" id="play">재생</button><input type="range" id="tR" min="0" max="180" step="1" value="0" aria-label="날짜"></div>
+    <div class="mp-k" id="mlg" role="group" aria-label="보고 싶은 순간 고르기"></div>
   </main>
+  <details class="who"><summary>사람 목록</summary><div id="tp-ppl"></div></details>
 </div>
 <div id="modal"></div>
 
-<script src="sim.js?v=portraits-bc101a4f"></script>
+<script src="sim.js?v=brand-1230"></script>
 <script>
 (function(){
   const S = window.DittoSim, $ = id => document.getElementById(id);
@@ -386,7 +266,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
   const BALL = ['invite', 'ditto', 'group', 'comment', 'guest', 'reaction'];
   const PAL = { 'purple-pink': ['#C792ED', '#B66BEC', '#9270D9'], 'deep-purple': ['#AE99E6', '#9580DE', '#8D73CE'], 'pink-coral': ['#F5A5D8', '#FA91D9', '#F064B3'], 'peach-yellow': ['#FFBC87', '#FFA36F', '#F68A50'], 'cyan-blue': ['#89CDEE', '#62C3F1', '#369FD9'], 'mint-lime': ['#6BDDC2', '#38DBB1', '#09BA97'], 'coral-red': ['#F39CA8', '#F77983', '#E9576F'], 'gold-yellow': ['#EDDA94', '#F4D76C', '#DDC057'], 'lime-green': ['#D1E796', '#C8E96B', '#ACCE48'], 'neutral-gray': ['#BDC4D0', '#AEB3BF', '#929AA9'] };
   const st = { pk: 'uni', period: 180, activity: 'active', gate: 'v2', protect: true, world: 'with' };
-  let r = null, T = 180, Tt = 180, playing = false, focus = null, order = [], openId = null, lastFocusEl = null;
+  let r = null, T = 180, playing = false, focus = null, order = [], openId = null, lastFocusEl = null;
   const on = {}; BALL.concat('visit').forEach(t => { on[t] = true; });
   const av = (p, size) => `<img class="av" src="${S.avatarURL(p)}" alt="" width="${size}" height="${size}">`;
   const md = d => { const t = r.dateOf(Math.floor(d)); return `${t.getMonth() + 1}월 ${t.getDate()}일`; };
@@ -404,18 +284,18 @@ mark{padding:0;background:none;color:var(--brand-text)}
     // when each person crossed each closeness level, with and without Ditto, and each frequency stage
     r.ids.forEach(id => { const p = r.people[id]; p.upW = {}; p.upO = {}; p.stD = {}; r.snap.forEach(s => { const q = s.p[id]; for (let k = 2; k <= 4; k++) { if (q.lw >= k && p.upW[k] === undefined) p.upW[k] = s.d; if (q.lo >= k && p.upO[k] === undefined) p.upO[k] = s.d; } if (q.st && !q.fr && p.stD[q.st] === undefined) p.stD[q.st] = s.d; }); });
     $('tR').max = st.period;
-    if (!keepT) T = Tt = st.period;
-    T = Math.min(T, st.period); Tt = Math.min(Tt, st.period);
+    if (!keepT) T = st.period;
     focus = null; closeCard(true);
-    $('meBtn').innerHTML = `${av(r.me, 48)}<span><b>${r.me.n}</b><span>@${r.me.h}</span><span>${r.P.label} · ${r.P.type.split(' · ')[0]}</span></span><i>소개 ›</i>`;
-    milestones(); legend();
-    lastKey = ''; ui(true); syncUrl();
+    r.dots = r.EV.filter(e => e.t !== 'visit' && (e.a === 'me' || e.b === 'me')).map((e, i) => ({ t: e.t, d: e.d, id: e.a === 'me' ? e.b : e.a, j: [.24 + .72 * rnd(i), (rnd(i + 5e3) - .5) * .3, (rnd(i + 9e3) - .5) * .3, (rnd(i + 13e3) - .5) * .3] })).sort((a, b) => a.d - b.d);
+    legend(); lastKey = ''; ui(true); syncUrl();
   }
+  const rnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
   function mul(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
 
   // ---------------- map ----------------
-  const cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip');
-  let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R0 = 0, rotY = .5, rotX = -.3, vy = 0, drag = null, idleAt = 0, hits = [];
+  // 포트폴리오의 지도와 같은 그림: 가운데 한 사람, 네모는 친구, 점은 함께한 순간. 친해질수록 가운데로 온다
+  const cv = $('cv'), ctx = cv.getContext('2d'), DSZ = { invite: 3.4, ditto: 4.2, group: 3.1, comment: 2.9, guest: 2.9, reaction: 2.1 };
+  let W = 0, H = 0, yaw = .4, pitch = -.18, drag = null, hits = [];
   const SPR = {};
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; };
@@ -429,96 +309,47 @@ mark{padding:0;background:none;color:var(--brand-text)}
     g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(33, 24, 7, 4.2, -.6, 0, 7); g.fill();
     SPR[t] = c; });
   const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-  function size(){ const b = cv.getBoundingClientRect(); W = b.width; H = b.height; DPR = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); CX = W / 2; CY = H / 2 + 12; R0 = Math.min(W, H - 60) * .42; }
-  function target(id, s){
-    const p = r.people[id], q = s.p[id];
-    if (st.world === 'without') { if (p.kind !== 'known' || !q.lo) return 0; return [0, .86, .66, .48, .34][q.lo]; }
-    if (!q.vis && !q.fr) return 0;
-    return q.fr ? (q.cl ? .4 : .66) : .94;
-  }
-  function draw(now){
-    const s = r.snap[Math.min(r.snap.length - 1, Math.floor(T))];
-    const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
-    const proj = p => { let x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy; const y = p[1] * cx - z * sx; z = p[1] * sx + z * cx; const f = 3.2 / (3.2 - z); return [CX + x * R0 * f, CY + y * R0 * f, z, f]; };
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-    const pos = { me: [0, 0, 0] }, alive = { me: true };
-    r.ids.forEach(id => { const p = r.people[id], tg = target(id, s); p.rad += (tg - p.rad) * (reduce ? 1 : .08); if (tg === 0 && p.rad < .02) p.rad = 0; alive[id] = p.rad > .02 || tg > 0; const rr = p.rad || tg; pos[id] = [p.dir[0] * rr, p.dir[1] * rr, p.dir[2] * rr]; });
-    const pq = {}; Object.keys(pos).forEach(k => { pq[k] = proj(pos[k]); });
-    if (st.world === 'without') r.ids.forEach(id => { const p = r.people[id], a = Math.atan2(p.dir[2], p.dir[0]) + rotY; pq[id] = [CX + Math.cos(a) * p.rad * R0, CY + Math.sin(a) * p.rad * R0, 0, 1]; });
-    const K = kr();
-    ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
-    (st.world === 'with' ? [[.4, '가까운 친구 15'], [.66, '친구'], [.94, '친구의 친구']] : [[.34, '가까운 친구'], [.48, '친구'], [.66, '가벼운 친구'], [.86, '아는 사이']]).forEach(([rr, l]) => { ctx.strokeStyle = 'rgba(174,174,174,.2)'; ctx.beginPath(); ctx.arc(CX, CY, R0 * rr, 0, 7); ctx.stroke(); ctx.fillStyle = '#6C6C6C'; ctx.font = '500 11px ' + K; ctx.textAlign = 'center'; ctx.fillText(l, CX, CY - R0 * rr - 6); });
-    ctx.setLineDash([]);
-    const F = focus || openId, inv = e => e.a === F || e.b === F;
-    const items = [];
-    if (st.world === 'with') {
-      r.EV.forEach(e => {
-        const vis = e.d <= T && (T - e.d < 21 || e.t === 'ditto') && alive[e.a] && alive[e.b];
-        if (vis && !e.v) e.born = playing && !reduce ? now : -1e9; e.v = vis;
-        if (!vis || !on[e.t]) return;
-        const a = pos[e.a], b = pos[e.b], m = norm([(a[0] + b[0]) / 2 + 1e-4, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
-        const sp = e.t === 'visit' ? 1.15 : .7, d = norm([m[0] + e.j[0] * sp, m[1] + e.j[1] * sp, m[2] + e.j[2] * sp]), rr = e.t === 'visit' ? 1.03 + (e.rr - .66) * .25 : e.rr;
-        const q = proj([d[0] * rr, d[1] * rr, d[2] * rr]); e.q = q;
-        const age = T - e.d, rec = age < 7 ? 1 : age < 14 ? .7 : age < 21 ? .45 : .3, dep = (q[2] + 1.1) / 2.2;
-        let a0 = rec; if (F && !inv(e)) a0 *= .08; else if (F) a0 = Math.min(1, a0 * 1.6);
-        if (e.t === 'visit') { ctx.fillStyle = `rgba(110,90,140,${((.15 + .45 * dep) * a0).toFixed(3)})`; const z = 1.2 * q[3]; ctx.fillRect(q[0] - z / 2, q[1] - z / 2, z, z); return; }
-        const flash = Math.max(0, 1 - (now - e.born) / 1100);
-        const la = e.t === 'ditto' ? (.1 + .3 * dep) * a0 : (.04 + .12 * dep) * a0;
-        ctx.strokeStyle = e.t === 'ditto' || flash > 0 ? S.TYPES[e.t].c : '#E6E6E6'; ctx.lineWidth = e.t === 'ditto' ? .9 : .5;
-        [e.a, e.b].forEach(k => { const o = pq[k]; ctx.globalAlpha = Math.min(1, la + .7 * flash); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); });
-        ctx.globalAlpha = 1;
-        items.push({ z: q[2], e, a0 });
-      });
+  const isFr = (id, s) => st.world === 'without' || s.p[id].fr;
+  const shown = (id, s) => { const p = r.people[id], q = s.p[id]; return !p.hidden && (st.world === 'without' ? p.kind === 'known' && q.lo > 0 : q.fr || (p.kind === 'fof' && q.vis)); };
+  function draw(){
+    const dpr = Math.min(2, devicePixelRatio || 1), s = r.snap[Math.min(r.snap.length - 1, Math.floor(T))], W0 = st.world === 'without';
+    W = cv.clientWidth; H = cv.clientHeight; if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch), RX = Math.min(W * .45, H * .72), RY = H * .45, small = W < 600, F = focus || openId, K = kr();
+    const at = (x, y, z) => { const X = x * cy + z * sy, Z = z * cy - x * sy, Y = y * cx - Z * sx, Z2 = Z * cx + y * sx, k = 1.4 / (1.55 - Z2 * .35); return [W / 2 + X * RX * k * 1.12, H / 2 + Y * RY * k * 1.2, Z2, k]; };
+    const pos = {}, rr = {};
+    r.ids.forEach(id => { const p = r.people[id], q = s.p[id], tg = isFr(id, s) ? .92 - .5 * Math.min(1, (W0 ? q.Ho : q.Hw) / 260) : 1; p.rad = p.rad ? p.rad + (tg - p.rad) * (reduce ? 1 : .08) : tg; rr[id] = p.rad; if (shown(id, s)) pos[id] = at(p.dir[0] * p.rad, p.dir[1] * p.rad, p.dir[2] * p.rad); });
+    const ids = Object.keys(pos);
+    ctx.lineWidth = 1; ids.forEach(id => { const q = pos[id], fr = isFr(id, s); ctx.strokeStyle = id === F ? '#fff' : fr ? `rgba(214,174,255,${.16 + .12 * (q[2] + 1)})` : 'rgba(214,174,255,.1)'; ctx.setLineDash(fr ? [] : [3, 5]); ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(q[0], q[1]); ctx.stroke(); }); ctx.setLineDash([]);
+    if (!W0) for (const e of r.dots) {
+      if (e.d > T) break; if (!on[e.t] || !pos[e.id]) continue;
+      const age = T - e.d, v = r.people[e.id].dir, k = rr[e.id], j = e.j, q = at(v[0] * k * j[0] + j[1] * k, v[1] * k * j[0] + j[2] * k, v[2] * k * j[0] + j[3] * k);
+      ctx.globalAlpha = (age < 7 ? 1 : age < 14 ? .75 : age < 21 ? .5 : .24) * (!F || F === e.id ? 1 : .2); ctx.fillStyle = S.TYPES[e.t].c; ctx.beginPath(); ctx.arc(q[0], q[1], DSZ[e.t] * q[3] * (age < 1.5 ? 1.9 - age * .6 : 1), 0, 7); ctx.fill();
     }
-    r.ids.concat('me').forEach(id => { if (alive[id]) items.push({ z: pq[id][2] + (id === 'me' ? 9 : .05), id }); });
-    items.sort((a, b) => a.z - b.z);
-    hits = [];
-    const ease = k => k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);
-    items.forEach(it => {
-      if (it.e) {
-        const e = it.e, q = e.q, pop = ease(Math.min(1, (now - e.born) / 600)); if (pop <= 0) return;
-        const old = e.t === 'ditto' && T - e.d >= 21, base = old ? 4 : { ditto: 6.8, invite: 5.6, group: 4.2, comment: 3.6, guest: 3.8, reaction: 2.4 }[e.t], rad = base * q[3] * pop;
-        if (e.t === 'ditto' && !old) { const g = ctx.createRadialGradient(q[0], q[1], rad * .5, q[0], q[1], rad * 2.8); g.addColorStop(0, rgba(S.TYPES.ditto.g[1], (.2 * it.a0).toFixed(3))); g.addColorStop(1, rgba(S.TYPES.ditto.g[1], 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], rad * 2.8, 0, 7); ctx.fill(); }
-        ctx.globalAlpha = Math.max(.1, .35 + .65 * it.a0); ctx.drawImage(SPR[e.t], q[0] - rad, q[1] - rad, rad * 2, rad * 2); ctx.globalAlpha = 1;
-        if (it.a0 > .2) hits.push({ x: q[0], y: q[1], r: Math.max(rad, 6), e }); return;
-      }
-      const id = it.id, p = id === 'me' ? r.me : r.people[id], q = pq[id], qs = id === 'me' ? null : s.p[id];
-      const fr = id === 'me' || (qs && qs.fr), z = (id === 'me' ? 30 : fr ? (qs.cl ? 20 : 17) : 14) * q[3] * (id === F ? 1.25 : 1);
-      let a = 1; if (F && id !== F && id !== 'me') a = .2;
-      if (st.world === 'with' && qs && !qs.fr && (qs.st === 'near' || qs.st === 'open')) { const pulse = reduce ? .5 : .5 + .5 * Math.sin(now / 400); const g = ctx.createRadialGradient(q[0], q[1], z * .5, q[0], q[1], z * 1.9); g.addColorStop(0, qs.st === 'open' ? `rgba(199,155,255,${.4 + .2 * pulse})` : `rgba(211,176,255,${.2 + .25 * pulse})`); g.addColorStop(1, 'rgba(199,155,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], z * 1.9, 0, 7); ctx.fill(); }
-      if (id === 'me') { const g = ctx.createRadialGradient(q[0], q[1], z * .4, q[0], q[1], z * 2.2); g.addColorStop(0, 'rgba(170,74,244,.16)'); g.addColorStop(1, 'rgba(170,74,244,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], z * 2.2, 0, 7); ctx.fill(); }
-      ctx.globalAlpha = a * (fr || st.world === 'without' ? 1 : .8);
-      const x0 = q[0] - z / 2, y0 = q[1] - z / 2, rrect = (x, y, w, h, rd) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, rd); else ctx.rect(x, y, w, h); };
-      if (id === F) { ctx.strokeStyle = '#FAFAFA'; ctx.lineWidth = 1.5; rrect(x0 - 4, y0 - 4, z + 8, z + 8, (z + 8) * .25); ctx.stroke(); }
-      ctx.save(); rrect(x0, y0, z, z, z * .25); ctx.clip();
-      const im = S.avatarImage(p); if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x0, y0, z, z); else { ctx.fillStyle = '#333333'; ctx.fillRect(x0, y0, z, z); }
-      ctx.restore();
-      ctx.textAlign = 'center'; ctx.font = `${id === 'me' ? 700 : 500} ${id === 'me' ? 13 : 11}px ${K}`; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(24,24,24,.9)'; ctx.fillStyle = '#FAFAFA';
-      const ly = q[1] + z / 2 + 13; ctx.strokeText(p.n, q[0], ly); ctx.fillText(p.n, q[0], ly);
-      if (st.world === 'with' && qs && !qs.fr && qs.st && W >= 560) { ctx.font = `500 11px ${K}`; ctx.fillStyle = STG[qs.st][1]; ctx.strokeText(STG[qs.st][0], q[0], ly + 12); ctx.fillText(STG[qs.st][0], q[0], ly + 12); }
-      ctx.globalAlpha = 1;
-      if (a > .5) hits.push({ x: q[0], y: q[1], r: z / 2 + 8, id });
-    });
+    ctx.globalAlpha = 1; hits = [];
+    const sq = (x, y, z, p, a) => { const im = S.avatarImage(p); ctx.globalAlpha = a; ctx.save(); ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - z / 2, y - z / 2, z, z, z * .27); else ctx.rect(x - z / 2, y - z / 2, z, z); ctx.clip(); if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x - z / 2, y - z / 2, z, z); ctx.restore(); ctx.globalAlpha = 1; };
+    ids.sort((a, b) => pos[a][2] - pos[b][2]).forEach(id => { const q = pos[id], fr = isFr(id, s), z = (small ? 15 : 22) * q[3] * (fr ? 1 : .8); sq(q[0], q[1], z, r.people[id], (fr ? .62 + .19 * (q[2] + 1) : .5) * (!F || F === id ? 1 : .35)); hits.push({ x: q[0], y: q[1], id }); });
+    sq(W / 2, H / 2, small ? 32 : 44, r.me, 1); hits.push({ x: W / 2, y: H / 2, id: 'me' });
+    ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '600 15px ' + K; ctx.fillText(r.me.n, W / 2, H / 2 + (small ? 34 : 42));
+    // 이름은 앞쪽 사람부터, 서로 겹치면 뒤쪽을 뺀다
+    const tag = [[W / 2, H / 2 + 38, 50]]; ctx.font = '500 13px ' + K;
+    ids.reverse().sort((a, b) => (b === F) - (a === F)).forEach(id => { const q = pos[id], y = q[1] + (small ? 21 : 27) * q[3]; if (id !== F && (tag.some(t => Math.abs(t[0] - q[0]) < (t[2] + 36) / 2 && Math.abs(t[1] - y) < 18) || (small && q[2] < .1))) return; tag.push([q[0], y, 36]); ctx.fillStyle = `rgba(255,255,255,${id === F ? 1 : Math.min(1, .62 + .16 * (q[2] + 1))})`; ctx.fillText(r.people[id].n, q[0], y); });
   }
-  function say(h){
-    if (h.id) { if (h.id === 'me') return `<b>${r.me.n}</b> · 눌러서 소개 보기`; const p = r.people[h.id], q = r.snap[Math.floor(T)].p[h.id]; return `<b>${p.n}</b> · ${q.fr ? (q.cl ? '가까운 친구 15' : '친구') : '친구의 친구'}<br>${ctxKr(p)}<br><span class="sub">눌러서 관계 카드 보기</span>`; }
-    const e = h.e, A = e.a === 'me' ? r.me.n : r.people[e.a].n, B = e.b === 'me' ? r.me.n : r.people[e.b].n, t = S.TYPES[e.t];
-    return `<span style="color:${t.c};font-weight:700">${t.kr}</span> · D+${Math.floor(e.d)}<br><b>${e.t === 'group' || e.t === 'invite' ? A + ' · ' + B : A + ' → ' + B}</b><br><span class="sub">눌러서 두 사람의 카드 보기</span>`;
+  function say(){
+    const el = $('mi'), id = focus; let t;
+    if (!id) t = st.world === 'without' ? `디토가 없으면 ${r.me.n}에게는 원래 알던 사람만 남아요` : `사람을 누르면 ${J(r.me.n, '과', '와')} 친해진 과정이 나와요`;
+    else { const p = r.people[id], q = r.snap[Math.min(st.period, Math.floor(T))].p[id]; t = `${J(p.n, '은', '는')} ${p.kind === 'fof' ? `${p.via.map(v => r.people[v].n).join(', ')}의 친구예요. ` : '원래 알던 사이예요. '}${st.world === 'without' ? '' : q.fr ? `D+${Math.floor(p.fd)}에 디토 친구가 됐어요.` : '아직 디토 친구는 아니에요.'}`; }
+    if (el.textContent !== t) el.textContent = t;
   }
-  function hitAt(x, y){ let best = null, bd = 1e9; for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i], d = Math.hypot(h.x - x, h.y - y) - (h.id ? 6 : 0); if (d < h.r && d < bd) { best = h; bd = d; } } return best; }
-  cv.addEventListener('pointermove', ev => { if (drag && drag.moved) return; const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, h = hitAt(x, y); cv.style.cursor = h ? 'pointer' : ''; if (!h) { tip.classList.remove('on'); focus = null; return; } focus = h.id && h.id !== 'me' ? h.id : h.e ? (h.e.a === 'me' ? h.e.b : h.e.a) : null; tip.innerHTML = say(h); tip.style.left = Math.min(W - 250, x + 14) + 'px'; tip.style.top = Math.min(H - 90, y + 14) + 'px'; tip.classList.add('on'); });
-  cv.addEventListener('pointerleave', () => { tip.classList.remove('on'); focus = null; });
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX, moved: false, id: e.pointerId }; });
-  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; tip.classList.remove('on'); try { cv.setPointerCapture(drag.id); } catch (er) {} } if (drag.moved) { const nr = drag.ry + dx * .006; vy = (nr - rotY) * .5; rotY = nr; rotX = Math.max(-1.1, Math.min(1.1, drag.rx + dy * .004)); } });
-  addEventListener('pointerup', e => {
-    if (!drag) return; const moved = drag.moved; drag = null; idleAt = performance.now(); if (moved || e.target !== cv) return;
-    const b = cv.getBoundingClientRect(), h = hitAt(e.clientX - b.left, e.clientY - b.top); if (!h) return;
-    tip.classList.remove('on');
-    if (h.id === 'me') return openPersona(cv);
-    if (h.id) return openCard(h.id, { from: cv });
-    openCard(h.e.a === 'me' ? h.e.b : h.e.a, { ev: h.e, from: cv });
+  function hitAt(ev){ const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top; let best = null, m = 30; hits.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < m) { m = d; best = h.id; } }); return best; }
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false, mouse: e.pointerType === 'mouse' }; if (drag.mouse) cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 6) drag.moved = true; if (drag.moved) { yaw = drag.yaw + dx * .006; if (drag.mouse) pitch = Math.max(-.7, Math.min(.5, drag.pitch + dy * .004)); } return; }
+    if (e.pointerType !== 'mouse') return; const h = hitAt(e); cv.style.cursor = h ? 'pointer' : ''; focus = h && h !== 'me' ? h : null; say();
   });
-  addEventListener('pointercancel', () => { drag = null; });
+  cv.addEventListener('pointerleave', () => { focus = null; say(); });
+  cv.addEventListener('pointercancel', () => { drag = null; });
+  cv.addEventListener('pointerup', e => { const d = drag; drag = null; if (!d || d.moved) return; const h = hitAt(e); if (!h) return; focus = null; h === 'me' ? openPersona(cv) : openCard(h, { from: cv }); });
 
   // ---------------- relationship card ----------------
   function story(id, upto, hiEv){
@@ -551,7 +382,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
   function headline(p){
     if (p.path === 'freq') return ['dit', 'Ditto!로 시작된 사이'];
     if (p.kind === 'fof') return ['', p.open !== null ? '주파수가 열렸어요' : '아직 친구의 친구'];
-    if (p.path === 'invite') return ['', '원래 알던 사이 · 초대장'];
+    if (p.path === 'invite') return ['', '원래 알던 사이'];
     return ['', '디토에서 아직 이어지지 않았어요'];
   }
   // The card is a small stage: it replays the pair from day 0 to the current day, pausing on each chapter.
@@ -566,16 +397,17 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const all = pairEv(id).filter(e => e.d <= d + .999), E = all.filter(e => e.t !== 'visit' && e.t !== 'invite'), by = {}; E.forEach(e => { by[e.t] = (by[e.t] || 0) + 1; });
     const visits = all.filter(e => e.t === 'visit').length;
     const l0 = p.kind === 'fof' ? 0 : q0.lo, lo = p.kind === 'fof' ? 0 : q.lo;
+    const same = p.kind === 'known' && q.Hw.toFixed(0) === q.Ho.toFixed(0);
     const items = story(id, d, o.ev);
-    items.push({ d: d + .999, cls: 'now', html: q.fr ? `지금은 <b>${q.cl ? '가까운 친구 15자리' : '디토 친구'}</b> · 돈독함은 ${LV[q.lw]}<small>함께 보낸 시간 ${q.Hw.toFixed(0)}시간 · 디토 없이 ${p.kind === 'fof' ? '만나지 못한 사이' : q.Ho.toFixed(0) + '시간'}</small>` : p.kind === 'fof' ? `지금은 주파수 <b>${q.st ? STG[q.st][0] : '잔잔'}</b><small>${q.st === 'open' ? '친구 신청을 보낼 수 있어요' : '교류가 쌓이면 친구 신청이 열려요'}</small>` : `지금은 <b>${LV[q.lw]}</b><small>아직 디토 친구는 아니에요</small>` });
+    items.push({ d: d + .999, cls: 'now', html: q.fr ? `지금은 <b>${LV[q.lw]}</b><small>함께 보낸 시간 ${q.Hw.toFixed(0)}시간${p.kind === 'fof' ? ', 디토가 없었다면 만나지 못한 사이' : same ? '' : `, 디토 없이는 ${q.Ho.toFixed(0)}시간`}</small>` : p.kind === 'fof' ? `지금은 주파수 <b>${q.st ? STG[q.st][0] : '잔잔'}</b><small>${q.st === 'open' ? '친구 신청을 보낼 수 있어요' : '교류가 쌓이면 친구 신청이 열려요'}</small>` : `지금은 <b>${LV[q.lw]}</b><small>아직 디토 친구는 아니에요</small>` });
     const idx = order.indexOf(id);
-    const wo = p.kind === 'fof' ? `디토가 없었다면 <b>${J(p.n, '과', '와')} ${r.me.n}</b>은 서로 모르는 사이로 남아요. ${p.via.map(v => r.people[v].n).join('·')}에게 이름만 들었을 수도 있어요.` : `디토 없이 같은 ${d}일을 보냈다면 지금 <b>${LV[lo]}</b>예요. 함께한 시간은 ${q.Ho.toFixed(0)}시간, 디토와 함께면 ${q.Hw.toFixed(0)}시간이에요.`;
+    const wo = p.kind === 'fof' ? `디토가 없었다면 <b>${J(p.n, '과', '와')} ${r.me.n}</b>은 서로 모르는 사이로 남아요. ${p.via.map(v => r.people[v].n).join('·')}에게 이름만 들었을 수도 있어요.` : same ? `아직 디토를 쓴 지 ${d}일째라 디토가 없을 때와 차이가 없어요. 함께한 시간은 ${q.Hw.toFixed(0)}시간이에요.` : `디토 없이 같은 ${d}일을 보냈다면 지금 <b>${LV[lo]}</b>예요. 함께한 시간은 ${q.Ho.toFixed(0)}시간, 디토와 함께면 ${q.Hw.toFixed(0)}시간이에요.`;
     const seen = BALL.filter(t => all.some(e => e.t === t));
     $('modal').innerHTML = `<div class="scrim" id="scrim"><article class="rm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rcT">
       <section class="rm-st" aria-label="${J(r.me.n, '과', '와')} ${p.n}의 관계 재생">
         <div class="rm-cw">
           <canvas id="rmCv" role="img" aria-label="왼쪽은 ${r.me.n}, 오른쪽은 ${p.n}. 둘 사이 구슬이 교류 한 번이고 보라 구슬이 디토예요. 장면 설명은 오른쪽 목록에 있어요."></canvas>
-          <div class="rm-lg" id="rmLg" aria-hidden="true">${seen.map(t => `<span data-t="${t}"><i style="background:${S.TYPES[t].c}"></i><b>0</b>${S.TYPES[t].kr}</span>`).join('')}${visits ? `<span class="dust" data-t="visit"><i></i><b>0</b>방문</span>` : ''}<em>흐린 구슬은 3주 지난 교류</em></div>
+          <div class="rm-lg" id="rmLg" aria-hidden="true">${seen.map(t => `<span data-t="${t}"><i style="background:${S.TYPES[t].c}"></i><b>0</b>${S.TYPES[t].kr}</span>`).join('')}${visits ? `<span class="dust" data-t="visit"><i></i><b>0</b>방문</span>` : ''}${d >= 21 ? '<em>흐린 구슬은 3주 지난 교류</em>' : ''}</div>
           <div class="rm-cap" id="rmCapW"><div id="rmCap"></div></div>
           <div class="rm-m l" id="rmM1"></div>
           <div class="rm-m r" id="rmM2"></div>
@@ -596,9 +428,9 @@ mark{padding:0;background:none;color:var(--brand-text)}
             <div><h2 id="rcT">${p.n}</h2><p>${ctxKr(p)}${p.age ? ` · ${p.age}세` : ''}</p></div>
           </div>
           <div class="rc-b">
-            <section><h3>지금 사이 · D+${d}</h3><div class="lvrow">${lvChip(l0)}<span class="ar">→</span>${d > 90 ? lvChip(q90.lw) + '<span class="ar">→</span>' : ''}${lvChip(q.lw)}<small>디토 전${d > 90 ? ' · 3개월' : ''} · 지금${q.st && !q.fr ? ` · 주파수 <span style="color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : ''}${q.fr ? ` · ${q.cl ? '가까운 친구 15자리' : '친구'}` : ''}</small></div></section>
+            <section><h3>지금 사이</h3><div class="lvrow">${[l0, ...(d > 90 ? [q90.lw] : []), q.lw].filter((l, i, a) => !i || l !== a[i - 1]).map(lvChip).join('<span class="ar">→</span>')}<small>${l0 === q.lw ? '디토를 쓰기 전과 같은 사이예요' : `디토를 쓰기 전부터 D+${d}까지`}${q.st && !q.fr ? `, 주파수 <span style="color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : ''}</small></div></section>
             <section><h3>언제 어떻게 친해졌나<small>누르면 그 장면으로 가요</small></h3><ol class="ch" id="rmCh">${items.map((it, i) => `<li class="${it.cls}"><button type="button" data-i="${i}"><em>D+${Math.floor(it.d)}</em><span>${it.html}<small>${md(it.d)}</small></span></button></li>`).join('')}</ol></section>
-            <section><h3>나눈 교류 · ${E.length}번 · 방문 ${visits}번</h3>${E.length ? `<div class="mix">${BALL.filter(t => by[t]).map(t => `<i style="flex:${by[t]};background:${S.TYPES[t].c}"></i>`).join('')}</div><div class="mixl">${BALL.filter(t => by[t]).map(t => `<span><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr} ${by[t]}</span>`).join('')}</div>` : '<p class="sub">아직 나눈 교류가 없어요</p>'}</section>
+            <section><h3>나눈 교류 ${E.length}번${visits ? `, 방문 ${visits}번` : ''}</h3>${E.length ? `<div class="mix">${BALL.filter(t => by[t]).map(t => `<i style="flex:${by[t]};background:${S.TYPES[t].c}"></i>`).join('')}</div><div class="mixl">${BALL.filter(t => by[t]).map(t => `<span><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr} ${by[t]}</span>`).join('')}</div>` : '<p class="sub">아직 나눈 교류가 없어요</p>'}</section>
             <p class="wo">${wo}</p>
           </div>
         </div>
@@ -670,17 +502,17 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (force || ch !== rm.ch || wo !== rm.wo0) {
       const it = rm.items[ch], col = it ? ({ dit: '#AA4AF4', op: '#C79BFF', st: '#2BC4A8', nr: '#5A5BF2', fr: '#07E7B4', mt: '#F2C94C', lvu: '#F08BC0', now: '#FAFAFA' })[it.cls.split(' ')[0]] : null;
       $('rmCapW').classList.toggle('dit', !!it && /dit/.test(it.cls) && !wo);
-      $('rmCap').innerHTML = `<div class="in">${wo ? `<span class="dd">디토 없이 · D+${d}</span><p>${p.kind === 'fof' ? `${p.n}의 플래터를 볼 일이 없어요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구라는 것만 겨우 아는 사이예요</small>` : `오프라인에서 마주친 시간만 쌓여요<small>디토로 나눈 교류 ${rm.balls.filter(b => b.shown && b.e.t !== 'invite').length}번이 없는 6개월이에요</small>`}</p>` : it ? `<span class="dd" style="--dc:${col || '#AEAEAE'}"><i></i>D+${Math.floor(it.d)} · ${mdw(it.d)}</span><p>${it.html}</p>` : `<span class="dd">D+${d}</span><p>아직 서로 보이지 않아요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구로 곧 지도에 나타나요</small></p>`}</div>`;
+      $('rmCap').innerHTML = `<div class="in">${wo ? `<span class="dd">디토 없이 · D+${d}</span><p>${p.kind === 'fof' ? `${p.n}의 플래터를 볼 일이 없어요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구라는 것만 겨우 아는 사이예요</small>` : `오프라인에서 마주친 시간만 쌓여요<small>디토로 나눈 교류 ${rm.balls.filter(b => b.shown && b.e.t !== 'invite').length}번이 없는 6개월이에요</small>`}</p>` : it ? `<span class="dd" style="--dc:${col || '#AEAEAE'}"><i></i>D+${Math.floor(it.d)}, ${mdw(it.d)}</span><p>${it.html}</p>` : `<span class="dd">D+${d}</span><p>아직 서로 보이지 않아요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구로 곧 지도에 나타나요</small></p>`}</div>`;
       rm.ch = ch; rm.wo0 = wo;
       $('rmCh').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === ch); li.classList.toggle('fut', rm.items[i].d > rm.t + 1e-6); });
       if (rm.playing && ch >= 0 && matchMedia('(min-width: 821px)').matches) { const li = $('rmCh').children[ch]; if (li) li.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     }
-    const key = d + '|' + rm.world + '|' + Math.floor(rm.t * 4);
+    const key = d + '|' + rm.world + '|' + Math.floor(rm.t * 4) + '|' + (rm.t >= rm.D);
     if (!force && key === rm.key) return; rm.key = key;
     $('rmRange').value = rm.t.toFixed(1);
     $('rmLg').querySelectorAll('span[data-t]').forEach(sp => { const n = (sp.dataset.t === 'visit' ? rm.dust.filter(x => x.e.d <= rm.t) : rm.balls.filter(b => b.e.t === sp.dataset.t && b.e.d <= rm.t)).length; sp.querySelector('b').textContent = wo ? 0 : n; sp.classList.toggle('z', wo || !n); });
     const cur = wo ? q.Ho : q.Hw, oth = wo ? q.Hw : q.Ho, mx = Math.max(240, q.Hw * 1.08), pc = v => Math.min(100, v / mx * 100).toFixed(1) + '%';
-    $('rmM1').innerHTML = `<h4><span>함께 보낸 시간</span><span>${wo ? '디토 없이' : '디토와 함께'}</span></h4><div class="big">${cur.toFixed(0)}<small>시간</small><small>${wo ? '디토와 함께' : '디토 없이'} ${oth.toFixed(0)}</small></div><div class="hb"><i style="width:${pc(cur)}"></i>${[[50, '가벼운'], [90, '친구'], [200, '가까운']].map(([v, l]) => `<s style="left:${pc(v)}" data-l="${l}"></s>`).join('')}<u style="left:${pc(oth)}"></u></div><div class="row">${lvChip(wo ? (p.kind === 'fof' ? 0 : q.lo) : q.lw)}${!wo && p.kind === 'known' && q.lw > q.lo ? `<span>디토 없이 ${LV[q.lo]}</span>` : ''}</div>`;
+    $('rmM1').innerHTML = `<h4><span>함께 보낸 시간</span><span>${wo ? '디토 없이' : '디토와 함께'}</span></h4><div class="big">${cur.toFixed(0)}<small>시간</small>${cur.toFixed(0) === oth.toFixed(0) ? '' : `<small>${wo ? '디토와 함께' : '디토 없이'} ${oth.toFixed(0)}</small>`}</div><div class="hb"><i style="width:${pc(cur)}"></i>${[[50, '가벼운'], [90, '친구'], [200, '가까운']].map(([v, l]) => `<s style="left:${pc(v)}" data-l="${l}"></s>`).join('')}<u style="left:${pc(oth)}"></u></div><div class="row">${lvChip(wo ? (p.kind === 'fof' ? 0 : q.lo) : q.lw)}${!wo && p.kind === 'known' && q.lw > q.lo ? `<span>디토 없이 ${LV[q.lo]}</span>` : ''}</div>`;
     if (p.kind === 'fof') {
       const fr = q.fr && !wo, stg = wo ? null : fr ? null : q.st;
       $('rmM2').innerHTML = `<h4><span>주파수</span><span style="color:${fr ? '#07E7B4' : stg ? STG[stg][1] : '#AEAEAE'}">${wo ? '없음' : fr ? '친구' : stg ? STG[stg][0] : '아직'}</span></h4><canvas id="rmMx"></canvas><p class="mxs">${wo ? '디토 없이는 주파수가 생기지 않아요' : fr ? `D+${Math.floor(p.fd)}에 친구가 됐어요` : q.sc !== null && q.sc !== undefined ? `점수 ${q.sc.toFixed(1)} · 열림 기준 10` : '아직 교류 전이에요'}</p>`;
@@ -688,11 +520,10 @@ mark{padding:0;background:none;color:var(--brand-text)}
     } else {
       rm.mx = null;
       const fr = q.fr && !wo;
-      $('rmM2').innerHTML = `<h4><span>디토 친구</span><span style="color:${fr ? '#0FB98F' : '#AEAEAE'}">${fr ? (q.cl ? '가까운 15' : '친구') : '아직'}</span></h4><div class="big" style="font-size:22px;line-height:28px">${fr ? `D+${Math.floor(p.fd)}` : '—'}<small>${fr ? '부터' : ''}</small></div><div class="row">${lvChip(q0lv(rm.id))}<span class="ar">→</span>${lvChip(wo ? q.lo : q.lw)}</div>`;
+      $('rmM2').innerHTML = `<h4><span>디토 친구</span><span style="color:${fr ? '#0FB98F' : '#AEAEAE'}">${fr ? '연결됨' : '아직'}</span></h4><div class="big" style="font-size:22px;line-height:28px">${fr ? `D+${Math.floor(p.fd)}` : '—'}<small>${fr ? '부터' : ''}</small></div>`;
     }
     rmTl();
   }
-  const q0lv = id => r.snap[0].p[id].lo;
   function rmFrame(now){
     if (!rm || !$('rmCv')) return;
     const dt = Math.min(60, now - (rm.last || now)); rm.last = now;
@@ -713,12 +544,10 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (b.width !== rm.w || b.height !== rm.h) { rm.w = b.width; rm.h = b.height; rm.dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(rm.w * rm.dpr); c.height = Math.round(rm.h * rm.dpr); }
     const g = c.getContext('2d'), W = rm.w, H = rm.h, K = kr(), p = rm.p, t = rm.t, d = Math.min(rm.d, Math.floor(t)), q = r.snap[d].p[rm.id], wk = rm.wk, mob = W < 560;
     g.setTransform(rm.dpr, 0, 0, rm.dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const top = mob ? 128 : 120, bot = mob ? 100 : 132, cy = top + (H - top - bot) * .56, ax = Math.max(52, W * (mob ? .15 : .19)), bx = W - ax, cx = W / 2;
-    const rx = (bx - ax) * .3, ry = Math.max(40, (H - top - bot) * .38), ca = Math.cos(rm.rot), sa = Math.sin(rm.rot);
+    const top = mob ? 128 : 120, bot = mob ? 100 : 132, cy = top + (H - top - bot) * .56, ax = Math.max(52, W * (mob ? .17 : .25)), bx = W - ax, cx = W / 2;
+    const rx = (bx - ax) * .34, ry = Math.max(40, (H - top - bot) * .38), ca = Math.cos(rm.rot), sa = Math.sin(rm.rot);
     const P = v => { const x = v[0] * ca - v[2] * sa, z = v[0] * sa + v[2] * ca; return [cx + x * rx, cy + v[1] * ry, z, 1 + z * .2]; };
     const meP = [ax, cy], thP = [bx, cy];
-    // the cloud's outline, like a faint globe
-    g.strokeStyle = 'rgba(174,174,174,.18)'; g.lineWidth = 1; g.setLineDash([2, 6]); g.beginPath(); g.ellipse(cx, cy, rx * 1.12, ry * 1.12, 0, 0, 7); g.stroke(); g.setLineDash([]);
     // mutual friends above: the bridge a friend of a friend came through
     const vias = p.kind === 'fof' ? p.via : [];
     const vy = Math.max(mob ? top + 8 : top - 28, cy - ry * 1.12 - 44), viaP = vias.map((v, i) => [cx + (i - (vias.length - 1) / 2) * 76, vy]);
@@ -760,14 +589,14 @@ mark{padding:0;background:none;color:var(--brand-text)}
       g.save(); g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, z, z, z * .25); else g.rect(x0, y0, z, z); g.clip();
       const im = S.avatarImage(person); if (im && im.complete && im.naturalWidth) g.drawImage(im, x0, y0, z, z); else { g.fillStyle = '#333333'; g.fillRect(x0, y0, z, z); }
       g.restore();
-      g.textAlign = 'center'; g.font = `700 ${z > 40 ? 14 : 12}px ${K}`; g.fillStyle = '#FAFAFA'; g.lineWidth = 3; g.strokeStyle = 'rgba(24,24,24,.9)';
+      g.textAlign = 'center'; g.font = `700 ${z > 40 ? 14 : 12}px ${K}`; g.fillStyle = '#FAFAFA'; g.lineWidth = 3; g.strokeStyle = 'rgba(47,16,70,.9)';
       const ly = pt[1] + z / 2 + (ring ? 26 : 18); g.strokeText(person.n, pt[0], ly); g.fillText(person.n, pt[0], ly);
       if (sub) { g.font = `500 11px ${K}`; g.fillStyle = subC || '#AEAEAE'; g.strokeText(sub, pt[0], ly + 15); g.fillText(sub, pt[0], ly + 15); }
       g.globalAlpha = 1;
     };
     viaP.forEach((vp, i) => hub(vp, r.people[vias[i]], mob ? 24 : 30, .9, null, mob ? '' : '함께 아는 친구'));
     const glow = (pt, z, rgb, al) => { const gr = g.createRadialGradient(pt[0], pt[1], z * .4, pt[0], pt[1], z * 1.9); gr.addColorStop(0, `rgba(${rgb},${al})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.beginPath(); g.arc(pt[0], pt[1], z * 1.9, 0, 7); g.fill(); };
-    const zMe = mob ? 52 : 68; glow(meP, zMe, '170,74,244', .35);
+    const zMe = mob ? 52 : 68; 
     hub(meP, r.me, zMe, 1, null, '나');
     const H0 = wk > .5 ? q.Ho : q.Hw, bump = 1 + .14 * Math.max(0, 1 - (now - rm.bump) / 450) * vis;
     const zTh = (mob ? 38 : 46) + (mob ? 16 : 24) * Math.sqrt(Math.min(220, H0) / 220), fofGone = p.kind === 'fof' && wk > .5;
@@ -793,13 +622,13 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const vals = r.snap.slice(0, rm.d + 1).map(s => [s.p[rm.id].Hw, s.p[rm.id].Ho]), mx = Math.max(60, ...vals.map(v => v[0])) * 1.1, Y = v => Tp + h - v / mx * h;
     r.P.phases.forEach(ph => { if (ph[0] > D || (ph[3] !== 'vac' && ph[3] !== 'exam')) return; g.fillStyle = ph[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(ph[0]), Tp, X(Math.min(D, ph[1] + 1)) - X(ph[0]), h); });
     g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; [50, 90, 200].forEach(v => { if (v > mx) return; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + w, Y(v)); g.stroke(); });
-    const path = k => { g.beginPath(); vals.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); };
-    path(0); g.lineTo(X(rm.d), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.12)'; g.fill();
-    g.save(); g.beginPath(); g.rect(0, 0, X(rm.t), bh); g.clip(); path(0); g.lineTo(X(rm.d), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.32)'; g.fill(); path(0); g.strokeStyle = '#AA4AF4'; g.lineWidth = 1.5; g.stroke(); g.restore();
+    const path = k => { g.beginPath(); vals.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); g.lineTo(X(D), Y(vals[vals.length - 1][k])); };
+    path(0); g.lineTo(X(D), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.12)'; g.fill();
+    g.save(); g.beginPath(); g.rect(0, 0, X(rm.t), bh); g.clip(); path(0); g.lineTo(X(D), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.32)'; g.fill(); path(0); g.strokeStyle = '#AA4AF4'; g.lineWidth = 1.5; g.stroke(); g.restore();
     if (rm.p.kind === 'known') { path(1); g.strokeStyle = 'rgba(230,230,230,.8)'; g.setLineDash([3, 3]); g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
     rm.balls.forEach(bl => { const e = bl.e; g.globalAlpha = e.d <= rm.t ? 1 : .28; g.fillStyle = S.TYPES[e.t].c; g.beginPath(); g.arc(X(e.d), Tp - 8, e.t === 'ditto' ? 2.6 : 1.6, 0, 7); g.fill(); });
     g.globalAlpha = 1;
-    rm.items.forEach((it, i) => { if (it.cls === 'now') return; g.fillStyle = it.d <= rm.t ? '#FAFAFA' : '#424242'; g.beginPath(); g.moveTo(X(it.d), Tp + h - 4); g.lineTo(X(it.d) + 4, Tp + h); g.lineTo(X(it.d), Tp + h + 4); g.lineTo(X(it.d) - 4, Tp + h); g.closePath(); g.fill(); });
+    rm.items.forEach((it, i) => { if (it.cls === 'now') return; g.fillStyle = it.d <= rm.t ? '#FAFAFA' : '#6F26A4'; g.beginPath(); g.moveTo(X(it.d), Tp + h - 4); g.lineTo(X(it.d) + 4, Tp + h); g.lineTo(X(it.d), Tp + h + 4); g.lineTo(X(it.d) - 4, Tp + h); g.closePath(); g.fill(); });
     g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'left'; g.fillText('설치', L, bh - 1); g.textAlign = 'right'; g.fillText(`D+${rm.d}`, L + w, bh - 1);
     g.textAlign = 'center'; for (let m = 30; m < rm.d - 12; m += 30) g.fillText(`${m / 30}개월`, X(m), bh - 1);
     g.strokeStyle = '#FAFAFA'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(rm.t), Tp - 4); g.lineTo(X(rm.t), Tp + h + 2); g.stroke();
@@ -842,100 +671,36 @@ mark{padding:0;background:none;color:var(--brand-text)}
   function ui(force){
     const d = Math.min(st.period, Math.floor(T)), key = d + '|' + st.world;
     if (!force && key === lastKey) return; lastKey = key;
-    const s = r.snap[d], ph = r.P.phases.find(p => d >= p[0] && d <= p[1]), W0 = st.world === 'without';
-    $('dD').innerHTML = `D+${d}<small>/ ${st.period}</small>`;
-    $('dPh').innerHTML = `${mdw(d)} <span class="phc ${ph[3] === 'vac' || ph[3] === 'exam' ? ph[3] : ''}"><i></i>${ph[2]}</span>`;
-    $('tR').value = T.toFixed(1);
-    const nKnown = r.ids.filter(id => s.p[id].lo > 0).length;
-    $('cFl').textContent = W0 ? '알고 지내는 사람 · 앱 친구 없음' : `친구 · 가까운 ${Math.min(15, s.nFriends)} + 그 밖 ${Math.max(0, s.nFriends - 15)}`;
-    $('cF').innerHTML = `${W0 ? nKnown : s.nFriends}<small>명</small>`;
-    $('cD').innerHTML = `${W0 ? 0 : s.nFof}<small>명</small>`;
-    $('cC').innerHTML = `${W0 ? s.o.casual : s.w.casual}<small>명</small>`; $('cCl').textContent = W0 ? `가벼운 친구 이상 · 디토와 함께면 ${s.w.casual}` : `가벼운 친구 이상 · 디토 없이 ${s.o.casual}`;
-    $('cO').innerHTML = `${W0 ? 0 : s.nVisibleFof}<small>명</small>`; $('cOl').textContent = W0 ? '친구의 친구 · 디토 없이는 안 보여요' : '보이는 친구의 친구 · 주파수가 쌓이는 사람';
-    const all = r.NOTE.filter(n => n.d <= d + .999), notes = all.slice(-8).reverse();
-    $('fCnt').textContent = W0 ? '' : `${all.length}개`;
-    $('feed').innerHTML = W0 ? '<div class="nt static"><span></span><p>디토 없이 보낸 경우라 앱 알림이 없어요. 오프라인에서 마주친 시간만 쌓여요.</p></div>' : notes.map(n => { const p = r.people[n.who] || r.me, ago = d - Math.floor(n.d); return `<button type="button" class="nt ${/ditto/.test(n.kind) ? 'dit' : n.kind === 'open' ? 'open' : ''}" data-id="${n.who}">${av(p, 32)}<p>${n.text}<small>${ago === 0 ? '오늘' : ago + '일 전'} · ${md(n.d)}</small></p></button>`; }).join('');
-    $('feed').querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', () => { if (r.people[b.dataset.id]) openCard(b.dataset.id, { from: b }); }));
-    people(d); drawCharts(); drawTimeline();
+    $('dD').textContent = `D+${d}`; $('tR').value = d; $('tR').setAttribute('aria-valuetext', `D+${d}, ${md(d)}`);
+    say(); people(d);
   }
+  const playUi = () => { $('play').textContent = playing ? '멈춤' : T >= st.period ? '다시 재생' : '재생'; };
+  function restart(){ T = reduce ? st.period : 0; playing = !reduce; playUi(); ui(true); }
   function people(d){
     const s = r.snap[d], show = id => !r.people[id].hidden && (r.people[id].kind === 'known' || s.p[id].vis || s.p[id].fr);
     const ids = r.ids.filter(show), byH = (a, b) => s.p[b].Hw - s.p[a].Hw;
     const groups = [
       ['Ditto!로 이어진 친구의 친구', ids.filter(id => r.people[id].path === 'freq' && s.p[id].fr).sort((a, b) => r.people[a].fd - r.people[b].fd)],
-      ['가까운 친구 15자리', ids.filter(id => s.p[id].fr && s.p[id].cl && r.people[id].path !== 'freq').sort(byH)],
+      ['가까운 친구', ids.filter(id => s.p[id].fr && s.p[id].cl && r.people[id].path !== 'freq').sort(byH)],
       ['친구', ids.filter(id => s.p[id].fr && !s.p[id].cl && r.people[id].path !== 'freq').sort(byH)],
       ['주파수가 쌓이는 친구의 친구', ids.filter(id => r.people[id].kind === 'fof' && !s.p[id].fr).sort((a, b) => (s.p[b].sc || 0) - (s.p[a].sc || 0))],
       ['아직 디토 밖에 있는 사람', ids.filter(id => r.people[id].kind === 'known' && !s.p[id].fr).sort(byH)]
     ];
     order = groups.flatMap(g => g[1]);
-    $('tp-ppl').innerHTML = `<p class="sub">D+${d} 기준 · 누르면 관계 카드가 열려요</p>` + groups.filter(g => g[1].length).map(([lab, list]) => `<div class="pl-g"><h4>${lab} · ${list.length}</h4>${list.map(id => { const p = r.people[id], q = s.p[id]; return `<button type="button" class="pr" data-id="${id}">${av(p, 32)}<span><b>${p.n}</b><small>${ctxKr(p)}</small></span>${q.st && !q.fr ? `<span class="lv" style="background:${STG[q.st][1]}26;color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : lvChip(q.lw)}</button>`; }).join('')}</div>`).join('');
+    $('tp-ppl').innerHTML = `` + groups.filter(g => g[1].length).map(([lab, list]) => `<div class="pl-g"><h4>${lab} ${list.length}명</h4>${list.map(id => { const p = r.people[id], q = s.p[id]; return `<button type="button" class="pr" data-id="${id}">${av(p, 32)}<span><b>${p.n}</b><small>${ctxKr(p)}</small></span>${q.st && !q.fr ? `<span class="lv" style="background:${STG[q.st][1]}26;color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : lvChip(q.lw)}</button>`; }).join('')}</div>`).join('');
     $('tp-ppl').querySelectorAll('.pr').forEach(b => b.addEventListener('click', () => openCard(b.dataset.id, { from: b })));
   }
-  function milestones(){
-    const items = r.MS.filter(m => m.d <= st.period).concat(r.P.phases.filter(p => p[3] === 'vac' && p[0] <= st.period).map(p => ({ d: p[0], text: `${p[2]} 시작` })));
-    items.sort((a, b) => a.d - b.d);
-    $('ms').innerHTML = items.map((m, i) => `<li><button type="button" data-i="${i}"><em>D+${Math.floor(m.d)}</em><b>${m.text}</b></button></li>`).join('');
-    $('ms').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const m = items[+b.dataset.i]; playing = false; $('play').textContent = '▶'; T = Tt = Math.floor(m.d) + .95; ui(true); if (m.who && r.people[m.who]) openCard(m.who, { from: b }); }));
-    r._ms = items;
-  }
-
-  // ---------------- charts + timeline ----------------
   function setup(c){ const b = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.max(1, b.width * dpr); c.height = Math.max(1, b.height * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, b.width, b.height]; }
-  function chart(id, series, yMax, step){
-    const [g, bw, bh] = setup($(id)); if (bw < 10) return;
-    const L = 24, Rp = 8, Tp = 8, B = 18, w = bw - L - Rp, h = bh - Tp - B, N = st.period;
-    const X = d => L + d / N * w, Y = v => Tp + h - v / yMax * h, K = kr();
-    r.P.phases.forEach(p => { if ((p[3] !== 'vac' && p[3] !== 'exam') || p[0] > N) return; g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); });
-    g.strokeStyle = 'rgba(255,255,255,.07)'; g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'right';
-    for (let v = 0; v <= yMax; v += step) { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + w, Y(v)); g.stroke(); g.fillText(v, L - 4, Y(v) + 3); }
-    g.textAlign = 'center'; for (let d = 0; d <= N; d += 30) g.fillText(d ? `${d / 30}개월` : '설치', Math.max(L + 10, X(d)), Tp + h + 13);
-    series.forEach(sr => {
-      g.beginPath(); for (let d = 0; d <= N; d++) { const v = sr.v(r.snap[d]); d ? g.lineTo(X(d), Y(v)) : g.moveTo(X(d), Y(v)); }
-      if (sr.fill) { for (let d = N; d >= 0; d--) g.lineTo(X(d), Y(sr.base ? sr.base(r.snap[d]) : 0)); g.closePath(); g.fillStyle = sr.fill; g.fill(); }
-      else { g.strokeStyle = sr.c; g.lineWidth = 2; g.setLineDash(sr.dash ? [4, 3] : []); g.stroke(); g.setLineDash([]); }
-    });
-    const d = Math.min(N, Math.floor(T)); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(d), Tp); g.lineTo(X(d), Tp + h); g.stroke();
-  }
-  function drawCharts(){
-    if ($('tp-sum').hidden) return;
-    chart('chA', [{ v: s => s.nFriends, fill: 'rgba(170,74,244,.6)', base: s => s.nInvite }, { v: s => s.nInvite, fill: 'rgba(7,231,180,.38)' }, { v: s => s.nFriends, c: '#C588FF' }], 35, 10);
-    const mx = Math.max(23, ...r.snap.slice(0, st.period + 1).map(s => s.w.casual)) + 2; // same scale for both personas
-    chart('chB', [{ v: s => s.w.casual, c: '#48B5F4' }, { v: s => s.o.casual, c: '#48B5F4', dash: true }, { v: s => s.w.friend, c: '#AA4AF4' }, { v: s => s.o.friend, c: '#AA4AF4', dash: true }], Math.ceil(mx / 5) * 5, 5);
-  }
-  let tlDots = [];
-  function drawTimeline(){
-    const [g, bw, bh] = setup($('tlc')), N = st.period, L = 4, w = bw - 8, Tp = 18, h = bh - Tp - 14, X = d => L + d / N * w, K = kr();
-    const Y = v => Tp + h - v / 35 * h;
-    r.P.phases.forEach(p => { if (p[0] > N) return; if (p[3] === 'vac' || p[3] === 'exam') { g.fillStyle = p[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(p[0]), Tp, X(Math.min(N, p[1])) - X(p[0]), h); } if (p[3] === 'vac') { g.fillStyle = '#AEAEAE'; g.font = `500 11px ${K}`; g.textAlign = 'left'; g.fillText(p[2], X(p[0]) + 4, Tp + 10); } });
-    g.beginPath(); for (let d = 0; d <= N; d++) { const v = r.snap[d].nFriends; d ? g.lineTo(X(d), Y(v)) : g.moveTo(X(d), Y(v)); } g.lineTo(X(N), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.22)'; g.fill();
-    const d = Math.min(N, T); g.fillStyle = '#AA4AF4'; g.fillRect(X(0), Tp + h, X(d) - X(0), 2); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(X(d), Tp + h, X(N) - X(d), 2);
-    g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'center'; for (let m = 0; m <= N; m += 30) g.fillText(m ? `${m / 30}개월` : '설치', Math.min(bw - 16, Math.max(12, X(m))), bh - 1);
-    tlDots = (r._ms || []).filter(m => m.who).map(m => ({ x: X(m.d), y: Tp - 6, m }));
-    tlDots.forEach(t => { g.fillStyle = t.m.d <= T ? '#FAFAFA' : '#424242'; g.beginPath(); g.arc(t.x, t.y, 3, 0, 7); g.fill(); });
-    g.strokeStyle = '#FAFAFA'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(d), Tp - 2); g.lineTo(X(d), Tp + h + 2); g.stroke();
-    g.fillStyle = '#FAFAFA'; g.beginPath(); g.arc(X(d), Tp + h + 1, 5, 0, 7); g.fill();
-  }
-  const tlc = $('tlc'); let scrub = null;
-  const tAt = x => { const b = tlc.getBoundingClientRect(); return Math.max(0, Math.min(st.period, (x - b.left - 4) / (b.width - 8) * st.period)); };
-  tlc.addEventListener('pointerdown', e => { scrub = { x: e.clientX, moved: false }; try { tlc.setPointerCapture(e.pointerId); } catch (er) {} });
-  tlc.addEventListener('pointermove', e => { const b = tlc.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; tlc.title = (tlDots.find(t => Math.hypot(t.x - x, t.y - y) < 9) || {}).m?.text || ''; if (!scrub) return; if (Math.abs(e.clientX - scrub.x) > 3) scrub.moved = true; if (scrub.moved) { playing = false; $('play').textContent = '▶'; T = Tt = tAt(e.clientX); } });
-  tlc.addEventListener('pointerup', e => { if (!scrub) return; const moved = scrub.moved; scrub = null; if (moved) return; const b = tlc.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, hit = tlDots.find(t => Math.hypot(t.x - x, t.y - y) < 9); playing = false; $('play').textContent = '▶'; if (hit) { T = Tt = Math.floor(hit.m.d) + .95; ui(true); openCard(hit.m.who, { from: tlc }); } else T = Tt = tAt(e.clientX); });
-
   // ---------------- legend · controls ----------------
   function legend(){
-    $('mlg').innerHTML = BALL.map(t => `<button type="button" data-t="${t}" aria-pressed="${on[t]}"><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr}</button>`).join('') + `<button type="button" class="dust" data-t="visit" aria-pressed="${on.visit}"><i></i>방문</button>`;
+    $('mlg').innerHTML = BALL.map(t => `<button type="button" data-t="${t}" aria-pressed="${on[t]}"><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr}</button>`).join('');
     $('mlg').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { on[b.dataset.t] = !on[b.dataset.t]; b.setAttribute('aria-pressed', on[b.dataset.t]); }));
   }
   function seg(id, fn){ const el = $(id); el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); })); }
-  seg('segP', v => { st.pk = v; run(); });
-  seg('segD', v => { st.period = +v; run(true); });
-  seg('segA', v => { st.activity = v; run(true); });
-  seg('segW', v => { st.world = v; lastKey = ''; ui(true); });
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tabs button').forEach(x => { x.setAttribute('aria-selected', x === b); $('tp-' + x.dataset.t).hidden = x !== b; }); if (b.dataset.t === 'sum') drawCharts(); }));
-  $('meBtn').addEventListener('click', e => openPersona(e.currentTarget));
-  $('tR').addEventListener('input', e => { playing = false; $('play').textContent = '▶'; T = Tt = +e.target.value; });
-  $('play').addEventListener('click', () => { if (playing) { playing = false; Tt = T; $('play').textContent = '▶'; return; } if (T >= st.period - .5) { T = 0; r.EV.forEach(e => { e.v = false; }); } Tt = st.period; playing = true; $('play').textContent = '❚❚'; });
+  seg('segP', v => { st.pk = v; run(); restart(); });
+  seg('segW', v => { st.world = v; focus = null; ui(true); });
+  $('tR').addEventListener('input', e => { playing = false; T = +e.target.value; ui(true); playUi(); });
+  $('play').addEventListener('click', () => { if (T >= st.period) T = 0; playing = !playing; playUi(); });
 
   // Playback speed, shared by the map and the pair replay; the chips cycle 0.5× → 1× → 2× → 4×, and < / > step it.
   const SPDS = [.5, 1, 2, 4]; let spd = 1;
@@ -949,13 +714,12 @@ mark{padding:0;background:none;color:var(--brand-text)}
   let last = 0;
   function tick(now){
     const dt = Math.min(60, now - (last || now)); last = now;
-    if (playing) { T = Math.min(Tt, T + dt / 1000 * (st.period / 30) * spd); if (T >= Tt) { playing = false; $('play').textContent = '▶'; } }
-    if (!drag) { vy *= .93; rotY += vy; if (!reduce && now - idleAt > 2200 && !openId) rotY += dt * .00006; }
-    draw(now); ui(false); if (rm) rmFrame(now);
-    if (scrub || playing) drawTimeline();
+    // 관계 카드를 보는 동안에는 지도의 날짜가 멈춰 있는다
+    if (playing && !$('modal').firstChild) { T = Math.min(st.period, T + dt / 1000 * 11); if (T >= st.period) { playing = false; playUi(); } }
+    if (!reduce && !drag && !focus && !openId) yaw += dt * .00007;
+    draw(); ui(false); if (rm) rmFrame(now);
     requestAnimationFrame(tick);
   }
-  addEventListener('resize', () => { size(); drawCharts(); drawTimeline(); });
   // On ditto.place the address follows the view: /relationship-ontology/{chaewon|siwoo}/{person}/ opens that pair's card.
   // Each of those is a real page with its own link preview; #person still works.
   const ROOT = '/relationship-ontology/', SLUG = { uni: 'chaewon', high: 'siwoo' }, onSite = location.pathname.startsWith(ROOT);
@@ -975,7 +739,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (pk && pk !== st.pk) { st.pk = pk; $('segP').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pk)); }
     addEventListener('hashchange', fromUrl);
   }
-  size(); run(); booted = true; fromUrl(); syncUrl(); requestAnimationFrame(tick);
+  run(); booted = true; fromUrl(); if (!openId) restart(); else playUi(); syncUrl(); requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
