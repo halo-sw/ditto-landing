@@ -1,0 +1,24 @@
+/* 관계 지도 한 장: 날짜, 디토 유무, 지도, 재생, 색 설명 */
+html:has(.mapp){height:auto;background:#fff}body:has(.mapp){margin:0;height:auto;min-height:100%;overflow:auto;background:#fff}
+.mapp{max-width:1440px;margin:0 auto;padding:16px 24px 32px;display:flex;flex-direction:column;gap:16px}
+.mapp button{font-family:inherit;cursor:pointer}
+.mp-h{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.mp-h>div:first-child{display:flex;align-items:center;gap:16px;min-width:0}.mp-h img{display:block}
+.mp-h h1{margin:0;font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.02em;color:#17131C;word-break:keep-all}
+.mp-g{display:inline-flex;padding:4px;border-radius:999px;background:#F1EFF4}.mp-g button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:#5F5968;font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.mp-g button[aria-pressed=true]{background:#17131C;color:#fff}
+.mp-c{padding:24px;border-radius:20px;background:#17131C;color:#fff}
+.mp-c .mp-g{background:#2A2433}.mp-c .mp-g button{color:#C9C2D3}.mp-c .mp-g button[aria-pressed=true]{background:#fff;color:#17131C}
+.mp-t{display:flex;justify-content:space-between;align-items:center;gap:16px}.mp-t p{margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mp-c>canvas{display:block;width:100%;height:max(400px,calc(100svh - 348px));cursor:grab;touch-action:pan-y}.mp-c>canvas:active{cursor:grabbing}
+.mp-i{margin:0;min-height:24px;text-align:center;font-size:16px;line-height:24px;color:#DDD6E6;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.mp-b{display:flex;align-items:center;gap:16px;margin-top:12px}.mp-b button{min-width:72px;min-height:44px;padding:0;border:0;background:none;color:#fff;font-size:16px;font-weight:600;text-align:left;letter-spacing:-.02em}
+.mp-b input{flex:1;min-width:0;height:44px;margin:0;accent-color:#B28CFF;cursor:pointer}
+.mp-k{display:flex;flex-wrap:wrap;gap:0 20px}.mp-k button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#DDD6E6;font-size:15px;letter-spacing:-.02em}.mp-k i{width:10px;height:10px;border-radius:50%}.mp-k button[aria-pressed=false]{opacity:.4}
+.who{border-top:1px solid #E6E2EA}.who summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:-.02em;cursor:pointer;list-style:none}.who summary::-webkit-details-marker{display:none}.who summary::after{content:"+";font-size:22px;font-weight:400}.who[open] summary::after{content:"\2212"}
+.who #tp-ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;align-items:start;padding-bottom:24px}
+.mapp :focus-visible{outline:2px solid #AA4AF4;outline-offset:2px}
+@media(max-width:760px){.mapp{padding:12px 16px 24px}.mp-h h1{font-size:16px}.mp-h .mp-g{width:100%}.mp-h .mp-g button{flex:1;padding:0 8px}.mp-c{padding:16px;border-radius:16px}.mp-t p{font-size:22px}.mp-t .mp-g button{padding:0 14px}.mp-c>canvas{height:clamp(320px,calc(100svh - 440px),460px)}.mp-i{font-size:15px}.mp-k{gap:0 16px}.mp-k button{font-size:14px}}
+/* 랜딩 안에 넣을 때 */
+.ro-one{margin-top:clamp(32px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:16px}.ro-one .mp-c{width:100%;text-align:left}.ro-one .mp-c>canvas{height:clamp(420px,42vw,560px)}.ro-one button{font-family:inherit;cursor:pointer}.ro-one .mp-t p{color:#fff}
+@media(max-width:760px){.ro-one .mp-c>canvas{height:380px}}

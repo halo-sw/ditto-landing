@@ -57,46 +57,6 @@ mark.fx{background:none}
    Type is the service standard — LINE Seed Sans App for Latin and numbers, Pretendard for Korean — on the t-scale, weights 400/500/700, no tracking. */
 @font-face{font-family:"LINE Seed Ro";src:url("/relationship-ontology/assets/lineseed-rg.woff2") format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"LINE Seed Ro";src:url("/relationship-ontology/assets/lineseed-bd.woff2") format("woff2");font-weight:700;font-display:swap}
-.ro{--ro-font:"LINE Seed Ro",var(--kr);margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) 340px;border-radius:24px;overflow:hidden;background:#FFFFFF;box-shadow:0 0 0 1px #E6E6E6,0 12px 32px rgba(0,0,0,.14);font-family:var(--ro-font)}
-.ro-st{position:relative;min-width:0;height:clamp(480px,42vw,600px);background:#181818;color-scheme:dark}
-.ro-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.ro-cv.drag{cursor:grabbing}
-.ro-hud{position:absolute;left:20px;top:16px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
-.ro-hud b{font:700 32px/42px var(--ro-font);color:#FAFAFA;font-variant-numeric:tabular-nums}
-.ro-hud span{font:500 12px/16px var(--ro-font);color:#AEAEAE}
-.ro-leg{position:absolute;left:16px;right:16px;bottom:62px;display:flex;flex-wrap:wrap;gap:4px 8px;pointer-events:none}
-.ro-leg span{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px;border-radius:999px;background:#242424;box-shadow:inset 0 0 0 1px #333333;font:500 12px/16px var(--ro-font);color:#E6E6E6}
-.ro-leg i{width:8px;height:8px;border-radius:50%}
-.ro-ctl{position:absolute;left:16px;right:16px;bottom:12px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
-.ro-pl{width:36px;height:36px;border:0;border-radius:999px;background:#C588FF;color:#421763;font-size:11px;cursor:pointer}
-.ro-pl:hover{background:#D6AEFF}
-.ro-spd{min-width:48px;height:32px;padding:0 12px;border:0;border-radius:999px;background:#333333;color:#FAFAFA;font:700 13px/18px var(--ro-font);font-variant-numeric:tabular-nums;cursor:pointer}
-.ro-spd:hover{background:#424242}
-.ro-pl:focus-visible,.ro-spd:focus-visible{outline:2px solid #D6AEFF;outline-offset:2px}
-.ro-bar{position:relative;height:4px;border-radius:999px;background:#333333;overflow:hidden;pointer-events:none}
-.ro-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#C588FF}
-.ro-tip{position:absolute;z-index:3;max-width:232px;padding:8px 12px;border-radius:8px;background:#2A2A2A;box-shadow:inset 0 0 0 1px #424242,0 12px 32px rgba(0,0,0,.14);color:#FAFAFA;font:400 12px/16px var(--ro-font);pointer-events:none;opacity:0;transition:opacity .15s}
-.ro-tip.on{opacity:1}
-.ro-tip small{display:block;margin-top:2px;color:#AEAEAE;font:400 11px/15px var(--ro-font)}
-.ro-sd{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:28px 24px 24px;border-left:1px solid #E6E6E6}
-.ro-sd .lab{font:700 12px/16px var(--ro-font);letter-spacing:0;color:#6C6C6C}
-.ro-sd .lab b{font-weight:700;color:#862FC6}
-.ro-sd h3{font:700 28px/38px var(--ro-font);color:#181818}
-.ro-sd h3 mark{background:none;color:#862FC6}
-.ro-sd > p{font:400 14px/19px var(--ro-font);color:#424242}
-.ro-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E6E6}
-.ro-seg button{height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:#6C6C6C;font:500 13px/18px var(--ro-font);cursor:pointer;white-space:nowrap}
-.ro-seg button[aria-pressed="true"]{background:#F2E8FF;color:#582082;box-shadow:inset 0 0 0 2px #862FC6}
-.ro-seg button:focus-visible{outline:2px solid #862FC6;outline-offset:2px}
-.ro-n{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ro-n div{padding:14px;border-radius:16px;background:#FAFAFA;box-shadow:inset 0 0 0 1px #E6E6E6}
-.ro-n div.dit{background:#F2E8FF;box-shadow:none}
-.ro-n b{display:block;font:700 32px/42px var(--ro-font);color:#181818;font-variant-numeric:tabular-nums}
-.ro-n div.dit b{color:#862FC6}
-.ro-n b small{margin-left:4px;font:500 12px/16px var(--ro-font);color:#6C6C6C}
-.ro-n span{display:block;margin-top:4px;font:400 12px/16px var(--ro-font);color:#6C6C6C}
-.ro-sd .btn{margin-top:auto}
-.ro-sd .ro-note{font:400 12px/16px var(--ro-font);color:#6C6C6C}
 @media (max-width:900px){.ro{grid-template-columns:1fr}.ro-sd{border-left:0;border-top:1px solid #E6E6E6;padding:20px 16px}.ro-st{height:440px}.ro-leg{display:none}}
 </style>
 <title>Ditto! Graduation show archive</title>
@@ -2340,7 +2300,8 @@ html{background:var(--edge-b,var(--bg))}
 <link rel="stylesheet" href="/assets/v7.css">
 <link rel="stylesheet" href="/assets/v8/platter.css?v=3d926abaa6"><link rel="stylesheet" href="/assets/v8/platter-grid.css?v=faebac4783"><link rel="stylesheet" href="/assets/v8/home.css?v=8f32440a82"><link rel="stylesheet" href="/assets/v8/one.css?v=21a2e659e2"><link rel="stylesheet" href="/assets/v8/fx.css?v=5cd1deaeae">
 <link rel="stylesheet" href="/assets/v8/x.css?v=f16660f999"><script src="/assets/web-count.js" data-page="archive" defer></script>
-<style>/* 영문판: 영어 낱말이 좁은 칸에서 꺾이지 않게 */.h8-fq-log i,.h8-fq-end i{white-space:nowrap}</style></head><body>
+<style>/* 영문판: 영어 낱말이 좁은 칸에서 꺾이지 않게 */.h8-fq-log i,.h8-fq-end i{white-space:nowrap}</style><link rel="stylesheet" href="/relationship-ontology/assets/map.css?v=1">
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="apl" viewBox="9.9 8.6 17.9 22"><path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z"/><path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"/></symbol></svg>
 <header class="gnb x-isl" id="gnb">
   <div class="x-isl-box" id="xIsl">
@@ -2544,24 +2505,16 @@ html{background:var(--edge-b,var(--bg))}
 
 <section class="frx" id="friends" aria-label="Relationship map">
   <div class="wrap"><div class="k-st"><h2 id="ro-h">Ditto each other enough,<br>and you become friends.</h2><p>Replay six months from the day the app was installed. Friends you already knew join through invites, and friends of friends you’ve never met build Frequency through Ditto! until they become friends.</p></div>
-    <div class="ro rv" id="ro">
-      <div class="ro-st">
-        <canvas class="ro-cv" id="roCv" role="img" aria-label="A relationship map centered on Chaewon, a college freshman. Over six months from install day, friends appear on the inside and friends of friends on the outside, linked by orbs of interaction. Tap a person to see the story of that friendship."></canvas>
-        <div class="ro-hud" aria-hidden="true"><b id="roDay">D+0</b><span id="roPh">Install day</span></div>
-        <div class="ro-leg x-leg" role="group" aria-label="The six kinds of interaction on the map: befriending, then Ditto, group chat, comments and guestbook, and comment reactions, in order of how much they add to Frequency"><span class="g"><i class="x-ic t-invite"></i> Befriend</span><em>By how much they add to Frequency</em><span class="l1"><i class="x-ic t-ditto"></i> Ditto</span><u aria-hidden="true">›</u><span class="l2"><i class="x-ic t-group"></i> Group chat</span><u aria-hidden="true">›</u><span class="l3"><i class="x-ic t-comment"></i> Comments</span><span class="l3"><i class="x-ic t-guest"></i> Guestbook</span><u aria-hidden="true">›</u><span class="l4"><i class="x-ic t-reaction"></i> Comment reactions</span></div>
-        <div class="ro-ctl">
-          <button type="button" class="ro-pl" id="roPl" aria-label="Pause">❚❚</button>
-          <div class="ro-bar" aria-hidden="true"><i id="roBar"></i></div>
-          <button type="button" class="ro-spd" id="roSpd" aria-label="Playback speed 1×, tap to change">1×</button>
-        </div>
-        <div class="ro-tip" id="roTip" role="tooltip"></div>
+    <div class="ro-one rv" id="ro" data-sim="/assets/en/ro-sim.js?v=portraits-bc101a4f">
+      <div class="mp-g" role="group" aria-label="Whose map" id="roSeg"><button type="button" data-v="uni" aria-pressed="true">Chaewon, college freshman</button><button type="button" data-v="high" aria-pressed="false">Siwoo, high school freshman</button></div>
+      <div class="mp-c">
+        <div class="mp-t"><p id="roDay">Day 0</p><div class="mp-g" role="group" aria-label="Compare" id="roW"><button type="button" data-v="with" aria-pressed="true">With Ditto!</button><button type="button" data-v="without" aria-pressed="false">Without</button></div></div>
+        <canvas id="roCv" role="img" aria-label="A relationship map with one person in the middle and friends around them. Each dot is a moment they shared."></canvas>
+        <p class="mp-i" id="roMi" role="status"></p>
+        <div class="mp-b"><button type="button" id="roPl"></button><input type="range" id="roR" min="0" max="180" step="1" value="0" aria-label="Day"></div>
+        <div class="mp-k" id="roKey" role="group" aria-label="Show or hide moments"></div>
       </div>
-      <div class="ro-sd">
-        <div class="ro-seg" role="group" aria-label="Whose six months should we watch?" id="roSeg"><button type="button" data-v="uni" aria-pressed="true">Chaewon, college freshman</button><button type="button" data-v="high" aria-pressed="false">Siwoo, high school freshman</button></div>
-        <div class="ro-n"><div><b id="roF">0<small></small></b><span>Friends</span></div><div class="dit"><b id="roD">0<small></small></b><span>Friends of friends connected through Ditto!</span></div></div>
-        <div class="x-act"><p class="x-act-h"><b>Recent activity</b><span id="xActD"></span></p><ol id="xAct" aria-label="Recent activity"></ol></div>
-        <a class="btn" id="roGo" href="/relationship-ontology/chaewon/">See more <span class="ar" aria-hidden="true">→</span></a>
-      </div>
+      <a class="btn" id="roGo" href="/relationship-ontology/chaewon/">See more <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -3768,148 +3721,7 @@ html{background:var(--edge-b,var(--bg))}
   })();
 
 
-  /* ---- 06 friends, relationship ontology preview: loads the simulator's model once the section is near, replays six months
-     on a sphere (me in the middle as a profile, friends inside, friends of friends outside, each interaction a ball between two people)
-     and links every person to their own page under /relationship-ontology/ ---- */
-  (function(){
-    const box = document.getElementById('ro'); if (!box) return;
-    const cv = document.getElementById('roCv'), ctx = cv.getContext('2d'), tip = document.getElementById('roTip');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const BASE = '/relationship-ontology/', SLUG = { uni: 'chaewon', high: 'siwoo' }, DAYS = 180, PLAY = 14000, SPDS = [.5, 1, 2, 4];
-    const BALL = ['invite', 'ditto', 'group', 'comment', 'guest', 'reaction'], BSZ = { ditto: 15, invite: 11, group: 8, comment: 5.2, guest: 5.2, reaction: 2.8 };
-    const GLOW = { ditto: 2.8 }, GSP = {};            /* 빛 번짐은 디토 구슬에만 옅게 (가이드라인 3.5.3) */
-    const ICO = { invite: 'friend.svg', ditto: 'ditto.svg', group: 'chat.svg', comment: 'comment.png', guest: 'pencil.png', reaction: 'heart.png' };
-    const NK = { invite: 'invite', accept: 'invite', meet: 'invite', comment: 'comment', guest: 'guest', dittoIn: 'ditto', dittoOut: 'ditto', near: 'near', open: 'open', sent: 'sent' };
-    let fTop = -2;
-    function icon(t, c){ const im = new Image(); im.onload = () => { const o = document.createElement('canvas'); o.width = o.height = 96; const x = o.getContext('2d'), nw = im.naturalWidth || 96, nh = im.naturalHeight || 96, k = 52 / Math.max(nw, nh); x.drawImage(im, 48 - nw * k / 2, 48 - nh * k / 2, nw * k, nh * k); x.globalCompositeOperation = 'source-in'; x.fillStyle = t === 'guest' || t === 'invite' ? '#181818' : '#FFFFFF'; x.fillRect(0, 0, 96, 96); c.getContext('2d').drawImage(o, 0, 0); }; im.src = '/assets/v8/ic/' + ICO[t]; }
-    function feed(d){            /* 옆 칸의 최근 활동: 시뮬레이터가 남긴 기록(r.NOTE)을 지금 날짜까지 보여 준다 */
-      const ol = document.getElementById('xAct'); if (!ol || !r.NOTE) return; const N = r.NOTE; let k = -1; for (let i = 0; i < N.length; i++) { if (N[i].d <= d) k = i; else break; }
-      if (k === fTop) return; const grow = k > fTop && fTop > -2 && playing; fTop = k; ol.textContent = '';
-      for (let i = k, n = 0; i >= 0 && n < 6; i--, n++) { const li = document.createElement('li'), ic = document.createElement('i'), sp = document.createElement('span'), sm = document.createElement('small'); ic.className = 'x-ic t-' + (NK[N[i].kind] || 'ditto'); sp.textContent = N[i].text; sm.textContent = 'D+' + Math.floor(N[i].d); sp.appendChild(sm); li.appendChild(ic); li.appendChild(sp); if (n === 0 && grow) li.className = 'new'; ol.appendChild(li); }
-      if (k < 0) { const li = document.createElement('li'); li.className = 'e'; li.textContent = 'It’s the first day with the app.'; ol.appendChild(li); }
-    }
-    const STG = { calm: ['Quiet', '#8E919E'], clear: ['Clear', '#2BC4A8'], near: ['Almost open', '#5A5BF2'], open: ['Open', '#AA4AF4'] };
-    let S = null, r = null, pk = 'uni', T = 0, t0 = 0, last = 0, spd = 1, playing = false, inView = false, started = false;
-    let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R0 = 0, rotY = .5, rotX = -.28, vy = 0, drag = null, idleAt = 0, hits = [], hover = null, lastD = -1;
-    const SPR = {};
-    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    const mix = (a, b, t) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; };
-    const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
-    const mul = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const font = '"LINE Seed Ro", ' + getComputedStyle(document.body).fontFamily;
-    function load(cb){ if (window.DittoSim) return cb(); const s = document.createElement('script'); s.src = '/assets/en/ro-sim.js?v=portraits-bc101a4f'; s.onload = cb; document.head.appendChild(s); }
-    function start(k){
-      pk = k; r = S.simulate(pk, { activity: 'active', gate: 'v2', protect: true });
-      r.ids.forEach((id, i) => { const n = r.ids.length, y = 1 - (i + .5) / n * 2, rr = Math.sqrt(1 - y * y), a = i * 2.39996 + .4; r.people[id].dir = [Math.cos(a) * rr, y * .88, Math.sin(a) * rr]; r.people[id].rad = 0; S.avatarImage(r.people[id]); });
-      S.avatarImage(r.me);
-      r.EV.forEach((e, i) => { const R = mul(i + 1); e.j = [R() * 2 - 1, R() * 2 - 1, R() * 2 - 1]; e.rr = .66 + R() * .32; e.v = false; e.born = -1e9; });
-      box.querySelectorAll('#roSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === pk));
-      document.getElementById('roGo').href = BASE + SLUG[pk] + '/';
-      cv.setAttribute('aria-label', `A relationship map centered on ${r.me.n}, ${r.P.label.toLowerCase()}. Over six months from install day, friends appear on the inside and friends of friends on the outside, linked by orbs of interaction. Tap a person to see the story of that friendship.`);
-      T = reduce ? DAYS : 0; setPlay(!reduce); t0 = performance.now(); lastD = -1; fTop = -2;
-    }
-    function size(){ const b = cv.getBoundingClientRect(); W = b.width; H = b.height; DPR = Math.min(b.width < 600 ? 1.5 : 2, devicePixelRatio || 1); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); CX = W / 2; CY = H / 2 + 6; R0 = Math.min(W, H - 90) * .46; }
-    function hud(){
-      const d = Math.min(DAYS, Math.floor(T)); if (d === lastD) return; lastD = d;
-      const s = r.snap[d], ph = r.P.phases.find(p => d >= p[0] && d <= p[1]), dt = r.dateOf(d);
-      document.getElementById('roDay').textContent = `D+${d}`;
-      document.getElementById('roPh').textContent = `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]} ${dt.getDate()}, ${ph ? ph[2] : ''}`;
-      document.getElementById('roF').innerHTML = `${s.nFriends}<small></small>`;
-      document.getElementById('roD').innerHTML = `${s.nFof}<small></small>`;
-      document.getElementById('roBar').style.width = (d / DAYS * 100).toFixed(1) + '%';
-      feed(d);
-    }
-    function frame(now){
-      const s = r.snap[Math.min(DAYS, Math.floor(T))], cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
-      const proj = p => { let x = p[0] * cy - p[2] * sy, z = p[0] * sy + p[2] * cy; const y = p[1] * cx - z * sx; z = p[1] * sx + z * cx; const f = 3.2 / (3.2 - z); return [CX + x * R0 * f, CY + y * R0 * f, z, f]; };
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-      const pos = { me: [0, 0, 0] }, alive = { me: true };
-      r.ids.forEach(id => { const p = r.people[id], q = s.p[id], tg = !q.vis && !q.fr ? 0 : q.fr ? (q.cl ? .4 : .66) : .94; p.rad += (tg - p.rad) * (reduce ? 1 : .08); if (tg === 0 && p.rad < .02) p.rad = 0; alive[id] = p.rad > .02 || tg > 0; const rr = p.rad || tg; pos[id] = [p.dir[0] * rr, p.dir[1] * rr, p.dir[2] * rr]; });
-      const pq = {}; Object.keys(pos).forEach(k => { pq[k] = proj(pos[k]); });
-      ctx.lineWidth = 1; ctx.setLineDash([2, 6]); ctx.textAlign = 'center'; ctx.font = `500 11px ${font}`;
-      [[.4, 'Close friends 15'], [.66, 'Friend'], [.94, 'Friend of a friend']].forEach(([rr, l]) => { ctx.strokeStyle = 'rgba(174,174,174,.2)'; ctx.beginPath(); ctx.arc(CX, CY, R0 * rr, 0, 7); ctx.stroke(); ctx.fillStyle = '#6C6C6C'; ctx.fillText(l, CX, CY - R0 * rr - 6); });
-      ctx.setLineDash([]);
-      const F = hover && hover.id && hover.id !== 'me' ? hover.id : null, items = [];
-      r.EV.forEach(e => {
-        const vis = e.t !== 'visit' && e.d <= T && (T - e.d < 21 || e.t === 'ditto') && alive[e.a] && alive[e.b];
-        if (vis && !e.v) e.born = playing && !reduce ? now : -1e9; e.v = vis; if (!vis) return;
-        const a = pos[e.a], b = pos[e.b], m = norm([(a[0] + b[0]) / 2 + 1e-4, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]), d = norm([m[0] + e.j[0] * .7, m[1] + e.j[1] * .7, m[2] + e.j[2] * .7]);
-        const q = proj([d[0] * e.rr, d[1] * e.rr, d[2] * e.rr]), age = T - e.d, dep = (q[2] + 1.1) / 2.2;
-        let a0 = age < 7 ? 1 : age < 14 ? .7 : age < 21 ? .45 : .3; if (F && e.a !== F && e.b !== F) a0 *= .08; else if (F) a0 = Math.min(1, a0 * 1.6);
-        const flash = Math.max(0, 1 - (now - e.born) / 1100), la = e.t === 'ditto' ? (.1 + .3 * dep) * a0 : (.04 + .12 * dep) * a0;
-        ctx.strokeStyle = e.t === 'ditto' || flash > 0 ? S.TYPES[e.t].c : '#E6E6E6'; ctx.lineWidth = e.t === 'ditto' ? .8 : .5;
-        [e.a, e.b].forEach(k => { const o = pq[k]; ctx.globalAlpha = Math.min(1, la + .7 * flash); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); });
-        ctx.globalAlpha = 1; items.push({ z: q[2], e, q, a0 });
-      });
-      r.ids.concat('me').forEach(id => { if (alive[id] && !(id !== 'me' && r.people[id].hidden)) items.push({ z: pq[id][2] + (id === 'me' ? 9 : .05), id }); });
-      items.sort((a, b) => a.z - b.z); hits = [];
-      const ease = k => k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);
-      items.forEach(it => {
-        if (it.e) {
-          const e = it.e, q = it.q, pop = ease(Math.min(1, (now - e.born) / 600)); if (pop <= 0) return;
-          const rad = (e.t === 'ditto' && T - e.d >= 21 ? 8 : BSZ[e.t]) * q[3] * pop;
-          const gl = GLOW[e.t]; if (gl && T - e.d < 21 && GSP[e.t]) { const gr = rad * gl; ctx.globalAlpha = Math.min(1, (.5 + .12 * gl) * it.a0); ctx.drawImage(GSP[e.t], q[0] - gr, q[1] - gr, gr * 2, gr * 2); ctx.globalAlpha = 1; }            /* 중요한 교류일수록 둘레의 빛이 크다 */
-          ctx.globalAlpha = Math.max(.08, .35 + .65 * it.a0); ctx.drawImage(SPR[e.t], q[0] - rad, q[1] - rad, rad * 2, rad * 2); ctx.globalAlpha = 1; return;
-        }
-        const id = it.id, p = id === 'me' ? r.me : r.people[id], q = pq[id], qs = id === 'me' ? null : s.p[id];
-        const z = (id === 'me' ? 42 : qs.fr ? (qs.cl ? 28 : 24) : 19) * q[3] * (id === F ? 1.25 : 1), x0 = q[0] - z / 2, y0 = q[1] - z / 2;
-        ctx.globalAlpha = F && id !== F && id !== 'me' ? .2 : qs && !qs.fr ? .85 : 1;
-        if (qs && !qs.fr && (qs.st === 'near' || qs.st === 'open')) { const g = ctx.createRadialGradient(q[0], q[1], z * .5, q[0], q[1], z * 1.9); g.addColorStop(0, qs.st === 'open' ? 'rgba(170,74,244,.35)' : 'rgba(90,91,242,.25)'); g.addColorStop(1, 'rgba(170,74,244,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], z * 1.9, 0, 7); ctx.fill(); }
-        const rr = (x, y, w, h, k) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, k); else ctx.rect(x, y, w, h); };
-        if (id === F) { ctx.strokeStyle = '#FAFAFA'; ctx.lineWidth = 1.5; rr(x0 - 4, y0 - 4, z + 8, z + 8, (z + 8) * .25); ctx.stroke(); }
-        ctx.save(); rr(x0, y0, z, z, z * .25); ctx.clip(); const im = S.avatarImage(p); if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x0, y0, z, z); else { ctx.fillStyle = '#333333'; ctx.fillRect(x0, y0, z, z); } ctx.restore();
-        ctx.textAlign = 'center'; ctx.font = `${id === 'me' ? 700 : 500} ${id === 'me' ? 14 : 12}px ${font}`; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(24,24,24,.9)'; ctx.fillStyle = '#FAFAFA';
-        const ly = q[1] + z / 2 + 13; ctx.strokeText(p.n, q[0], ly); ctx.fillText(p.n, q[0], ly);
-        if (qs && !qs.fr && qs.st && W >= 560) { ctx.font = `500 11px ${font}`; ctx.fillStyle = STG[qs.st][1]; ctx.strokeText(STG[qs.st][0], q[0], ly + 12); ctx.fillText(STG[qs.st][0], q[0], ly + 12); }
-        ctx.globalAlpha = 1; hits.push({ x: q[0], y: q[1], r: z / 2 + 8, id });
-      });
-    }
-    function hitAt(x, y){ let best = null, bd = 1e9; hits.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { best = h; bd = d; } }); return best; }
-    const href = id => BASE + SLUG[pk] + '/' + (id && id !== 'me' ? id + '/' : '');
-    cv.addEventListener('pointermove', e => {
-      if (!r || (drag && drag.moved)) return; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, h = hitAt(x, y);
-      hover = h; cv.style.cursor = h ? 'pointer' : ''; if (!h) { tip.classList.remove('on'); return; }
-      const q = h.id === 'me' ? null : r.snap[Math.floor(T)].p[h.id], p = h.id === 'me' ? r.me : r.people[h.id];
-      tip.innerHTML = h.id === 'me' ? `<b>${p.n}</b>, ${r.P.label}<small>Tap to see ${p.n}’s six months</small>` : `<b>${p.n}</b>, ${q.fr ? (p.path === 'freq' ? 'Friend connected through Ditto!' : 'Friend') : 'Friend of a friend'}<small>Tap to see how they became friends</small>`;
-      tip.style.left = Math.min(W - 240, x + 14) + 'px'; tip.style.top = Math.min(H - 70, y + 14) + 'px'; tip.classList.add('on');
-    });
-    cv.addEventListener('pointerleave', () => { hover = null; tip.classList.remove('on'); });
-    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX, moved: false, id: e.pointerId }; });
-    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; cv.classList.add('drag'); tip.classList.remove('on'); try { cv.setPointerCapture(drag.id); } catch (er) {} } if (drag.moved) { const n = drag.ry + dx * .006; vy = (n - rotY) * .5; rotY = n; rotX = Math.max(-1.1, Math.min(1.1, drag.rx + dy * .004)); } });
-    addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved; drag = null; cv.classList.remove('drag'); idleAt = performance.now(); if (moved || e.target !== cv || !r) return; const b = cv.getBoundingClientRect(), h = hitAt(e.clientX - b.left, e.clientY - b.top); if (h) location.href = href(h.id); });
-    addEventListener('pointercancel', () => { drag = null; cv.classList.remove('drag'); });
-    const pl = document.getElementById('roPl'), sp = document.getElementById('roSpd');
-    function setPlay(on){ playing = on; pl.textContent = on ? '❚❚' : '▶'; pl.setAttribute('aria-label', on ? 'Pause' : T >= DAYS ? 'Play from the start' : 'Play'); }
-    pl.addEventListener('click', () => { if (!r) return; if (playing) return setPlay(false); if (T >= DAYS) { T = 0; r.EV.forEach(e => { e.v = false; }); } t0 = performance.now(); setPlay(true); });
-    sp.addEventListener('click', () => { spd = SPDS[(SPDS.indexOf(spd) + 1) % SPDS.length]; sp.textContent = (spd === .5 ? '0.5' : spd) + '×'; sp.setAttribute('aria-label', `Playback speed ${spd}×, tap to change`); });
-    box.querySelectorAll('#roSeg button').forEach(b => b.addEventListener('click', () => { if (S && b.dataset.v !== pk) start(b.dataset.v); }));
-    function tick(now){
-      if (inView && r) {
-        const dt = Math.min(60, now - (last || now)); last = now;
-        if (playing) { T = Math.min(DAYS, T + dt / PLAY * DAYS * spd); if (T >= DAYS) setPlay(false); }
-        if (!drag) { vy *= .93; rotY += vy; if (!reduce && now - idleAt > 2000) rotY += .0009; }
-        frame(now); hud();
-      }
-      requestAnimationFrame(tick);
-    }
-    function boot(){
-      S = window.DittoSim;
-      // 구슬 = 젤리 (가이드라인 3.5.3): 몸통 원형 그라데이션, 아래쪽 안쪽 빛, 왼쪽 위 흐린 윗빛, 작은 반사점. 검은 그림자 없음
-      const rgba = (h, a) => `rgba(${hex(h).join(',')},${a})`;
-      BALL.forEach(t => { const f = S.TYPES[t].g, c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
-        g.beginPath(); g.arc(48, 48, 47, 0, 7); g.clip();
-        const b = g.createRadialGradient(48, 56, 0, 48, 50, 50); b.addColorStop(0, f[1]); b.addColorStop(.62, f[3]); b.addColorStop(1, mix(f[2], f[3], .35)); g.fillStyle = b; g.fillRect(0, 0, 96, 96);
-        const k = g.createRadialGradient(50, 84, 0, 50, 84, 34); k.addColorStop(0, rgba(f[0], .75)); k.addColorStop(1, rgba(f[0], 0)); g.fillStyle = k; g.fillRect(0, 0, 96, 96);
-        g.filter = 'blur(5px)'; g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(38, 28, 22, 13, -.45, 0, 7); g.fill(); g.filter = 'none';
-        g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(33, 24, 7, 4.2, -.6, 0, 7); g.fill();
-        SPR[t] = c; icon(t, c);
-        if (GLOW[t]) { const o = document.createElement('canvas'); o.width = o.height = 96; const x = o.getContext('2d'), rg = x.createRadialGradient(48, 48, 6, 48, 48, 48); rg.addColorStop(0, rgba(f[1], .2)); rg.addColorStop(1, rgba(f[1], 0)); x.fillStyle = rg; x.fillRect(0, 0, 96, 96); GSP[t] = o; } });
-      size(); start('uni'); requestAnimationFrame(tick);
-    }
-    addEventListener('resize', () => { if (r) size(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && !started) { started = true; load(boot); } else if (inView && r && !reduce && T >= DAYS && performance.now() - t0 > 60000) { T = 0; t0 = performance.now(); setPlay(true); r.EV.forEach(e => { e.v = false; }); } }, { rootMargin: '200px 0px', threshold: 0 }).observe(box);
-    else { inView = true; started = true; load(boot); }
-  })();
+
 
   /* ---- 06 friends: start the little loops when a step scrolls in ---- */
   (function(){
@@ -4935,4 +4747,5 @@ html{background:var(--edge-b,var(--bg))}
 <script src="/assets/en/v5.js" defer></script><script src="/assets/en/v6.js" defer></script>
 <script src="/assets/en/v7.js" defer></script>
 <script src="/assets/en/v8/platter-grid.js?v=875a0eed80" defer></script><script src="/assets/en/v8/platter-render.js?v=490d2bf22b" defer></script><script src="/assets/en/v8/platters.js?v=82b6e86cc3" defer></script><script src="/assets/en/v8/platter.js?v=d02fd8f4b7" defer></script><script src="/assets/en/v8/media.js?v=bd88d64c55" defer></script><script src="/assets/en/cast/landing-scenes.js?v=abfb4b1874" defer></script><script src="/assets/en/v8/intro-platters.js?v=0a7077ca0d" defer></script><script src="/assets/en/v8/home.js?v=ee9855459b" defer></script><script src="/assets/en/v8/fx.js?v=ce91d915ba" defer></script>
-<script defer src="/assets/en/cast/sticker-packs.js?v=47ae87b84f"></script><script defer src="/assets/en/v8/x.js?v=31e75f000b"></script></body></html>
+<script defer src="/assets/en/cast/sticker-packs.js?v=47ae87b84f"></script><script defer src="/assets/en/v8/x.js?v=31e75f000b"></script><script src="/relationship-ontology/assets/map-embed.js?v=1" defer></script>
+</body></html>
