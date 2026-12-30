@@ -239,7 +239,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
 .rm-cap p{font:700 20px/27px var(--kr);color:var(--ink);margin-top:10px;text-wrap:balance}
 .rm-cap p small{display:block;font:400 13px/18px var(--kr);color:var(--mute);margin-top:6px}
 .rm-cap.dit p b{color:var(--brand-text)}
-.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(36,36,36,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(42,35,49,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .rm-m.l{left:12px;width:min(272px,calc(50% - 18px))}
 .rm-m.r{right:12px;width:min(232px,calc(50% - 18px))}
 .rm-m h4{font:500 11px/15px var(--kr);color:var(--mute);display:flex;justify-content:space-between;gap:8px}
@@ -551,7 +551,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
   function headline(p){
     if (p.path === 'freq') return ['dit', 'Ditto!로 시작된 사이'];
     if (p.kind === 'fof') return ['', p.open !== null ? '주파수가 열렸어요' : '아직 친구의 친구'];
-    if (p.path === 'invite') return ['', '원래 알던 사이 · 초대장'];
+    if (p.path === 'invite') return ['', '원래 알던 사이'];
     return ['', '디토에서 아직 이어지지 않았어요'];
   }
   // The card is a small stage: it replays the pair from day 0 to the current day, pausing on each chapter.
@@ -566,16 +566,17 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const all = pairEv(id).filter(e => e.d <= d + .999), E = all.filter(e => e.t !== 'visit' && e.t !== 'invite'), by = {}; E.forEach(e => { by[e.t] = (by[e.t] || 0) + 1; });
     const visits = all.filter(e => e.t === 'visit').length;
     const l0 = p.kind === 'fof' ? 0 : q0.lo, lo = p.kind === 'fof' ? 0 : q.lo;
+    const same = p.kind === 'known' && q.Hw.toFixed(0) === q.Ho.toFixed(0);
     const items = story(id, d, o.ev);
-    items.push({ d: d + .999, cls: 'now', html: q.fr ? `지금은 <b>${q.cl ? '가까운 친구 15자리' : '디토 친구'}</b> · 돈독함은 ${LV[q.lw]}<small>함께 보낸 시간 ${q.Hw.toFixed(0)}시간 · 디토 없이 ${p.kind === 'fof' ? '만나지 못한 사이' : q.Ho.toFixed(0) + '시간'}</small>` : p.kind === 'fof' ? `지금은 주파수 <b>${q.st ? STG[q.st][0] : '잔잔'}</b><small>${q.st === 'open' ? '친구 신청을 보낼 수 있어요' : '교류가 쌓이면 친구 신청이 열려요'}</small>` : `지금은 <b>${LV[q.lw]}</b><small>아직 디토 친구는 아니에요</small>` });
+    items.push({ d: d + .999, cls: 'now', html: q.fr ? `지금은 <b>${LV[q.lw]}</b><small>함께 보낸 시간 ${q.Hw.toFixed(0)}시간${p.kind === 'fof' ? ', 디토가 없었다면 만나지 못한 사이' : same ? '' : `, 디토 없이는 ${q.Ho.toFixed(0)}시간`}</small>` : p.kind === 'fof' ? `지금은 주파수 <b>${q.st ? STG[q.st][0] : '잔잔'}</b><small>${q.st === 'open' ? '친구 신청을 보낼 수 있어요' : '교류가 쌓이면 친구 신청이 열려요'}</small>` : `지금은 <b>${LV[q.lw]}</b><small>아직 디토 친구는 아니에요</small>` });
     const idx = order.indexOf(id);
-    const wo = p.kind === 'fof' ? `디토가 없었다면 <b>${J(p.n, '과', '와')} ${r.me.n}</b>은 서로 모르는 사이로 남아요. ${p.via.map(v => r.people[v].n).join('·')}에게 이름만 들었을 수도 있어요.` : `디토 없이 같은 ${d}일을 보냈다면 지금 <b>${LV[lo]}</b>예요. 함께한 시간은 ${q.Ho.toFixed(0)}시간, 디토와 함께면 ${q.Hw.toFixed(0)}시간이에요.`;
+    const wo = p.kind === 'fof' ? `디토가 없었다면 <b>${J(p.n, '과', '와')} ${r.me.n}</b>은 서로 모르는 사이로 남아요. ${p.via.map(v => r.people[v].n).join('·')}에게 이름만 들었을 수도 있어요.` : same ? `아직 디토를 쓴 지 ${d}일째라 디토가 없을 때와 차이가 없어요. 함께한 시간은 ${q.Hw.toFixed(0)}시간이에요.` : `디토 없이 같은 ${d}일을 보냈다면 지금 <b>${LV[lo]}</b>예요. 함께한 시간은 ${q.Ho.toFixed(0)}시간, 디토와 함께면 ${q.Hw.toFixed(0)}시간이에요.`;
     const seen = BALL.filter(t => all.some(e => e.t === t));
     $('modal').innerHTML = `<div class="scrim" id="scrim"><article class="rm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rcT">
       <section class="rm-st" aria-label="${J(r.me.n, '과', '와')} ${p.n}의 관계 재생">
         <div class="rm-cw">
           <canvas id="rmCv" role="img" aria-label="왼쪽은 ${r.me.n}, 오른쪽은 ${p.n}. 둘 사이 구슬이 교류 한 번이고 보라 구슬이 디토예요. 장면 설명은 오른쪽 목록에 있어요."></canvas>
-          <div class="rm-lg" id="rmLg" aria-hidden="true">${seen.map(t => `<span data-t="${t}"><i style="background:${S.TYPES[t].c}"></i><b>0</b>${S.TYPES[t].kr}</span>`).join('')}${visits ? `<span class="dust" data-t="visit"><i></i><b>0</b>방문</span>` : ''}<em>흐린 구슬은 3주 지난 교류</em></div>
+          <div class="rm-lg" id="rmLg" aria-hidden="true">${seen.map(t => `<span data-t="${t}"><i style="background:${S.TYPES[t].c}"></i><b>0</b>${S.TYPES[t].kr}</span>`).join('')}${visits ? `<span class="dust" data-t="visit"><i></i><b>0</b>방문</span>` : ''}${d >= 21 ? '<em>흐린 구슬은 3주 지난 교류</em>' : ''}</div>
           <div class="rm-cap" id="rmCapW"><div id="rmCap"></div></div>
           <div class="rm-m l" id="rmM1"></div>
           <div class="rm-m r" id="rmM2"></div>
@@ -596,9 +597,9 @@ mark{padding:0;background:none;color:var(--brand-text)}
             <div><h2 id="rcT">${p.n}</h2><p>${ctxKr(p)}${p.age ? ` · ${p.age}세` : ''}</p></div>
           </div>
           <div class="rc-b">
-            <section><h3>지금 사이 · D+${d}</h3><div class="lvrow">${lvChip(l0)}<span class="ar">→</span>${d > 90 ? lvChip(q90.lw) + '<span class="ar">→</span>' : ''}${lvChip(q.lw)}<small>디토 전${d > 90 ? ' · 3개월' : ''} · 지금${q.st && !q.fr ? ` · 주파수 <span style="color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : ''}${q.fr ? ` · ${q.cl ? '가까운 친구 15자리' : '친구'}` : ''}</small></div></section>
+            <section><h3>지금 사이</h3><div class="lvrow">${[l0, ...(d > 90 ? [q90.lw] : []), q.lw].filter((l, i, a) => !i || l !== a[i - 1]).map(lvChip).join('<span class="ar">→</span>')}<small>${l0 === q.lw ? '디토를 쓰기 전과 같은 사이예요' : `디토를 쓰기 전부터 D+${d}까지`}${q.st && !q.fr ? `, 주파수 <span style="color:${STG[q.st][1]}">${STG[q.st][0]}</span>` : ''}</small></div></section>
             <section><h3>언제 어떻게 친해졌나<small>누르면 그 장면으로 가요</small></h3><ol class="ch" id="rmCh">${items.map((it, i) => `<li class="${it.cls}"><button type="button" data-i="${i}"><em>D+${Math.floor(it.d)}</em><span>${it.html}<small>${md(it.d)}</small></span></button></li>`).join('')}</ol></section>
-            <section><h3>나눈 교류 · ${E.length}번 · 방문 ${visits}번</h3>${E.length ? `<div class="mix">${BALL.filter(t => by[t]).map(t => `<i style="flex:${by[t]};background:${S.TYPES[t].c}"></i>`).join('')}</div><div class="mixl">${BALL.filter(t => by[t]).map(t => `<span><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr} ${by[t]}</span>`).join('')}</div>` : '<p class="sub">아직 나눈 교류가 없어요</p>'}</section>
+            <section><h3>나눈 교류 ${E.length}번${visits ? `, 방문 ${visits}번` : ''}</h3>${E.length ? `<div class="mix">${BALL.filter(t => by[t]).map(t => `<i style="flex:${by[t]};background:${S.TYPES[t].c}"></i>`).join('')}</div><div class="mixl">${BALL.filter(t => by[t]).map(t => `<span><i style="background:${S.TYPES[t].c}"></i>${S.TYPES[t].kr} ${by[t]}</span>`).join('')}</div>` : '<p class="sub">아직 나눈 교류가 없어요</p>'}</section>
             <p class="wo">${wo}</p>
           </div>
         </div>
@@ -670,17 +671,17 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (force || ch !== rm.ch || wo !== rm.wo0) {
       const it = rm.items[ch], col = it ? ({ dit: '#AA4AF4', op: '#C79BFF', st: '#2BC4A8', nr: '#5A5BF2', fr: '#07E7B4', mt: '#F2C94C', lvu: '#F08BC0', now: '#FAFAFA' })[it.cls.split(' ')[0]] : null;
       $('rmCapW').classList.toggle('dit', !!it && /dit/.test(it.cls) && !wo);
-      $('rmCap').innerHTML = `<div class="in">${wo ? `<span class="dd">디토 없이 · D+${d}</span><p>${p.kind === 'fof' ? `${p.n}의 플래터를 볼 일이 없어요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구라는 것만 겨우 아는 사이예요</small>` : `오프라인에서 마주친 시간만 쌓여요<small>디토로 나눈 교류 ${rm.balls.filter(b => b.shown && b.e.t !== 'invite').length}번이 없는 6개월이에요</small>`}</p>` : it ? `<span class="dd" style="--dc:${col || '#AEAEAE'}"><i></i>D+${Math.floor(it.d)} · ${mdw(it.d)}</span><p>${it.html}</p>` : `<span class="dd">D+${d}</span><p>아직 서로 보이지 않아요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구로 곧 지도에 나타나요</small></p>`}</div>`;
+      $('rmCap').innerHTML = `<div class="in">${wo ? `<span class="dd">디토 없이 · D+${d}</span><p>${p.kind === 'fof' ? `${p.n}의 플래터를 볼 일이 없어요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구라는 것만 겨우 아는 사이예요</small>` : `오프라인에서 마주친 시간만 쌓여요<small>디토로 나눈 교류 ${rm.balls.filter(b => b.shown && b.e.t !== 'invite').length}번이 없는 6개월이에요</small>`}</p>` : it ? `<span class="dd" style="--dc:${col || '#AEAEAE'}"><i></i>D+${Math.floor(it.d)}, ${mdw(it.d)}</span><p>${it.html}</p>` : `<span class="dd">D+${d}</span><p>아직 서로 보이지 않아요<small>${p.via.map(v => r.people[v].n).join('·')}의 친구로 곧 지도에 나타나요</small></p>`}</div>`;
       rm.ch = ch; rm.wo0 = wo;
       $('rmCh').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === ch); li.classList.toggle('fut', rm.items[i].d > rm.t + 1e-6); });
       if (rm.playing && ch >= 0 && matchMedia('(min-width: 821px)').matches) { const li = $('rmCh').children[ch]; if (li) li.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     }
-    const key = d + '|' + rm.world + '|' + Math.floor(rm.t * 4);
+    const key = d + '|' + rm.world + '|' + Math.floor(rm.t * 4) + '|' + (rm.t >= rm.D);
     if (!force && key === rm.key) return; rm.key = key;
     $('rmRange').value = rm.t.toFixed(1);
     $('rmLg').querySelectorAll('span[data-t]').forEach(sp => { const n = (sp.dataset.t === 'visit' ? rm.dust.filter(x => x.e.d <= rm.t) : rm.balls.filter(b => b.e.t === sp.dataset.t && b.e.d <= rm.t)).length; sp.querySelector('b').textContent = wo ? 0 : n; sp.classList.toggle('z', wo || !n); });
     const cur = wo ? q.Ho : q.Hw, oth = wo ? q.Hw : q.Ho, mx = Math.max(240, q.Hw * 1.08), pc = v => Math.min(100, v / mx * 100).toFixed(1) + '%';
-    $('rmM1').innerHTML = `<h4><span>함께 보낸 시간</span><span>${wo ? '디토 없이' : '디토와 함께'}</span></h4><div class="big">${cur.toFixed(0)}<small>시간</small><small>${wo ? '디토와 함께' : '디토 없이'} ${oth.toFixed(0)}</small></div><div class="hb"><i style="width:${pc(cur)}"></i>${[[50, '가벼운'], [90, '친구'], [200, '가까운']].map(([v, l]) => `<s style="left:${pc(v)}" data-l="${l}"></s>`).join('')}<u style="left:${pc(oth)}"></u></div><div class="row">${lvChip(wo ? (p.kind === 'fof' ? 0 : q.lo) : q.lw)}${!wo && p.kind === 'known' && q.lw > q.lo ? `<span>디토 없이 ${LV[q.lo]}</span>` : ''}</div>`;
+    $('rmM1').innerHTML = `<h4><span>함께 보낸 시간</span><span>${wo ? '디토 없이' : '디토와 함께'}</span></h4><div class="big">${cur.toFixed(0)}<small>시간</small>${cur.toFixed(0) === oth.toFixed(0) ? '' : `<small>${wo ? '디토와 함께' : '디토 없이'} ${oth.toFixed(0)}</small>`}</div><div class="hb"><i style="width:${pc(cur)}"></i>${[[50, '가벼운'], [90, '친구'], [200, '가까운']].map(([v, l]) => `<s style="left:${pc(v)}" data-l="${l}"></s>`).join('')}<u style="left:${pc(oth)}"></u></div><div class="row">${lvChip(wo ? (p.kind === 'fof' ? 0 : q.lo) : q.lw)}${!wo && p.kind === 'known' && q.lw > q.lo ? `<span>디토 없이 ${LV[q.lo]}</span>` : ''}</div>`;
     if (p.kind === 'fof') {
       const fr = q.fr && !wo, stg = wo ? null : fr ? null : q.st;
       $('rmM2').innerHTML = `<h4><span>주파수</span><span style="color:${fr ? '#07E7B4' : stg ? STG[stg][1] : '#AEAEAE'}">${wo ? '없음' : fr ? '친구' : stg ? STG[stg][0] : '아직'}</span></h4><canvas id="rmMx"></canvas><p class="mxs">${wo ? '디토 없이는 주파수가 생기지 않아요' : fr ? `D+${Math.floor(p.fd)}에 친구가 됐어요` : q.sc !== null && q.sc !== undefined ? `점수 ${q.sc.toFixed(1)} · 열림 기준 10` : '아직 교류 전이에요'}</p>`;
@@ -688,11 +689,10 @@ mark{padding:0;background:none;color:var(--brand-text)}
     } else {
       rm.mx = null;
       const fr = q.fr && !wo;
-      $('rmM2').innerHTML = `<h4><span>디토 친구</span><span style="color:${fr ? '#0FB98F' : '#AEAEAE'}">${fr ? (q.cl ? '가까운 15' : '친구') : '아직'}</span></h4><div class="big" style="font-size:22px;line-height:28px">${fr ? `D+${Math.floor(p.fd)}` : '—'}<small>${fr ? '부터' : ''}</small></div><div class="row">${lvChip(q0lv(rm.id))}<span class="ar">→</span>${lvChip(wo ? q.lo : q.lw)}</div>`;
+      $('rmM2').innerHTML = `<h4><span>디토 친구</span><span style="color:${fr ? '#0FB98F' : '#AEAEAE'}">${fr ? '연결됨' : '아직'}</span></h4><div class="big" style="font-size:22px;line-height:28px">${fr ? `D+${Math.floor(p.fd)}` : '—'}<small>${fr ? '부터' : ''}</small></div>`;
     }
     rmTl();
   }
-  const q0lv = id => r.snap[0].p[id].lo;
   function rmFrame(now){
     if (!rm || !$('rmCv')) return;
     const dt = Math.min(60, now - (rm.last || now)); rm.last = now;
@@ -713,12 +713,10 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (b.width !== rm.w || b.height !== rm.h) { rm.w = b.width; rm.h = b.height; rm.dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(rm.w * rm.dpr); c.height = Math.round(rm.h * rm.dpr); }
     const g = c.getContext('2d'), W = rm.w, H = rm.h, K = kr(), p = rm.p, t = rm.t, d = Math.min(rm.d, Math.floor(t)), q = r.snap[d].p[rm.id], wk = rm.wk, mob = W < 560;
     g.setTransform(rm.dpr, 0, 0, rm.dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const top = mob ? 128 : 120, bot = mob ? 100 : 132, cy = top + (H - top - bot) * .56, ax = Math.max(52, W * (mob ? .15 : .19)), bx = W - ax, cx = W / 2;
-    const rx = (bx - ax) * .3, ry = Math.max(40, (H - top - bot) * .38), ca = Math.cos(rm.rot), sa = Math.sin(rm.rot);
+    const top = mob ? 128 : 120, bot = mob ? 100 : 132, cy = top + (H - top - bot) * .56, ax = Math.max(52, W * (mob ? .17 : .25)), bx = W - ax, cx = W / 2;
+    const rx = (bx - ax) * .34, ry = Math.max(40, (H - top - bot) * .38), ca = Math.cos(rm.rot), sa = Math.sin(rm.rot);
     const P = v => { const x = v[0] * ca - v[2] * sa, z = v[0] * sa + v[2] * ca; return [cx + x * rx, cy + v[1] * ry, z, 1 + z * .2]; };
     const meP = [ax, cy], thP = [bx, cy];
-    // the cloud's outline, like a faint globe
-    g.strokeStyle = 'rgba(174,174,174,.18)'; g.lineWidth = 1; g.setLineDash([2, 6]); g.beginPath(); g.ellipse(cx, cy, rx * 1.12, ry * 1.12, 0, 0, 7); g.stroke(); g.setLineDash([]);
     // mutual friends above: the bridge a friend of a friend came through
     const vias = p.kind === 'fof' ? p.via : [];
     const vy = Math.max(mob ? top + 8 : top - 28, cy - ry * 1.12 - 44), viaP = vias.map((v, i) => [cx + (i - (vias.length - 1) / 2) * 76, vy]);
@@ -767,7 +765,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
     };
     viaP.forEach((vp, i) => hub(vp, r.people[vias[i]], mob ? 24 : 30, .9, null, mob ? '' : '함께 아는 친구'));
     const glow = (pt, z, rgb, al) => { const gr = g.createRadialGradient(pt[0], pt[1], z * .4, pt[0], pt[1], z * 1.9); gr.addColorStop(0, `rgba(${rgb},${al})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.beginPath(); g.arc(pt[0], pt[1], z * 1.9, 0, 7); g.fill(); };
-    const zMe = mob ? 52 : 68; glow(meP, zMe, '170,74,244', .35);
+    const zMe = mob ? 52 : 68; 
     hub(meP, r.me, zMe, 1, null, '나');
     const H0 = wk > .5 ? q.Ho : q.Hw, bump = 1 + .14 * Math.max(0, 1 - (now - rm.bump) / 450) * vis;
     const zTh = (mob ? 38 : 46) + (mob ? 16 : 24) * Math.sqrt(Math.min(220, H0) / 220), fofGone = p.kind === 'fof' && wk > .5;
@@ -793,9 +791,9 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const vals = r.snap.slice(0, rm.d + 1).map(s => [s.p[rm.id].Hw, s.p[rm.id].Ho]), mx = Math.max(60, ...vals.map(v => v[0])) * 1.1, Y = v => Tp + h - v / mx * h;
     r.P.phases.forEach(ph => { if (ph[0] > D || (ph[3] !== 'vac' && ph[3] !== 'exam')) return; g.fillStyle = ph[3] === 'vac' ? 'rgba(72,181,244,.10)' : 'rgba(255,255,255,.04)'; g.fillRect(X(ph[0]), Tp, X(Math.min(D, ph[1] + 1)) - X(ph[0]), h); });
     g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; [50, 90, 200].forEach(v => { if (v > mx) return; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(L + w, Y(v)); g.stroke(); });
-    const path = k => { g.beginPath(); vals.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); };
-    path(0); g.lineTo(X(rm.d), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.12)'; g.fill();
-    g.save(); g.beginPath(); g.rect(0, 0, X(rm.t), bh); g.clip(); path(0); g.lineTo(X(rm.d), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.32)'; g.fill(); path(0); g.strokeStyle = '#AA4AF4'; g.lineWidth = 1.5; g.stroke(); g.restore();
+    const path = k => { g.beginPath(); vals.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); g.lineTo(X(D), Y(vals[vals.length - 1][k])); };
+    path(0); g.lineTo(X(D), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.12)'; g.fill();
+    g.save(); g.beginPath(); g.rect(0, 0, X(rm.t), bh); g.clip(); path(0); g.lineTo(X(D), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = 'rgba(170,74,244,.32)'; g.fill(); path(0); g.strokeStyle = '#AA4AF4'; g.lineWidth = 1.5; g.stroke(); g.restore();
     if (rm.p.kind === 'known') { path(1); g.strokeStyle = 'rgba(230,230,230,.8)'; g.setLineDash([3, 3]); g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
     rm.balls.forEach(bl => { const e = bl.e; g.globalAlpha = e.d <= rm.t ? 1 : .28; g.fillStyle = S.TYPES[e.t].c; g.beginPath(); g.arc(X(e.d), Tp - 8, e.t === 'ditto' ? 2.6 : 1.6, 0, 7); g.fill(); });
     g.globalAlpha = 1;
