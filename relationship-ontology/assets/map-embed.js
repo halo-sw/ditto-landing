@@ -20,7 +20,7 @@
     const pos = {}, rr = {};
     r.ids.forEach(id => { const p = r.people[id], q = s.p[id], tg = isFr(id, s) ? .92 - .5 * Math.min(1, (W0 ? q.Ho : q.Hw) / 260) : 1; p.rad = p.rad ? p.rad + (tg - p.rad) * (reduce ? 1 : .08) : tg; rr[id] = p.rad; if (shown(id, s)) pos[id] = at(p.dir[0] * p.rad, p.dir[1] * p.rad, p.dir[2] * p.rad); });
     const ids = Object.keys(pos);
-    ctx.lineWidth = 1; ids.forEach(id => { const q = pos[id], fr = isFr(id, s); ctx.strokeStyle = id === F ? '#fff' : fr ? `rgba(190,170,235,${.16 + .12 * (q[2] + 1)})` : 'rgba(190,170,235,.1)'; ctx.setLineDash(fr ? [] : [3, 5]); ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(q[0], q[1]); ctx.stroke(); }); ctx.setLineDash([]);
+    ctx.lineWidth = 1; ids.forEach(id => { const q = pos[id], fr = isFr(id, s); ctx.strokeStyle = id === F ? '#fff' : fr ? `rgba(214,174,255,${.16 + .12 * (q[2] + 1)})` : 'rgba(214,174,255,.1)'; ctx.setLineDash(fr ? [] : [3, 5]); ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(q[0], q[1]); ctx.stroke(); }); ctx.setLineDash([]);
     if (!W0) for (const e of r.dots) {
       if (e.d > T) break; if (!on[e.t] || !pos[e.id]) continue;
       const age = T - e.d, v = r.people[e.id].dir, k = rr[e.id], j = e.j, q = at(v[0] * k * j[0] + j[1] * k, v[1] * k * j[0] + j[2] * k, v[2] * k * j[0] + j[3] * k);

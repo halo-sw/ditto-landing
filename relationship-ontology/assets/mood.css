@@ -23,16 +23,16 @@ body{background:#F4F3F6;letter-spacing:-.01em}
 
 /* 지도 칸과 그래프 칸은 어두운 값 그대로 (캔버스의 글자가 밝은 색이다) */
 .stage,.box,.tip,.rm-m,.rm-st{
-  --bg:#17131C; --bg-2:#221C29; --bg-3:#332B3D; --card:#2A2331; --card-2:#3A3344;
-  --ink:#FAFAFA; --ink-2:#E6E6E6; --mute:#B9B2C4; --faint:#7F778B;
-  --line:#332B3D; --line-2:#3A3344;
+  --bg:#2F1046; --bg-2:#421763; --bg-3:#582082; --card:#421763; --card-2:#582082;
+  --ink:#FAFAFA; --ink-2:#E6E6E6; --mute:#D5CCDF; --faint:#B2A7BF;
+  --line:#582082; --line-2:#6F26A4;
   --sel:#582082; --on-sel:#F2E8FF; --sel-line:#D6AEFF;
   --brand:#C588FF; --on-brand:#421763; --brand-text:#D6AEFF; --tonal:#582082;
   --violet:#C588FF; --violet-d:#D6AEFF;
   color:var(--ink);color-scheme:dark;
 }
 /* 둘 사이를 보는 창: 왼쪽 지도는 어둡게, 오른쪽 설명은 밝게 */
-.rm-st{background:#17131C}
+.rm-st{background:#2F1046}
 .rm{overflow:hidden}
 
 /* 단계 꼬리표: 밝은 바탕에 맞는 옅은 색 */

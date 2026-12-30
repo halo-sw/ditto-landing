@@ -162,7 +162,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
 .rm-cap p{font:700 20px/27px var(--kr);color:var(--ink);margin-top:10px;text-wrap:balance}
 .rm-cap p small{display:block;font:400 13px/18px var(--kr);color:var(--mute);margin-top:6px}
 .rm-cap.dit p b{color:var(--brand-text)}
-.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(42,35,49,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.rm-m{position:absolute;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:rgba(66,23,99,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .rm-m.l{left:12px;width:min(272px,calc(50% - 18px))}
 .rm-m.r{right:12px;width:min(232px,calc(50% - 18px))}
 .rm-m h4{font:500 11px/15px var(--kr);color:var(--mute);display:flex;justify-content:space-between;gap:8px}
@@ -235,8 +235,8 @@ mark{padding:0;background:none;color:var(--brand-text)}
   .rm-bar .seg{grid-column:1 / -1;justify-self:center}
 }
 </style>
-<link rel="stylesheet" href="/relationship-ontology/assets/mood.css?v=2">
-<link rel="stylesheet" href="/relationship-ontology/assets/map.css?v=1">
+<link rel="stylesheet" href="/relationship-ontology/assets/mood.css?v=3">
+<link rel="stylesheet" href="/relationship-ontology/assets/map.css?v=2">
 <style>[hidden]{display:none!important}</style>
 </head><body>
 
@@ -256,7 +256,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
 </div>
 <div id="modal"></div>
 
-<script src="sim.js?v=portraits-bc101a4f"></script>
+<script src="sim.js?v=brand-1230"></script>
 <script>
 (function(){
   const S = window.DittoSim, $ = id => document.getElementById(id);
@@ -320,7 +320,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
     const pos = {}, rr = {};
     r.ids.forEach(id => { const p = r.people[id], q = s.p[id], tg = isFr(id, s) ? .92 - .5 * Math.min(1, (W0 ? q.Ho : q.Hw) / 260) : 1; p.rad = p.rad ? p.rad + (tg - p.rad) * (reduce ? 1 : .08) : tg; rr[id] = p.rad; if (shown(id, s)) pos[id] = at(p.dir[0] * p.rad, p.dir[1] * p.rad, p.dir[2] * p.rad); });
     const ids = Object.keys(pos);
-    ctx.lineWidth = 1; ids.forEach(id => { const q = pos[id], fr = isFr(id, s); ctx.strokeStyle = id === F ? '#fff' : fr ? `rgba(190,170,235,${.16 + .12 * (q[2] + 1)})` : 'rgba(190,170,235,.1)'; ctx.setLineDash(fr ? [] : [3, 5]); ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(q[0], q[1]); ctx.stroke(); }); ctx.setLineDash([]);
+    ctx.lineWidth = 1; ids.forEach(id => { const q = pos[id], fr = isFr(id, s); ctx.strokeStyle = id === F ? '#fff' : fr ? `rgba(214,174,255,${.16 + .12 * (q[2] + 1)})` : 'rgba(214,174,255,.1)'; ctx.setLineDash(fr ? [] : [3, 5]); ctx.beginPath(); ctx.moveTo(W / 2, H / 2); ctx.lineTo(q[0], q[1]); ctx.stroke(); }); ctx.setLineDash([]);
     if (!W0) for (const e of r.dots) {
       if (e.d > T) break; if (!on[e.t] || !pos[e.id]) continue;
       const age = T - e.d, v = r.people[e.id].dir, k = rr[e.id], j = e.j, q = at(v[0] * k * j[0] + j[1] * k, v[1] * k * j[0] + j[2] * k, v[2] * k * j[0] + j[3] * k);
@@ -589,7 +589,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
       g.save(); g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, z, z, z * .25); else g.rect(x0, y0, z, z); g.clip();
       const im = S.avatarImage(person); if (im && im.complete && im.naturalWidth) g.drawImage(im, x0, y0, z, z); else { g.fillStyle = '#333333'; g.fillRect(x0, y0, z, z); }
       g.restore();
-      g.textAlign = 'center'; g.font = `700 ${z > 40 ? 14 : 12}px ${K}`; g.fillStyle = '#FAFAFA'; g.lineWidth = 3; g.strokeStyle = 'rgba(24,24,24,.9)';
+      g.textAlign = 'center'; g.font = `700 ${z > 40 ? 14 : 12}px ${K}`; g.fillStyle = '#FAFAFA'; g.lineWidth = 3; g.strokeStyle = 'rgba(47,16,70,.9)';
       const ly = pt[1] + z / 2 + (ring ? 26 : 18); g.strokeText(person.n, pt[0], ly); g.fillText(person.n, pt[0], ly);
       if (sub) { g.font = `500 11px ${K}`; g.fillStyle = subC || '#AEAEAE'; g.strokeText(sub, pt[0], ly + 15); g.fillText(sub, pt[0], ly + 15); }
       g.globalAlpha = 1;
@@ -628,7 +628,7 @@ mark{padding:0;background:none;color:var(--brand-text)}
     if (rm.p.kind === 'known') { path(1); g.strokeStyle = 'rgba(230,230,230,.8)'; g.setLineDash([3, 3]); g.lineWidth = 1; g.stroke(); g.setLineDash([]); }
     rm.balls.forEach(bl => { const e = bl.e; g.globalAlpha = e.d <= rm.t ? 1 : .28; g.fillStyle = S.TYPES[e.t].c; g.beginPath(); g.arc(X(e.d), Tp - 8, e.t === 'ditto' ? 2.6 : 1.6, 0, 7); g.fill(); });
     g.globalAlpha = 1;
-    rm.items.forEach((it, i) => { if (it.cls === 'now') return; g.fillStyle = it.d <= rm.t ? '#FAFAFA' : '#424242'; g.beginPath(); g.moveTo(X(it.d), Tp + h - 4); g.lineTo(X(it.d) + 4, Tp + h); g.lineTo(X(it.d), Tp + h + 4); g.lineTo(X(it.d) - 4, Tp + h); g.closePath(); g.fill(); });
+    rm.items.forEach((it, i) => { if (it.cls === 'now') return; g.fillStyle = it.d <= rm.t ? '#FAFAFA' : '#6F26A4'; g.beginPath(); g.moveTo(X(it.d), Tp + h - 4); g.lineTo(X(it.d) + 4, Tp + h); g.lineTo(X(it.d), Tp + h + 4); g.lineTo(X(it.d) - 4, Tp + h); g.closePath(); g.fill(); });
     g.fillStyle = '#AEAEAE'; g.font = `400 11px ${K}`; g.textAlign = 'left'; g.fillText('설치', L, bh - 1); g.textAlign = 'right'; g.fillText(`D+${rm.d}`, L + w, bh - 1);
     g.textAlign = 'center'; for (let m = 30; m < rm.d - 12; m += 30) g.fillText(`${m / 30}개월`, X(m), bh - 1);
     g.strokeStyle = '#FAFAFA'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(rm.t), Tp - 4); g.lineTo(X(rm.t), Tp + h + 2); g.stroke();
