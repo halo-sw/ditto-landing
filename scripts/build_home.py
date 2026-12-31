@@ -194,7 +194,7 @@ def page(t):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(OG[t["lang"]][0])}"><meta name="twitter:description" content="{e(OG[t["lang"]][1])}">
 <meta name="twitter:image" content="{OG_IMG}"><meta name="twitter:image:alt" content="{e(OG[t["lang"]][2])}">
 <meta name="theme-color" content="#F4ECFD">
-<link rel="icon" href="/favicon.ico?v=17ac6ecb5f" sizes="16x16 24x24 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-17ac6ecb5f.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17ac6ecb5f">
+<link rel="icon" href="/favicon.ico?v=d5cd6e2bb3" sizes="16x16 24x24 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-d5cd6e2bb3.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17ac6ecb5f">
 <link rel="preload" href="/assets/home/pretendard-home.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{v("/assets/home/home.css")}"><link rel="stylesheet" href="{v("/assets/home/dock.css")}">
 <script type="application/ld+json">{ld}</script>

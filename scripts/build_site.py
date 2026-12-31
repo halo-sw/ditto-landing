@@ -353,7 +353,7 @@ def demo_index(rows):
 <meta property="og:image" content="{SITE}/assets/og/demo-index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10명의 플래터 · ditto!">
 <meta name="twitter:description" content="실제 서버 데이터로 그린 10명의 플래터 — 프로필 시안 모음"><meta name="twitter:image" content="{SITE}/assets/og/demo-index.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico?v=d5cd6e2bb3" sizes="any">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
