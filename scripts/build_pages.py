@@ -133,7 +133,7 @@ def page(slug, d, nxt):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>%(title)s · Ditto!</title>
 <meta name="description" content="%(desc)s">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico?v=d5cd6e2bb3">
 <link rel="preload" href="/assets/pretendard-ditto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/v7.css">
 </head>
